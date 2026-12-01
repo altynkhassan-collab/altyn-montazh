@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мақпал — клининг ашу курсы</title>
+<meta name="description" content="JINAW клининг компаниясының негізін қалаушы Мақпалдан клининг бизнесін ашу курсы">
+<meta name="theme-color" content="#04241B">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04241B; --bg2:#073326; --card:rgba(10,58,43,.72); --line:rgba(212,175,55,.28);
+    --gold:#D4AF37; --gold2:#F6DE96; --em:#12A877; --em2:#0B7A56; --ink:#F7F0DC; --muted:#BFCBB9;
+    --orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M30 22C30 12 22 6 14 8C8 10 8 18 14 18C18 18 18 13 15 13'/%3E%3Cpath d='M30 22C30 12 38 6 46 8C52 10 52 18 46 18C42 18 42 13 45 13'/%3E%3Cpath d='M0 22H60' stroke-opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:90px;
+       background-image:radial-gradient(900px 600px at 110% -10%,rgba(18,168,119,.22),transparent 60%),radial-gradient(700px 500px at -20% 40%,rgba(212,175,55,.10),transparent 60%)}
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px}
+  section{padding:54px 0}
+  h1,h2,h3.serif{font-family:"Playfair Display",Georgia,serif}
+  h2{font-size:31px;font-weight:900;line-height:1.1;margin-bottom:18px}
+  .gold{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+  .kicker::before,.kicker::after{content:"";height:1px;flex:0 0 26px;background:var(--gold)}
+  .orn{height:24px;background:var(--orn) repeat-x center;opacity:.85;margin:6px 0 0}
+  .ph{display:inline-block;border:1.5px dashed rgba(246,222,150,.7);color:var(--gold2);border-radius:10px;padding:2px 8px;font-weight:700;background:rgba(212,175,55,.08)}
+  .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(4,36,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.06em}
+  .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--gold)}
+  .brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--gold2);font-weight:700}
+  .mini{font-size:12px;font-weight:800;color:#04241B;text-decoration:none;padding:9px 14px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:90px 0 40px;overflow:hidden}
+  .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,36,27,.35) 0%,rgba(4,36,27,.55) 40%,var(--bg) 92%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .seal{width:92px;height:92px;border-radius:50%;margin-bottom:18px;box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(212,175,55,.45);animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  h1{font-size:44px;font-weight:900;line-height:1.02;margin-bottom:14px}
+  .hero p{color:var(--muted);font-weight:600;font-size:16px;margin-bottom:22px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;padding:17px 20px;
+       color:#04241B;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em;
+       background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;animation:shine 4s linear infinite;
+       box-shadow:0 12px 30px rgba(212,175,55,.35)}
+  @keyframes shine{to{background-position:-200% 0}}
+  .btn.ghost{background:transparent;animation:none;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:10px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{padding:18px 8px;text-align:center}
+  .stat b{display:block;font-family:"Playfair Display",serif;font-size:26px;font-weight:900}
+  .stat span{font-size:11px;color:var(--muted);font-weight:700}
+
+  /* for whom / program */
+  .list{display:grid;gap:12px}
+  .item{display:flex;gap:14px;padding:16px;align-items:flex-start}
+  .item .n{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:900;font-size:18px;
+           color:var(--gold2);border:1.5px solid var(--gold);background:radial-gradient(circle,rgba(18,168,119,.35),transparent 70%)}
+  .item h3{font-size:16px;font-weight:800;margin-bottom:3px}
+  .item p{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* author */
+  .author{padding:22px;position:relative;overflow:hidden}
+  .author .photo{aspect-ratio:4/5;border-radius:18px;border:1.5px dashed rgba(246,222,150,.6);display:grid;place-items:center;text-align:center;color:var(--gold2);font-weight:700;
+                 background:linear-gradient(160deg,rgba(18,168,119,.25),rgba(4,36,27,.6));margin-bottom:18px}
+  .author h3{font-size:26px;font-weight:900;margin-bottom:4px}
+  .author .role{color:var(--gold2);font-weight:700;font-size:13px;margin-bottom:12px}
+  .author p{font-size:14px;color:var(--muted)}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .facts span{font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(4,36,27,.5)}
+
+  /* packages */
+  .packs{display:grid;gap:16px}
+  .pack{padding:24px 20px;position:relative}
+  .pack::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:24px;background:var(--orn) repeat-x center;opacity:.7}
+  .pack .tier{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--gold2);text-transform:uppercase;margin:8px 0 6px}
+  .pack h3{font-family:"Playfair Display",serif;font-size:28px;font-weight:900;margin-bottom:8px}
+  .pack .price{font-family:"Playfair Display",serif;font-size:34px;font-weight:900;margin-bottom:12px}
+  .pack ul{list-style:none;margin-bottom:18px}
+  .pack li{font-size:14px;font-weight:600;color:var(--muted);padding:7px 0 7px 28px;position:relative;border-bottom:1px solid rgba(212,175,55,.12)}
+  .pack li::before{content:"◆";position:absolute;left:4px;color:var(--em);font-size:12px;top:9px}
+  .pack.top{border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.08),0 20px 50px rgba(18,168,119,.25);
+            background:linear-gradient(160deg,rgba(18,168,119,.30),rgba(10,58,43,.85))}
+
+  /* faq */
+  details{padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::after{content:"+";color:var(--gold2);font-weight:900}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--muted);font-size:14px;margin-top:10px}
+
+  /* contacts */
+  .links a{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;margin-bottom:10px;text-decoration:none;color:var(--ink);font-weight:800}
+  .links a span{color:var(--gold2);font-weight:600;font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 20px}
+  footer .orn{margin-bottom:12px}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+       background:rgba(4,36,27,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bar .btn{padding:15px}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.seal{animation:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand"><img src="logo.png" alt="JINAW"><div>JINAW<small>КЛИНИНГ КУРСЫ</small></div></div>
+  <a class="mini" href="#packs">Курсқа жазылу</a>
+</div></nav>
+
+<header class="hero">
+  <img class="poster" src="hero.jpg" alt="">
+  <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline></video>
+  <div class="wrap">
+    <img class="seal rv" src="logo.png" alt="JINAW">
+    <div class="kicker rv">Мақпалдың авторлық курсы</div>
+    <h1 class="rv">Өз <span class="gold">клинингіңізді</span> ашыңыз</h1>
+    <p class="rv">JINAW клининг компаниясының негізін қалаушы Мақпалдан — клининг бизнесін ашуды үйрететін курс. <span class="ph">[курс аты]</span></p>
+    <a class="btn rv" href="#packs">Пакет таңдау →</a>
+    <a class="btn ghost rv" href="https://wa.me/77786374700?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 WhatsApp-қа сұрақ қою</a>
+  </div>
+</header>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat glass rv"><b class="gold">[?]</b><span>жыл тәжірибе</span></div>
+      <div class="stat glass rv"><b class="gold">[?]</b><span>тапсырыс</span></div>
+      <div class="stat glass rv"><b class="gold">[?]</b><span>адам команда</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv">Кімге арналған</div>
+    <h2 class="rv">Бұл курс <span class="gold">сізге арналған</span>, егер…</h2>
+    <div class="list">
+      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[1-аудитория]</span></h3><p>Мысалы: өз ісін ашқысы келетін әйелдер</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[2-аудитория]</span></h3><p>Мысалы: клинингте жұмыс істеп, өз компаниясын ашқысы келетіндер</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[3-аудитория]</span></h3><p>Мақпалдың жауабынан толтырылады</p></div></div>
+    </div>
+    <div class="orn"></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <div class="kicker rv">Бағдарлама</div>
+    <h2 class="rv">Курста <span class="gold">не үйренесіз</span></h2>
+    <div class="list">
+      <div class="item glass rv"><div class="n">1</div><div><h3><span class="ph">[1-тақырып]</span></h3><p>Мысалы: ИП ашу, құжаттар мен шарттар</p></div></div>
+      <div class="item glass rv"><div class="n">2</div><div><h3><span class="ph">[2-тақырып]</span></h3><p>Мысалы: қандай құрал мен химия сатып алу керек</p></div></div>
+      <div class="item glass rv"><div class="n">3</div><div><h3><span class="ph">[3-тақырып]</span></h3><p>Мысалы: қызметке баға қою</p></div></div>
+      <div class="item glass rv"><div class="n">4</div><div><h3><span class="ph">[4-тақырып]</span></h3><p>Мысалы: алғашқы клиенттерді табу</p></div></div>
+      <div class="item glass rv"><div class="n">5</div><div><h3><span class="ph">[5-тақырып]</span></h3><p>Мысалы: команда жинау және оқыту</p></div></div>
+      <div class="item glass rv"><div class="n">6</div><div><h3><span class="ph">[6-тақырып]</span></h3><p>Мысалы: Instagram мен таргет</p></div></div>
+    </div>
+    <p class="rv" style="margin-top:14px;color:var(--muted);font-size:13px">Форматы: <span class="ph">[онлайн / офлайн]</span> · Ұзақтығы: <span class="ph">[? апта]</span> · Басталуы: <span class="ph">[күні]</span></p>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap">
+    <div class="kicker rv">Автор</div>
+    <div class="author glass rv">
+      <div class="photo">Мақпалдың<br>фотосы</div>
+      <h3 class="serif">Мақпал</h3>
+      <div class="role">JINAW клининг компаниясының негізін қалаушы · Астана</div>
+      <p><span class="ph">[Мақпал туралы 2–3 сөйлем: тәжірибесі, жолы, нәтижелері]</span></p>
+      <div class="facts">
+        <span>📄 Ресми құжатпен жұмыс</span><span>🧰 Өз құрал-жабдығы</span><span>🧪 Кәсіби химия</span><span>📍 Астана</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packs">
+  <div class="wrap">
+    <div class="kicker rv">Пакеттер</div>
+    <h2 class="rv">Өзіңізге <span class="gold">ыңғайлы пакетті</span> таңдаңыз</h2>
+    <div class="packs">
+      <div class="pack glass rv">
+        <div class="tier">1-пакет</div>
+        <h3><span class="ph">[атауы]</span></h3>
+        <div class="price gold">[баға] ₸</div>
+        <ul><li><span class="ph">[ішінде не бар]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li></ul>
+        <a class="btn" href="https://wa.me/77786374700?text=%D0%9A%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96%3A%201-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82">Таңдау</a>
+      </div>
+      <div class="pack glass top rv">
+        <div class="tier">2-пакет</div>
+        <h3><span class="ph">[атауы]</span></h3>
+        <div class="price gold">[баға] ₸</div>
+        <ul><li><span class="ph">[ішінде не бар]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li></ul>
+        <a class="btn" href="https://wa.me/77786374700?text=%D0%9A%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96%3A%202-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82">Таңдау</a>
+      </div>
+      <div class="pack glass rv">
+        <div class="tier">3-пакет</div>
+        <h3><span class="ph">[атауы]</span></h3>
+        <div class="price gold">[баға] ₸</div>
+        <ul><li><span class="ph">[ішінде не бар]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li><li><span class="ph">[…]</span></li></ul>
+        <a class="btn" href="https://wa.me/77786374700?text=%D0%9A%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96%3A%203-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82">Таңдау</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv">Сұрақ-жауап</div>
+    <h2 class="rv">Жиі қойылатын <span class="gold">сұрақтар</span></h2>
+    <details class="glass rv"><summary>Тәжірибесіз бастауға бола ма?</summary><p><span class="ph">[Мақпалдың жауабы]</span></p></details>
+    <details class="glass rv"><summary>Бастау үшін қанша қаражат керек?</summary><p><span class="ph">[Мақпалдың жауабы]</span></p></details>
+    <details class="glass rv"><summary>Курс қай қалаға жарайды?</summary><p><span class="ph">[Мақпалдың жауабы]</span></p></details>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="kicker rv">Байланыс</div>
+    <h2 class="rv">Сұрағыңыз <span class="gold">бар ма?</span></h2>
+    <div class="links">
+      <a class="glass rv" href="https://wa.me/77786374700">💬 WhatsApp <span>+7 778 637 47 00 →</span></a>
+      <a class="glass rv" href="https://instagram.com/jinaw_cleaning">📸 Instagram <span>@jinaw_cleaning →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="orn"></div>© JINAW · Мақпал · Астана</footer>
+<div class="bar"><div class="wrap"><a class="btn" href="#packs">Курсқа жазылу</a></div></div>
+
+<script>
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay = (i%4)*80+'ms'; io.observe(el); });
+</script>
+</body>
+</html>
