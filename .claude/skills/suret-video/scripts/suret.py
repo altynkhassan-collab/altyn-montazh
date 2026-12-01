@@ -477,6 +477,24 @@ def cover(path):
     y = np.linspace(0, 1, H)[:, None]; a = np.clip((.55 - y) / .55, 0, 1) ** 1.2 * 170
     v = np.zeros((H, W, 4), np.uint8); v[..., 3] = np.repeat(a, W, 1).astype(np.uint8); img.alpha_composite(P.Image.fromarray(v))
     yy = 360; g = P.g
+    if P.spa:   # нәзік serif обложка: жоғарыда кішкене тег, ортада үлкен жазу, алтын сызық
+        P.sparkles(img, 3.0)
+        yy = int(C.get("y", 520))
+        if C.get("tag"):
+            im = P.shadow_text(C["tag"], 54); img.alpha_composite(im, (int(540 - im.width / 2), int(yy - im.height / 2))); yy += 120
+        for line in C.get("lines", []):
+            text, color = (line, "white") if isinstance(line, str) else (line[0], line[1])
+            size = int(C.get("size", 150)) if color == "accent" else 110
+            f = FS(size, 600)
+            while f.getlength(text) > 960 and size > 40: size -= 4; f = FS(size, 600)
+            col = P.th.acc if color == "accent" else (255, 250, 242)
+            tw = int(f.getlength(text)) + 80; im = P.Image.new("RGBA", (tw, int(size * 1.6)), (0, 0, 0, 0)); sh = im.copy()
+            P.g.Draw.Draw(sh).text((tw / 2, im.height / 2 + 4), text, font=f, fill=(0, 0, 0, 230), anchor="mm")
+            sh = sh.filter(P.g.Filter.GaussianBlur(14)); P.g.Draw.Draw(im).text((tw / 2, im.height / 2), text, font=f, fill=col, anchor="mm")
+            sh.alpha_composite(im); img.alpha_composite(sh, (int(540 - sh.width / 2), int(yy - sh.height / 2))); yy += int(size * 1.15)
+        img.alpha_composite(P.Image.new("RGBA", (260, 3), P.th.acc + (255,)), (410, yy - 10))
+        os.makedirs("Дайын", exist_ok=True); out = os.path.join("Дайын", f"{P.name}_обложка.jpg")
+        img.convert("RGB").save(out, quality=93); print("дайын:", out); return
     if C.get("tag"):
         im = g.pill(C["tag"], size=44); img.alpha_composite(im, (int(540 - im.width / 2), int(yy - im.height / 2))); yy += 140
     for line in C.get("lines", []):
