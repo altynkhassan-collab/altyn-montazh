@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мақпал — клининг ашу курсы</title>
+<title>CLEANING BUSINESS PRO — Мақпал Сарбай</title>
 <meta name="description" content="JINAW клининг компаниясының негізін қалаушы Мақпалдан клининг бизнесін ашу курсы">
 <meta name="theme-color" content="#04241B">
 <link rel="icon" href="logo.png">
@@ -104,6 +104,37 @@
   footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 20px}
   footer .orn{margin-bottom:12px}
 
+
+  .hero{padding:84px 0 20px}
+  .portrait{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;margin-bottom:20px;border:1.5px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 6px rgba(212,175,55,.08)}
+  .portrait>img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,36,27,.85))}
+  .portrait .badge{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(4,36,27,.75);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .portrait .badge img{width:28px;height:28px;border-radius:50%}
+  h1{font-size:46px;letter-spacing:.01em}
+  .lead{color:var(--muted);font-weight:600;font-size:16px;margin-bottom:14px}
+  .lead b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .chips span{font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(10,58,43,.6)}
+  .stat b{font-size:21px;white-space:nowrap}
+  .sub{color:var(--muted);font-size:14px;margin:-6px 0 16px}
+  .week{padding:0;margin-bottom:10px;overflow:hidden}
+  .week summary{padding:16px;align-items:center;justify-content:flex-start}
+  .week summary::after{margin-left:auto}
+  .week .wn{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:900;font-size:18px;color:var(--gold2);border:1.5px solid var(--gold);margin-right:12px}
+  .week summary small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+  .week .goal{margin:0;padding:0 16px 8px;color:var(--ink);font-size:14px;font-weight:600}
+  .week ul{list-style:none;padding:0 16px}
+  .week li{font-size:13.5px;color:var(--muted);padding:6px 0 6px 22px;position:relative;border-bottom:1px solid rgba(212,175,55,.10)}
+  .week li::before{content:"◆";position:absolute;left:2px;color:var(--em);font-size:10px;top:9px}
+  .week .task{margin:12px 16px 16px;padding:12px 14px;border-radius:14px;font-size:13.5px;background:rgba(212,175,55,.10);border:1px solid var(--line)}
+  .week .task b{color:var(--gold2)}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .res{padding:14px 12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:flex-start;border-radius:16px}
+  .res span{color:var(--em);font-weight:900}
+  .final{padding:18px;margin-top:14px;font-size:14.5px;font-weight:600;line-height:1.55}
+  .author .photo{border:1.5px solid var(--gold);overflow:hidden;padding:0}
+  .author .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
        background:rgba(4,36,27,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .bar .btn{padding:15px}
@@ -116,18 +147,17 @@
 <body>
 
 <nav><div class="wrap">
-  <div class="brand"><img src="logo.png" alt="JINAW"><div>JINAW<small>КЛИНИНГ КУРСЫ</small></div></div>
+  <div class="brand"><img src="logo.png" alt="JINAW"><div>CLEANING PRO<small>МАҚПАЛ САРБАЙ</small></div></div>
   <a class="mini" href="#packs">Курсқа жазылу</a>
 </div></nav>
 
 <header class="hero">
-  <img class="poster" src="hero.jpg" alt="">
-  <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline></video>
   <div class="wrap">
-    <img class="seal rv" src="logo.png" alt="JINAW">
-    <div class="kicker rv">Мақпалдың авторлық курсы</div>
-    <h1 class="rv">Өз <span class="gold">клинингіңізді</span> ашыңыз</h1>
-    <p class="rv">JINAW клининг компаниясының негізін қалаушы Мақпалдан — клининг бизнесін ашуды үйрететін курс. <span class="ph">[курс аты]</span></p>
+    <div class="portrait rv"><img src="makpal.jpg" alt="Мақпал Сарбай"><div class="badge"><img src="logo.png" alt="">JINAW негізін қалаушы</div></div>
+    <div class="kicker rv">Мақпал Сарбайдың авторлық курсы</div>
+    <h1 class="rv"><span class="gold">CLEANING<br>BUSINESS PRO</span></h1>
+    <p class="lead rv">Өз клининг компанияңызды <b>нөлден ашып</b>, жүйелі бизнеске айналдыруды үйрететін <b>2 айлық онлайн курс</b>.</p>
+    <div class="chips rv"><span>💻 Онлайн</span><span>🗓 8 апта</span><span>📝 Әр аптада практика</span></div>
     <a class="btn rv" href="#packs">Пакет таңдау →</a>
     <a class="btn ghost rv" href="https://wa.me/77786374700?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9A%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 WhatsApp-қа сұрақ қою</a>
   </div>
@@ -136,9 +166,9 @@
 <section style="padding-top:20px">
   <div class="wrap">
     <div class="stats">
-      <div class="stat glass rv"><b class="gold">[?]</b><span>жыл тәжірибе</span></div>
-      <div class="stat glass rv"><b class="gold">[?]</b><span>тапсырыс</span></div>
-      <div class="stat glass rv"><b class="gold">[?]</b><span>адам команда</span></div>
+      <div class="stat glass rv"><b class="gold">2</b><span>жыл клининг бизнесінде</span></div>
+      <div class="stat glass rv"><b class="gold">50–100</b><span>адамдық команда</span></div>
+      <div class="stat glass rv"><b class="gold">40 млн ₸</b><span>бір айдағы ең үлкен чек</span></div>
     </div>
   </div>
 </section>
@@ -148,9 +178,9 @@
     <div class="kicker rv">Кімге арналған</div>
     <h2 class="rv">Бұл курс <span class="gold">сізге арналған</span>, егер…</h2>
     <div class="list">
-      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[1-аудитория]</span></h3><p>Мысалы: өз ісін ашқысы келетін әйелдер</p></div></div>
-      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[2-аудитория]</span></h3><p>Мысалы: клинингте жұмыс істеп, өз компаниясын ашқысы келетіндер</p></div></div>
-      <div class="item glass rv"><div class="n">✦</div><div><h3><span class="ph">[3-аудитория]</span></h3><p>Мақпалдың жауабынан толтырылады</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3>Клининг бизнесін нөлден ашқыңыз келсе</h3><p>Нарықты зерттеуден бастап ЖК ашу мен алғашқы тапсырысқа дейін</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3>Клинингіңіз бар, бірақ өсе алмай жүрсеңіз</h3><p>Команда, корпоративтік клиенттер және масштабтау жүйесі</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3>Нақты нәтиже керек болса</h3><p>Әр аптаның соңында дайын жұмыс тапсырасыз — теория емес, практика</p></div></div>
     </div>
     <div class="orn"></div>
   </div>
@@ -159,16 +189,58 @@
 <section id="program">
   <div class="wrap">
     <div class="kicker rv">Бағдарлама</div>
-    <h2 class="rv">Курста <span class="gold">не үйренесіз</span></h2>
-    <div class="list">
-      <div class="item glass rv"><div class="n">1</div><div><h3><span class="ph">[1-тақырып]</span></h3><p>Мысалы: ИП ашу, құжаттар мен шарттар</p></div></div>
-      <div class="item glass rv"><div class="n">2</div><div><h3><span class="ph">[2-тақырып]</span></h3><p>Мысалы: қандай құрал мен химия сатып алу керек</p></div></div>
-      <div class="item glass rv"><div class="n">3</div><div><h3><span class="ph">[3-тақырып]</span></h3><p>Мысалы: қызметке баға қою</p></div></div>
-      <div class="item glass rv"><div class="n">4</div><div><h3><span class="ph">[4-тақырып]</span></h3><p>Мысалы: алғашқы клиенттерді табу</p></div></div>
-      <div class="item glass rv"><div class="n">5</div><div><h3><span class="ph">[5-тақырып]</span></h3><p>Мысалы: команда жинау және оқыту</p></div></div>
-      <div class="item glass rv"><div class="n">6</div><div><h3><span class="ph">[6-тақырып]</span></h3><p>Мысалы: Instagram мен таргет</p></div></div>
-    </div>
-    <p class="rv" style="margin-top:14px;color:var(--muted);font-size:13px">Форматы: <span class="ph">[онлайн / офлайн]</span> · Ұзақтығы: <span class="ph">[? апта]</span> · Басталуы: <span class="ph">[күні]</span></p>
+    <h2 class="rv">8 аптада — <span class="gold">дайын бизнес</span></h2>
+    <p class="sub rv">Әр аптада нақты тақырыптар, сабақтар және практикалық тапсырма. Аптаны басып, толық ашыңыз.</p>
+      <details class="week glass rv" open><summary><span class="wn">1</span><span><small>1-апта</small>Клининг бизнесін нөлден бастау</span></summary>
+        <p class="goal">Клининг бизнесінің құрылымын түсініп, өз компанияңызды ашуға дайындаласыз.</p>
+        <ul><li>Клининг бизнесі дегеніміз не?</li><li>Клинингтің қандай бағыттары бар?</li><li>Үй клинингі, генеральная уборка, послестроительная уборка</li><li>Кеңсе және коммерциялық ғимараттарды тазалау</li><li>Өз қалаңдағы клининг нарығын зерттеу</li><li>Бәсекелестерді талдау</li><li>Мақсатты аудиторияны анықтау</li><li>Компанияға атау таңдау және бренд қалыптастыру</li><li>ЖК ашу және заңды жұмыс істеу негіздері</li><li>Бастапқы капиталды есептеу</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Өз клининг компанияңыздың бизнес-концепциясын дайындау</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">2</span><span><small>2-апта</small>Құрал-жабдық және кәсіби химия</span></summary>
+        <p class="goal">Клининг жұмысына қажетті құралдарды дұрыс таңдауды үйренесіз.</p>
+        <ul><li>Негізгі құрал-жабдықтар</li><li>Кәсіби шаңсорғыш түрлері</li><li>Еден жуатын аппараттар</li><li>Терезе тазалайтын құралдар</li><li>Кәсіби химиялық заттар</li><li>Әртүрлі беттерге арналған химия</li><li>Құрал-жабдықты қайдан сатып алу керек?</li><li>Бастапқыда қандай құралдар міндетті?</li><li>Қауіпсіздік ережелері</li><li>Құрал-жабдыққа кететін шығынды есептеу</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Құрал-жабдықтар тізімін және сатып алу бюджетін жасау</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">3</span><span><small>3-апта</small>Қызмет түрлері және баға қою</span></summary>
+        <p class="goal">Клининг қызметтерін дұрыс бағалап, табысты есептеуді үйренесіз.</p>
+        <ul><li>Генеральная уборка жүргізу</li><li>Поддерживающая уборка</li><li>Послестроительная уборка</li><li>Терезе және витрина тазалау</li><li>Жұмсақ жиһаз тазалау</li><li>Кеңсе клинингі</li><li>Бір тапсырыстың бағасын есептеу</li><li>Қызметкерлердің жалақысын есептеу</li><li>Шығын мен таза пайданы анықтау</li><li>Прайс-лист жасау</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Өз компанияңыздың дайын прайс-листін құрастыру</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">4</span><span><small>4-апта</small>Клиент тарту және маркетинг</span></summary>
+        <p class="goal">Алғашқы клиенттерді тауып, тұрақты тапсырыс алуды үйренесіз.</p>
+        <ul><li>Instagram бизнес парақшасын ашу</li><li>Парақшаны дұрыс безендіру</li><li>Логотип және визуал дайындау</li><li>Контент стратегиясын құру</li><li>Reels және Stories түсіру</li><li>Клинингке арналған жарнамалық видео жасау</li><li>Instagram таргет жарнамасы</li><li>WhatsApp Business баптау</li><li>Клиентпен сөйлесу скрипттері</li><li>Алғашқы клиенттерді табу жолдары</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Instagram парақшасын дайындап, алғашқы жарнамалық ұсынысты жасау</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">5</span><span><small>5-апта</small>Команда жинау және қызметкерлермен жұмыс</span></summary>
+        <p class="goal">Компанияға қызметкерлер жинап, команданы басқаруды үйренесіз.</p>
+        <ul><li>Алғашқы қызметкерлерді қайдан табуға болады?</li><li>Қызметкерді жұмысқа қабылдау</li><li>Сұхбат жүргізу әдістері</li><li>Қызметкерлерді оқыту</li><li>Жұмыс міндеттерін бөлу</li><li>Еңбекақы төлеу жүйесі</li><li>Жұмыс кестесін жасау</li><li>Қызметкерлерді ынталандыру</li><li>Жауапсыз қызметкерлермен жұмыс</li><li>Командадағы тәртіп пен жауапкершілік</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Қызметкер іздеу хабарландыруын және жұмыс регламентін дайындау</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">6</span><span><small>6-апта</small>Тапсырыстарды қабылдау және басқару</span></summary>
+        <p class="goal">Тапсырыс қабылдаудан бастап жұмысты аяқтауға дейінгі процесті меңгересіз.</p>
+        <ul><li>Клиенттен тапсырыс қабылдау</li><li>Объектіні бағалау</li><li>Коммерциялық ұсыныс жасау</li><li>Тапсырысты қызметкерлерге бөлу</li><li>Жұмыс жоспарын құру</li><li>Объектідегі жұмысты бақылау</li><li>Тазалау сапасын тексеру</li><li>Клиенттің шағымдарымен жұмыс</li><li>Қайта тапсырыс алу</li><li>Тапсырыстар есебі және CRM</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Бір тапсырыстың толық жұмыс процесін ұйымдастыру</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">7</span><span><small>7-апта</small>Корпоративтік клиенттермен жұмыс</span></summary>
+        <p class="goal">Ірі тапсырыстар мен тұрақты келісімшарттар алуды үйренесіз.</p>
+        <ul><li>Корпоративтік клининг дегеніміз не?</li><li>Кеңселермен жұмыс істеу</li><li>Бизнес орталықтарға ұсыныс жасау</li><li>Құрылыс компанияларымен жұмыс</li><li>Мейрамханалар мен коммерциялық орындар</li><li>Корпоративтік клиенттерді іздеу</li><li>Коммерциялық ұсыныс дайындау</li><li>Келісімшарт жасау</li><li>Ұзақ мерзімді тапсырыстар алу</li><li>Корпоративтік клиенттерді ұстап қалу</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> 3 компанияға коммерциялық ұсыныс дайындау</div>
+      </details>
+      <details class="week glass rv"><summary><span class="wn">8</span><span><small>8-апта</small>Бизнесті іске қосу және масштабтау</span></summary>
+        <p class="goal">Өз компанияңызды іске қосып, жүйелі бизнеске айналдырасыз.</p>
+        <ul><li>Компанияны ресми іске қосу</li><li>Алғашқы тапсырыстарды ұйымдастыру</li><li>Алғашқы команданы басқару</li><li>Күнделікті жұмыс процесін жүйелеу</li><li>Менеджер міндеттері</li><li>Бригадир міндеттері</li><li>Қаржылық есеп жүргізу</li><li>Компанияның айлық жоспарын құру</li><li>Команданы 5, 10, 20, 50 адамға дейін өсіру стратегиясы</li><li>Бизнес иесінің операциялық жұмыстан шығуы</li></ul>
+        <div class="task">📝 <b>Практикалық тапсырма:</b> Толық бизнес-жоспарды қорғау және іске қосу жоспарын дайындау</div>
+      </details>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <div class="kicker rv">Нәтиже</div>
+    <h2 class="rv">2 айдан кейін <span class="gold">қолыңызда</span></h2>
+    <div class="results"><div class="res glass rv"><span>✓</span>Компанияңыздың концепциясы</div><div class="res glass rv"><span>✓</span>Қызмет түрлері мен прайс-лист</div><div class="res glass rv"><span>✓</span>Қажетті құрал-жабдықтар тізімі</div><div class="res glass rv"><span>✓</span>Дайын Instagram парақшасы</div><div class="res glass rv"><span>✓</span>Клиент тарту жүйесі</div><div class="res glass rv"><span>✓</span>Қызметкер іздеу жоспары</div><div class="res glass rv"><span>✓</span>Қаржылық есеп жүргізу дағдысы</div><div class="res glass rv"><span>✓</span>Тапсырыстарды басқару жүйесі</div><div class="res glass rv"><span>✓</span>Бизнесті іске қосу жоспары</div></div>
+    <div class="final glass rv">Әр аптаның соңында бір дайын нәтиже тапсырасыз. 8 аптадан кейін қолыңызда жай ғана сертификат емес — <b class="gold">іске қосуға дайын клининг бизнесінің жобасы</b> болады.</div>
+    <div class="orn"></div>
   </div>
 </section>
 
@@ -176,12 +248,12 @@
   <div class="wrap">
     <div class="kicker rv">Автор</div>
     <div class="author glass rv">
-      <div class="photo">Мақпалдың<br>фотосы</div>
-      <h3 class="serif">Мақпал</h3>
+      <div class="photo"><img src="makpal2.jpg" alt="Мақпал Сарбай"></div>
+      <h3 class="serif">Мақпал Сарбай</h3>
       <div class="role">JINAW клининг компаниясының негізін қалаушы · Астана</div>
-      <p><span class="ph">[Мақпал туралы 2–3 сөйлем: тәжірибесі, жолы, нәтижелері]</span></p>
+      <p>Клининг бизнесінде 2 жыл ішінде 50–100 адамдық команда құрып, бір айда 40 000 000 ₸ чекке дейін жеткен кәсіпкер. Курста өз тәжірибесінде жұмыс істеген жүйені қадамдап береді.</p>
       <div class="facts">
-        <span>📄 Ресми құжатпен жұмыс</span><span>🧰 Өз құрал-жабдығы</span><span>🧪 Кәсіби химия</span><span>📍 Астана</span>
+        <span>📄 Ресми құжатпен жұмыс</span><span>🧰 Өз құрал-жабдығы</span><span>🧪 Кәсіби химия</span><span>👥 50–100 адам команда</span><span>📍 Астана</span>
       </div>
     </div>
   </div>
@@ -238,7 +310,7 @@
   </div>
 </section>
 
-<footer><div class="orn"></div>© JINAW · Мақпал · Астана</footer>
+<footer><div class="orn"></div>© CLEANING BUSINESS PRO · Мақпал Сарбай · JINAW</footer>
 <div class="bar"><div class="wrap"><a class="btn" href="#packs">Курсқа жазылу</a></div></div>
 
 <script>
