@@ -351,7 +351,18 @@ class Plan:
             y = np.linspace(0, 1, H)[:, None]; a = np.clip((y - .58) / .42, 0, 1) ** 1.5 * 150 + np.clip((.18 - y) / .18, 0, 1) * 90
             v = np.zeros((H, W, 4), np.uint8); v[..., 3] = np.repeat(a, W, 1).astype(np.uint8); self._vig = self.Image.fromarray(v)
         img.alpha_composite(self._vig)
-        if self.spa and self.p.get("sparkles", 46): self.sparkles(img, t)
+        if self.spa:
+            if self.sub_at(t):   # субтитр астындағы жұмсақ қараңғы жолақ — ақ фонда да оқылсын
+                if not hasattr(self, "_band"):
+                    import numpy as np
+                    y = np.linspace(0, 1, H)[:, None]; c = (int(self.p.get("sub_y", 1400)) + 70) / H
+                    a = np.exp(-((y - c) / .085) ** 2) * 120; v = np.zeros((H, W, 4), np.uint8)
+                    v[..., :3] = (20, 14, 10); v[..., 3] = np.repeat(a, W, 1).astype(np.uint8); self._band = self.Image.fromarray(v)
+                r = self.sub_at(t); al = K.ease((t - r[0]) / .35) * (1 - K.ease((t - r[1] + .05) / .25))
+                b = self._band if al > .99 else self._band.copy()
+                if al <= .99: b.putalpha(b.getchannel("A").point(lambda v: int(v * al)))
+                img.alpha_composite(b)
+            if self.p.get("sparkles", 46): self.sparkles(img, t)
         self.draw_titles(img, t); self.draw_sub(img, t)
         return img.convert("RGB")
 
