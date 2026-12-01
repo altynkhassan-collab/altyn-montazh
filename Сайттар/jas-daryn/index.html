@@ -21,7 +21,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:64px 0}
-.label{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.02em}
+.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:10px;letter-spacing:.02em}
 h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
 .intro{color:var(--muted);max-width:620px;margin-bottom:36px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
@@ -61,15 +61,15 @@ h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacin
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hero .acts .btn{flex:1 1 160px;max-width:240px}
 /* facts strip */
-.strip{border-bottom:1px solid var(--line)}
+.strip{background:var(--accent);color:#fff;--line:rgba(255,255,255,.18)}
 .strip .wrap{display:grid;grid-template-columns:1fr 1fr}
 .strip div.it{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .strip div.it:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
 .strip div.it:nth-child(even){padding-left:16px}
 .strip div.it:nth-last-child(-n+2){border-bottom:0}
-.strip svg{color:var(--accent);flex:0 0 auto;margin-top:2px}
+.strip svg{color:#E8C77E;flex:0 0 auto;margin-top:2px}
 .strip b{display:block;font-size:15px}
-.strip span{font-size:13px;color:var(--muted)}
+.strip span{font-size:13px;color:rgba(255,255,255,.75)}
 /* about */
 .about .grid{display:grid;gap:32px}
 .about .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
@@ -81,13 +81,14 @@ h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacin
 .about li b{font-weight:600;text-align:right}
 /* clubs */
 .clubs{background:var(--soft)}
-.notice{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:24px;font-size:15px}
+.notice{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:24px;font-size:15px}
 .notice svg{color:var(--accent);flex:0 0 auto}
 .notice span{color:var(--muted)}
 .cgrid{display:grid;gap:16px}
-.club{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
-.club-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-.num{font-size:13px;font-weight:600;color:var(--gold)}
+.club{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px 22px;display:flex;flex-direction:column;overflow:hidden}
+.club-h{display:flex;align-items:baseline;gap:12px;margin:0 -22px 18px;padding:20px 22px;background:var(--c);color:#fff;position:relative}
+.club-h::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10)}
+.num{font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
 .club h3{font-size:21px;font-weight:700;letter-spacing:-.015em}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .facts dt{font-size:12px;color:var(--muted);margin-bottom:2px}
@@ -102,8 +103,8 @@ h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacin
 .tl li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
 .tl li+li{margin-top:8px}
 .tl img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%}
-.btn-line{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
-.btn-line:hover{background:var(--ink);color:#fff}
+.btn-line{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;border:1.5px solid var(--c);color:var(--c);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.btn-line:hover{background:var(--c);color:#fff}
 /* teachers */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -116,6 +117,7 @@ h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacin
 .tc li{font-size:14px;color:var(--muted);padding:3px 0 3px 14px;position:relative}
 .tc li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
 .scroll-hint{font-size:13px;color:var(--muted);margin-top:12px}
+.teach{background:#2B0B13;color:#fff} .teach .intro,.teach .scroll-hint{color:rgba(255,255,255,.65)} .teach .label{color:#E8C77E} .teach .role{color:#E8C77E} .teach .tc li{color:rgba(255,255,255,.72)} .teach .tc li::before{background:#E8C77E} .teach .tc img{background:#3A1620}
 /* gallery */
 .gallery{background:var(--soft)}
 .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -125,10 +127,10 @@ h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacin
 .g:first-child img{aspect-ratio:4/5}
 .g:last-child img{aspect-ratio:16/11}
 /* transfer */
-.transfer{display:grid;gap:20px;border:1px solid var(--line);border-radius:14px;padding:28px 22px}
-.transfer .ico{width:48px;height:48px;border-radius:12px;background:#F7E9EC;color:var(--accent);display:grid;place-items:center}
+.transfer{display:grid;gap:20px;border-radius:14px;padding:28px 22px;background:linear-gradient(120deg,#F5E6C4,#EFD7A4)}
+.transfer .ico{width:48px;height:48px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .transfer h3{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:8px}
-.transfer p{color:var(--muted)}
+.transfer p{color:#5A4A35}
 .transfer .date{display:inline-block;margin-top:14px;font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:2px}
 /* faq */
 .faq{max-width:780px}
@@ -155,13 +157,13 @@ details p{padding:0 0 20px;color:var(--muted)}
 .mapcard .cap span{font-size:13px;color:var(--muted)}
 .mapcard .cap .gis{flex:0 0 auto;background:#29A845;color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:8px}
 /* footer */
-footer{background:#141110;color:#B9B2AB;font-size:14px;padding:48px 0 calc(96px + env(safe-area-inset-bottom))}
+footer{background:#1E080D;color:#B9B2AB;font-size:14px;padding:48px 0 calc(96px + env(safe-area-inset-bottom))}
 .fgrid{display:grid;gap:28px}
 footer img{height:64px;margin-bottom:12px}
 footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:10px}
 footer a{text-decoration:none;display:block;padding:3px 0}
 footer a:hover{color:#fff}
-.copy{border-top:1px solid #2A2522;margin-top:32px;padding-top:20px;font-size:13px;color:#7D766F}
+.copy{border-top:1px solid #3A1A20;margin-top:32px;padding-top:20px;font-size:13px;color:#7D766F}
 /* mobile bar */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
 .mbar .btn{height:48px;flex:1}
@@ -240,49 +242,49 @@ footer a:hover{color:#fff}
   <p class="intro">Үйірмені таңдап, «Жазылу» батырмасын басыңыз — WhatsApp-та дайын хабарлама ашылады.</p>
   <div class="notice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><div><b>Сабақтар сенбі мен жексенбі өтеді.</b> <span>Орталық 11:00–18:00 аралығында ашық.</span></div></div>
   <div class="cgrid">
-<article class="club">
+<article class="club" style="--c:#9B1B30">
   <div class="club-h"><span class="num">01</span><h3>Ұлттық би</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Үлкен топ</td><td>13:00–14:00</td></tr><tr><td>Кіші топ</td><td>17:00–18:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-guldana.jpg" alt="" loading="lazy">Аухатова Гүлдана Бауыржанқызы</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D2%B0%D0%BB%D1%82%D1%82%D1%8B%D2%9B%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#2D4E9E">
   <div class="club-h"><span class="num">02</span><h3>Заманауи би</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Ортаңғы топ</td><td>16:00–17:00</td></tr><tr><td>Кіші топ</td><td>17:00–18:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-kalyzhan.jpg" alt="" loading="lazy">Аухатова Қалыжан Бауыржанқызы</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%97%D0%B0%D0%BC%D0%B0%D0%BD%D0%B0%D1%83%D0%B8%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#A8741F">
   <div class="club-h"><span class="num">03</span><h3>Домбыра</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>6–16 жас</dd></div><div><dt>Бағасы</dt><dd>15 000 ₸ <small>/ ай</small><span class="sub">айына 8 сабақ</span></dd></div></dl>
   <table class="sch"><tbody><tr><td>Орта топ</td><td>14:00</td></tr><tr><td>Кіші топ</td><td>15:00</td></tr><tr><td>Үлкен топ</td><td>16:00</td></tr><tr><td>Жаңа топ</td><td>16:00–17:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-erkinbek.jpg" alt="" loading="lazy">Сағындықов Еркінбек Төлегенұлы</li><li><img src="t-anar.jpg" alt="" loading="lazy">Қазиева Анар Гаділбекқызы</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%94%D0%BE%D0%BC%D0%B1%D1%8B%D1%80%D0%B0%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#6A3D9A">
   <div class="club-h"><span class="num">04</span><h3>Актерлік шеберлік</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>5–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Топ</td><td>12:30–14:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-dinara.jpg" alt="" loading="lazy">Далибаева Динара Даулетбековна</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%90%D0%BA%D1%82%D0%B5%D1%80%D0%BB%D1%96%D0%BA%20%D1%88%D0%B5%D0%B1%D0%B5%D1%80%D0%BB%D1%96%D0%BA%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#C02660">
   <div class="club-h"><span class="num">05</span><h3>Вокал</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Топ</td><td>11:00–14:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-kumys.jpg" alt="" loading="lazy">Жамекова Кумыс Жанабаевна</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%92%D0%BE%D0%BA%D0%B0%D0%BB%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#1F7F68">
   <div class="club-h"><span class="num">06</span><h3>Сурет</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Топ</td><td>11:00–14:00</td></tr></tbody></table>
   <ul class="tl"><li><img src="t-gulzhanat.jpg" alt="" loading="lazy">Мардекова Гульжанат Мугимгалиевна</li></ul>
   <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%A1%D1%83%D1%80%D0%B5%D1%82%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </article>
-<article class="club">
+<article class="club" style="--c:#2E2A27">
   <div class="club-h"><span class="num">07</span><h3>Шахмат</h3></div>
   <dl class="facts"><div><dt>Жасы</dt><dd>7–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
   <table class="sch"><tbody><tr><td>Топ</td><td>13:00–14:30</td></tr></tbody></table>
@@ -292,7 +294,7 @@ footer a:hover{color:#fff}
   </div>
 </div></section>
 
-<section id="teachers"><div class="wrap">
+<section class="teach" id="teachers"><div class="wrap">
   <div class="label">Жетекшілер</div>
   <h2>Балаларды кәсіби мамандар оқытады</h2>
   <p class="intro">Филармония, театр және оркестр әртістері, тәжірибелі педагогтар.</p>
