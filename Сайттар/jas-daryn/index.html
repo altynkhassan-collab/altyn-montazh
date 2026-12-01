@@ -5,294 +5,359 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jas Daryn өнер орталығы — Атырау</title>
 <meta name="description" content="Jas Daryn өнер орталығы, Атырау: ұлттық би, заманауи би, домбыра, вокал, сурет, актерлік шеберлік, шахмат. 4–16 жас.">
-<meta name="theme-color" content="#14100C">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Jas Daryn өнер орталығы">
-<meta property="og:description" content="7 үйірме · 4–16 жас · Атырау, Нұрсая, Үшқоңыр 9">
+<meta property="og:description" content="Балаларға арналған өнер орталығы · 4–16 жас · Атырау, Үшқоңыр 9">
 <meta property="og:image" content="building.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBF7F0;--bg2:#F3EBDD;--card:#FFFFFF;--line:#E9DDC8;--ink:#1B1410;--muted:#6F6257;--gold:#B8892F;--gold2:#E2BC6A;--red:#A8122A;--red2:#D23A42;--dark:#16110D}
+:root{--bg:#fff;--soft:#F6F3EE;--line:#E7E2DA;--ink:#1A1614;--muted:#6B645E;--accent:#9B1B30;--accent-d:#7E1426;--gold:#B08A3E}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-h2{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.02;letter-spacing:-.01em;margin-bottom:14px}
-h2 em{font-style:italic;color:var(--red)}
-.lead-t{color:var(--muted);font-size:16px;max-width:560px;margin-bottom:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;transition:transform .2s,box-shadow .2s}
-.btn:active{transform:scale(.97)}
-.btn.red{color:#fff;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 12px 30px rgba(168,18,42,.35)}
-.btn.glass{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.label{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px;letter-spacing:.02em}
+h2{font-size:clamp(28px,5vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+.intro{color:var(--muted);max-width:620px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-d)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--ink)}
 /* header */
-header.top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-header.top img{height:46px;display:block;filter:brightness(1.25)}
-header.top nav{display:none;gap:28px}
-header.top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;opacity:.9}
-header.top .cta{padding:10px 18px;font-size:13px}
-header.top.solid{background:rgba(251,247,240,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-header.top.solid nav a{color:var(--ink)}
-header.top.solid img{filter:none}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px}
+.brand span{font-size:13px;line-height:1.2;font-weight:600;color:var(--muted)}
+.brand b{display:block;color:var(--ink);font-size:15px;letter-spacing:.04em}
+.menu{display:none;gap:28px}
+.menu a{text-decoration:none;font-size:15px;font-weight:500;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:16px}
+.hdr-tel{display:none;text-decoration:none;font-weight:600;font-size:15px}
+.hdr .btn{height:42px;padding:0 16px;font-size:14px}
+.burger{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.burger i{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.drawer{display:none;border-top:1px solid var(--line);background:#fff}
+.drawer.open{display:block}
+.drawer a{display:block;padding:14px 20px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--dark)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.06);animation:zoom 14s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,8,.45) 0%,rgba(16,11,8,0) 22%,rgba(16,11,8,0) 38%,rgba(16,11,8,.7) 60%,rgba(16,11,8,.96) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:56px}
-.hero .pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:18px}
-.hero .pill i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
-.hero h1{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.9;letter-spacing:.01em;margin-bottom:16px}
-.hero h1 b{display:block;font-size:clamp(58px,15vw,128px);background:linear-gradient(180deg,#FFF3D6 10%,#E2BC6A 55%,#B8892F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 span{display:block;font-size:clamp(28px,6.5vw,52px);font-style:italic;font-weight:600;color:#fff;margin-top:4px}
-.hero p{font-size:15px;font-weight:500;color:rgba(255,255,255,.85);max-width:520px;margin-bottom:26px}
-.hero .acts{display:flex;gap:10px;max-width:520px}
-.hero .acts .btn{flex:1;padding:15px 12px;font-size:14px}
-.hero .meta{display:none;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:30px;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;max-width:560px}
-.hero .meta b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1;color:var(--gold2)}
-.hero .meta span{font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
-/* ticker */
-.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.ticker div{display:inline-block;animation:tk 28s linear infinite;padding-left:100%}
-@keyframes tk{to{transform:translateX(-100%)}}
+.hero{position:relative;color:#fff;background:#1a1614;min-height:calc(100svh - 68px);display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.82) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:48px}
+.hero .place{font-size:14px;font-weight:500;opacity:.85;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.hero h1{font-size:clamp(44px,11vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.hero h1 small{display:block;font-size:.42em;font-weight:500;letter-spacing:-.01em;margin-top:10px;opacity:.95}
+.hero p{max-width:520px;opacity:.85;margin:14px 0 26px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .acts .btn{flex:1 1 160px;max-width:240px}
+/* facts strip */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:1fr 1fr}
+.strip div.it{padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.strip div.it:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
+.strip div.it:nth-child(even){padding-left:16px}
+.strip div.it:nth-last-child(-n+2){border-bottom:0}
+.strip svg{color:var(--accent);flex:0 0 auto;margin-top:2px}
+.strip b{display:block;font-size:15px}
+.strip span{font-size:13px;color:var(--muted)}
 /* about */
-.about .grid{display:grid;gap:28px}
-.about .img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3}
-.about .img img{width:100%;height:100%;object-fit:cover;display:block}
-.about .img .badge{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.about .img .badge b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--red);line-height:1;display:block}
-.about .img .badge span{font-size:12px;color:var(--muted);font-weight:700}
-.about p{color:var(--muted);font-size:16px;margin-bottom:12px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.feat b{display:block;font-size:14px;margin-bottom:2px}
-.feat span{font-size:12px;color:var(--muted);font-weight:600}
+.about .grid{display:grid;gap:32px}
+.about .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--muted);margin-bottom:12px}
+.about ul{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+.about li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.about li span{color:var(--muted)}
+.about li b{font-weight:600;text-align:right}
 /* clubs */
-.clubs{background:var(--bg2)}
-.sched{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:22px;margin-bottom:22px;background:var(--dark);color:#fff}
-.sched .d{font-size:26px}
-.sched b{display:block;font-size:15px}
-.sched span{font-size:13px;color:rgba(255,255,255,.7);font-weight:600}
-.cgrid{display:grid;gap:14px}
-.club{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.club:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(80,50,20,.10)}
-.ch{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.ic{flex:0 0 50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#FFF1D6,#F3D9A2)}
-.ch h3{font-size:18px;font-weight:800;line-height:1.2}
-.age{display:inline-block;font-size:12px;font-weight:800;color:var(--red);background:rgba(168,18,42,.08);padding:3px 10px;border-radius:99px;margin-top:4px}
-.pr{margin-left:auto;text-align:right;font-weight:800;font-size:17px;white-space:nowrap}
-.pr small{display:block;font-size:11px;color:var(--muted);font-weight:700}
-.leads{display:block;text-decoration:none;color:inherit;padding:10px 12px;border-radius:16px;background:#FBF4E6;margin-bottom:12px}
-.lead{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
-.lead+.lead{margin-top:8px}
-.lead img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--gold2);flex:0 0 34px}
-.tm{list-style:none;margin-bottom:6px}
-.tm li{font-size:14px;font-weight:600;color:var(--muted);padding:5px 0 5px 24px;position:relative}
-.tm li::before{content:"🕐";position:absolute;left:0;font-size:13px}
-.note{font-size:12px;font-weight:800;color:var(--gold)}
-.lnk{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;color:var(--red);text-decoration:none;border-top:1px solid var(--line)}
-.lnk span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
+.clubs{background:var(--soft)}
+.notice{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:24px;font-size:15px}
+.notice svg{color:var(--accent);flex:0 0 auto}
+.notice span{color:var(--muted)}
+.cgrid{display:grid;gap:16px}
+.club{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.club-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.num{font-size:13px;font-weight:600;color:var(--gold)}
+.club h3{font-size:21px;font-weight:700;letter-spacing:-.015em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.facts dt{font-size:12px;color:var(--muted);margin-bottom:2px}
+.facts dd{font-weight:600;font-size:15px}
+.facts small{font-weight:500;color:var(--muted)}
+.facts .sub{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.sch{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+.sch td{padding:9px 0;border-top:1px solid var(--line)}
+.sch td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.sch td:first-child{color:var(--muted)}
+.tl{list-style:none;margin-bottom:18px}
+.tl li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.tl li+li{margin-top:8px}
+.tl img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.btn-line{margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.btn-line:hover{background:var(--ink);color:#fff}
 /* teachers */
-.teachers{background:var(--dark);color:#fff}
-.teachers h2 em{color:var(--gold2)}
-.teachers .lead-t{color:rgba(255,255,255,.65)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;margin:0 -20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.tc{flex:0 0 76%;scroll-snap-align:start;background:#211A14;border:1px solid rgba(226,188,106,.18);border-radius:24px;overflow:hidden}
-.tp{position:relative}
-.tp img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 15%;display:block}
-.tp .tag{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--gold2);color:var(--dark)}
-.tb{padding:16px 18px 20px}
-.tb h4{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.15;margin-bottom:10px;color:#FFF3D6}
-.tb ul{list-style:none}
-.tb li{font-size:13px;color:rgba(255,255,255,.68);font-weight:500;padding:4px 0 4px 18px;position:relative}
-.tb li::before{content:"✦";position:absolute;left:0;color:var(--gold2);font-size:10px;top:7px}
-.hint{font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}
-.teachers .hint{color:rgba(255,255,255,.5)}
+.tc{flex:0 0 78%;scroll-snap-align:start}
+.tc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:14px;background:var(--soft)}
+.tb{padding:14px 2px 0}
+.role{font-size:13px;font-weight:600;color:var(--accent)}
+.tc h3{font-size:18px;font-weight:700;line-height:1.3;margin:4px 0 8px;letter-spacing:-.01em}
+.tc ul{list-style:none}
+.tc li{font-size:14px;color:var(--muted);padding:3px 0 3px 14px;position:relative}
+.tc li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.scroll-hint{font-size:13px;color:var(--muted);margin-top:12px}
 /* gallery */
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g{position:relative;border-radius:20px;overflow:hidden}
-.g:first-child{grid-column:span 2}
-.g img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block}
-.g:first-child img{aspect-ratio:4/5} .g:last-child img{aspect-ratio:16/11} .g:last-child{grid-column:span 2}
-.g figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.92)}
-/* lira */
-.lira{position:relative;overflow:hidden;border-radius:28px;padding:30px 24px;background:linear-gradient(135deg,var(--red),#6E0A1B);color:#fff}
-.lira::after{content:"✦";position:absolute;right:-10px;top:-40px;font-size:200px;color:rgba(255,255,255,.07)}
-.lira .eyebrow{color:var(--gold2)}
-.lira h3{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1.05;margin-bottom:10px}
-.lira p{color:rgba(255,255,255,.85);font-weight:500;max-width:520px}
-.lira .d{display:inline-block;margin-top:18px;font-weight:800;color:var(--dark);background:var(--gold2);padding:10px 16px;border-radius:999px}
+.gallery{background:var(--soft)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g{overflow:hidden;border-radius:10px}
+.g img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.g:first-child,.g:last-child{grid-column:span 2}
+.g:first-child img{aspect-ratio:4/5}
+.g:last-child img{aspect-ratio:16/11}
+/* transfer */
+.transfer{display:grid;gap:20px;border:1px solid var(--line);border-radius:14px;padding:28px 22px}
+.transfer .ico{width:48px;height:48px;border-radius:12px;background:#F7E9EC;color:var(--accent);display:grid;place-items:center}
+.transfer h3{font-size:22px;font-weight:700;letter-spacing:-.015em;margin-bottom:8px}
+.transfer p{color:var(--muted)}
+.transfer .date{display:inline-block;margin-top:14px;font-weight:600;border-bottom:2px solid var(--accent);padding-bottom:2px}
 /* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:10px}
-summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-weight:800;font-size:20px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;font-size:14px;color:var(--muted);font-weight:500}
-/* contact */
-.contact{background:var(--bg2)}
-.cgrid2{display:grid;gap:12px}
-.ci{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink)}
-.ci .i{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#FBF4E6}
-.ci b{display:block;font-size:15px}
-.ci span{font-size:13px;color:var(--muted);font-weight:600}
-.ci.wa .i{background:#DCF8E5}
-.ci.gis{background:#1BA136;border-color:#1BA136;color:#fff} .ci.gis span{color:rgba(255,255,255,.85)} .ci.gis .i{background:#fff;color:#1BA136;font-size:12px;font-weight:800}
-.mapimg{border-radius:24px;overflow:hidden;position:relative;display:block}
-.mapimg img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%;display:block}
-.mapimg span{position:absolute;left:14px;bottom:14px;right:14px;background:#fff;border-radius:16px;padding:12px 14px;font-weight:800;font-size:14px;color:var(--ink);display:flex;justify-content:space-between}
-footer{background:var(--dark);color:rgba(255,255,255,.6);text-align:center;padding:40px 20px calc(110px + env(safe-area-inset-bottom));font-size:13px}
-footer img{height:80px;display:block;margin:0 auto 12px;filter:brightness(1.25)}
-footer a{color:var(--gold2);text-decoration:none;font-weight:700}
-.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(22,17,13,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .35s}
-.bar.show{transform:none}
-.bar .btn{flex:1;padding:14px}
-.bar .call{flex:0 0 50px;padding:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero>img,.ticker div{animation:none}}
-@media (min-width:760px){
-  .hero .meta{display:grid}
+summary::after{content:"";flex:0 0 12px;height:12px;margin-top:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) scale(.7);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) scale(.7)}
+details p{padding:0 0 20px;color:var(--muted)}
+/* contacts */
+.contacts{background:var(--soft)}
+.cgrid2{display:grid;gap:24px}
+.clist{list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+.clist li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.clist li:last-child{border-bottom:0}
+.clist svg{color:var(--accent);flex:0 0 auto;margin-top:2px}
+.clist small{display:block;font-size:13px;color:var(--muted)}
+.clist a,.clist b{display:block;text-decoration:none;font-weight:600}
+.mapcard{position:relative;border-radius:14px;overflow:hidden;display:block;text-decoration:none;color:var(--ink);min-height:280px}
+.mapcard img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;position:absolute;inset:0}
+.mapcard .cap{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:10px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mapcard .cap b{display:block;font-size:15px}
+.mapcard .cap span{font-size:13px;color:var(--muted)}
+.mapcard .cap .gis{flex:0 0 auto;background:#29A845;color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:8px}
+/* footer */
+footer{background:#141110;color:#B9B2AB;font-size:14px;padding:48px 0 calc(96px + env(safe-area-inset-bottom))}
+.fgrid{display:grid;gap:28px}
+footer img{height:64px;margin-bottom:12px}
+footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:10px}
+footer a{text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid #2A2522;margin-top:32px;padding-top:20px;font-size:13px;color:#7D766F}
+/* mobile bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.mbar .btn{height:48px;flex:1}
+.mbar .call{flex:0 0 48px;padding:0;border:1px solid var(--line);color:var(--ink)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+@media (min-width:768px){
+  section{padding:96px 0}
+  .strip .wrap{grid-template-columns:repeat(4,1fr)}
+  .strip div.it{border-bottom:0!important;padding:28px 20px!important;border-right:1px solid var(--line)}
+  .strip div.it:first-child{padding-left:0!important} .strip div.it:last-child{border-right:0}
+  .about .grid{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
   .cgrid{grid-template-columns:1fr 1fr}
-  .about .grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:56px}
-  .tc{flex-basis:300px}
-  .ggrid{grid-template-columns:repeat(3,1fr);grid-auto-rows:300px} .g img,.g:first-child img,.g:last-child img{aspect-ratio:auto;height:100%} .g:first-child{grid-column:span 2;grid-row:span 2} .g:last-child{grid-column:auto}
+  .tc{flex-basis:280px}
+  .ggrid{grid-template-columns:repeat(3,1fr);grid-auto-rows:280px}
+  .g img,.g:first-child img,.g:last-child img{aspect-ratio:auto}
+  .g:first-child{grid-column:span 2;grid-row:span 2} .g:last-child{grid-column:auto}
+  .transfer{grid-template-columns:auto 1fr;padding:36px;gap:28px}
   .cgrid2{grid-template-columns:1fr 1fr}
-  .faqw{max-width:760px}
-  .bar{left:auto;width:380px}
+  .fgrid{grid-template-columns:2fr 1fr 1fr}
+  .mbar{display:none} footer{padding-bottom:48px}
 }
-@media (min-width:1000px){header.top nav{display:flex} .cgrid{grid-template-columns:repeat(3,1fr)} .hero .wrap{padding-bottom:90px}}
+@media (min-width:1024px){
+  .menu,.hdr-tel{display:flex} .burger{display:none}
+  .cgrid{grid-template-columns:repeat(3,1fr)}
+  .hero .wrap{padding-bottom:80px}
+}
 </style>
 </head>
 <body>
-<header class="top" id="top"><div class="wrap">
-  <a href="#"><img src="logo.png" alt="Jas Daryn"></a>
-  <nav><a href="#about">Біз туралы</a><a href="#clubs">Үйірмелер</a><a href="#teachers">Жетекшілер</a><a href="#contact">Байланыс</a></nav>
-  <a class="btn red cta" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу</a>
-</div></header>
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.png" alt="Jas Daryn"><span><b>JAS DARYN</b>өнер орталығы</span></a>
+    <nav class="menu"><a href="#about">Біз туралы</a><a href="#clubs">Үйірмелер</a><a href="#teachers">Жетекшілер</a><a href="#contacts">Байланыс</a></nav>
+    <div class="hdr-r"><a class="hdr-tel" href="tel:+77014630494">8 701 463 04 94</a><a class="btn btn-primary" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу</a><button class="burger" id="burger" aria-label="Мәзір"><i></i></button></div>
+  </div>
+  <nav class="drawer" id="drawer"><a href="#about">Біз туралы</a><a href="#clubs">Үйірмелер мен баға</a><a href="#teachers">Жетекшілер</a><a href="#gallery">Фотолар</a><a href="#contacts">Байланыс</a></nav>
+</header>
 
 <section class="hero">
-  <img src="building.jpg" alt="Jas Daryn өнер орталығының ғимараты, Атырау">
+  <img src="building.jpg" alt="Jas Daryn өнер орталығының ғимараты">
   <div class="wrap">
-    <div class="pill"><i></i>Қабылдау ашық · 4–16 жас</div>
-    <h1><b>JAS DARYN</b><span>өнер орталығы</span></h1>
-    <p>Атыраудағы балаларға арналған өнер орталығы: би, домбыра, вокал, сурет, актерлік шеберлік және шахмат.</p>
-    <div class="acts"><a class="btn red" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 Баланы жазу</a><a class="btn glass" href="#clubs">Үйірмелер ↓</a></div>
-    <div class="meta"><div><b>2021</b><span>жылдан бері</span></div><div><b>7</b><span>үйірме</span></div><div><b>8</b><span>жетекші</span></div></div>
+    <div class="place"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Атырау, Нұрсая, Үшқоңыр 9</div>
+    <h1>JAS DARYN<small>өнер орталығы</small></h1>
+    <p>4–16 жастағы балаларға арналған би, домбыра, вокал, сурет, актерлік шеберлік және шахмат үйірмелері.</p>
+    <div class="acts"><a class="btn btn-primary" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Баланы жазу</a><a class="btn btn-ghost" href="#clubs">Үйірмелер</a></div>
   </div>
 </section>
-<div class="ticker" aria-hidden="true"><div>✦ Ұлттық би ✦ Заманауи би ✦ Домбыра ✦ Вокал ✦ Актерлік шеберлік ✦ Сурет ✦ Шахмат ✦ Ұлттық би ✦ Заманауи би ✦ Домбыра ✦ Вокал ✦ Актерлік шеберлік ✦ Сурет ✦ Шахмат ✦</div></div>
+
+<div class="strip"><div class="wrap">
+  <div class="it"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><div><b>2021 жылдан бері</b><span>тамызда ашылды</span></div></div>
+  <div class="it"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>7 үйірме</b><span>4–16 жас</span></div></div>
+  <div class="it"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><div><b>Сенбі, жексенбі</b><span>аптасына 2 күн</span></div></div>
+  <div class="it"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><b>11:00–18:00</b><span>жұмыс уақыты</span></div></div>
+</div></div>
 
 <section class="about" id="about"><div class="wrap grid">
-  <div class="img rv"><img src="dance-group.jpg" alt="Ұлттық би үйірмесінің шәкірттері" loading="lazy"><div class="badge"><b>4–16</b><span>жас аралығы</span></div></div>
-  <div>
-    <div class="eyebrow rv">Біз туралы</div>
-    <h2 class="rv">Өнер — балаға <em>сенім</em> береді</h2>
-    <p class="rv">Jas Daryn — 4 пен 16 жас аралығындағы балалардың шығармашылық дарынын ашатын өнер орталығы. Мұнда бала ұлттық өнерді үйренеді, сахнадан қорықпайды, өзіне сенеді.</p>
-    <p class="rv">Орталық 2021 жылдың тамызында ашылды.</p>
-    <div class="feats rv">
-      <div class="feat"><b>📅 Сб–Жс</b><span>аптасына 2 күн</span></div>
-      <div class="feat"><b>🕐 11:00–18:00</b><span>жұмыс уақыты</span></div>
-      <div class="feat"><b>🎓 8 жетекші</b><span>кәсіби мамандар</span></div>
-      <div class="feat"><b>📍 Нұрсая</b><span>Үшқоңыр көшесі, 9</span></div>
-    </div>
+  <div class="pic fade"><img src="dance-group.jpg" alt="Ұлттық би үйірмесінің шәкірттері" loading="lazy"></div>
+  <div class="fade">
+    <div class="label">Біз туралы</div>
+    <h2>Балалардың шығармашылық дарынын ашамыз</h2>
+    <p>Jas Daryn — 4 пен 16 жас аралығындағы балаларға арналған өнер орталығы. Мұнда бала ұлттық өнерді үйренеді, сахнадан қорықпайды, өзіне сенеді.</p>
+    <ul>
+      <li><span>Ашылған жылы</span><b>2021, тамыз</b></li>
+      <li><span>Жетекшілер</span><b>8 маман</b></li>
+      <li><span>Бағасы</span><b>12 000 ₸-ден / ай</b></li>
+      <li><span>Мекенжай</span><b>Нұрсая, Үшқоңыр көшесі, 9</b></li>
+    </ul>
   </div>
 </div></section>
 
 <section class="clubs" id="clubs"><div class="wrap">
-  <div class="eyebrow rv">Үйірмелер</div>
-  <h2 class="rv">Кесте мен <em>баға</em></h2>
-  <p class="lead-t rv">Үйірмені таңдап, «Жазылу» батырмасын басыңыз. WhatsApp-та дайын хабарлама ашылады.</p>
-  <div class="sched rv"><div class="d">📅</div><div><b>Сабақтар аптасына 2 күн: сенбі мен жексенбі</b><span>Орталық 11:00–18:00 ашық</span></div></div>
+  <div class="label">Үйірмелер</div>
+  <h2>Кесте мен баға</h2>
+  <p class="intro">Үйірмені таңдап, «Жазылу» батырмасын басыңыз — WhatsApp-та дайын хабарлама ашылады.</p>
+  <div class="notice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><div><b>Сабақтар сенбі мен жексенбі өтеді.</b> <span>Орталық 11:00–18:00 аралығында ашық.</span></div></div>
   <div class="cgrid">
-<article class="club rv"><div class="ch"><div class="ic">💃</div><div><h3>Ұлттық би</h3><span class="age">4–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-guldana.jpg" alt=""><span>Аухатова Гүлдана Бауыржанқызы</span></div></a><ul class="tm"><li>Үлкен топ — 13:00–14:00</li><li>Кіші топ — 17:00–18:00</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D2%B0%D0%BB%D1%82%D1%82%D1%8B%D2%9B%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">🕺</div><div><h3>Заманауи би</h3><span class="age">4–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-kalyzhan.jpg" alt=""><span>Аухатова Қалыжан Бауыржанқызы</span></div></a><ul class="tm"><li>Ортаңғы топ — 16:00–17:00</li><li>Кіші топ — 17:00–18:00</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%97%D0%B0%D0%BC%D0%B0%D0%BD%D0%B0%D1%83%D0%B8%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">🎻</div><div><h3>Домбыра</h3><span class="age">6–16 жас</span></div><div class="pr">15 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-erkinbek.jpg" alt=""><span>Сағындықов Еркінбек Төлегенұлы</span></div><div class="lead"><img src="t-anar.jpg" alt=""><span>Қазиева Анар Гаділбекқызы</span></div></a><ul class="tm"><li>Кіші топ — 15:00, жаңа топ — 16:00–17:00</li><li>Орта топ — 14:00, кіші топ — 15:00, үлкен топ — 16:00</li></ul><p class="note">айына 8 сабақ</p>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%94%D0%BE%D0%BC%D0%B1%D1%8B%D1%80%D0%B0%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">🎭</div><div><h3>Актерлік шеберлік</h3><span class="age">5–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-dinara.jpg" alt=""><span>Далибаева Динара Даулетбековна</span></div></a><ul class="tm"><li>12:30–14:00</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%90%D0%BA%D1%82%D0%B5%D1%80%D0%BB%D1%96%D0%BA%20%D1%88%D0%B5%D0%B1%D0%B5%D1%80%D0%BB%D1%96%D0%BA%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">🎤</div><div><h3>Вокал</h3><span class="age">4–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-kumys.jpg" alt=""><span>Жамекова Кумыс Жанабаевна</span></div></a><ul class="tm"><li>11:00–14:00</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%92%D0%BE%D0%BA%D0%B0%D0%BB%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">🎨</div><div><h3>Сурет</h3><span class="age">4–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-gulzhanat.jpg" alt=""><span>Мардекова Гульжанат Мугимгалиевна</span></div></a><ul class="tm"><li>11:00–14:00</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%A1%D1%83%D1%80%D0%B5%D1%82%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
-<article class="club rv"><div class="ch"><div class="ic">♟️</div><div><h3>Шахмат</h3><span class="age">7–16 жас</span></div><div class="pr">12 000 ₸<small>/ ай</small></div></div>
-<a class="leads" href="#teachers"><div class="lead"><img src="t-darkhan.jpg" alt=""><span>Медеуов Дархан Отанович</span></div></a><ul class="tm"><li>13:00–14:30</li></ul>
-<a class="lnk" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%A8%D0%B0%D1%85%D0%BC%D0%B0%D1%82%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <span>→</span></a></article>
+<article class="club">
+  <div class="club-h"><span class="num">01</span><h3>Ұлттық би</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Үлкен топ</td><td>13:00–14:00</td></tr><tr><td>Кіші топ</td><td>17:00–18:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-guldana.jpg" alt="" loading="lazy">Аухатова Гүлдана Бауыржанқызы</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D2%B0%D0%BB%D1%82%D1%82%D1%8B%D2%9B%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">02</span><h3>Заманауи би</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Ортаңғы топ</td><td>16:00–17:00</td></tr><tr><td>Кіші топ</td><td>17:00–18:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-kalyzhan.jpg" alt="" loading="lazy">Аухатова Қалыжан Бауыржанқызы</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%97%D0%B0%D0%BC%D0%B0%D0%BD%D0%B0%D1%83%D0%B8%20%D0%B1%D0%B8%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">03</span><h3>Домбыра</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>6–16 жас</dd></div><div><dt>Бағасы</dt><dd>15 000 ₸ <small>/ ай</small><span class="sub">айына 8 сабақ</span></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Орта топ</td><td>14:00</td></tr><tr><td>Кіші топ</td><td>15:00</td></tr><tr><td>Үлкен топ</td><td>16:00</td></tr><tr><td>Жаңа топ</td><td>16:00–17:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-erkinbek.jpg" alt="" loading="lazy">Сағындықов Еркінбек Төлегенұлы</li><li><img src="t-anar.jpg" alt="" loading="lazy">Қазиева Анар Гаділбекқызы</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%94%D0%BE%D0%BC%D0%B1%D1%8B%D1%80%D0%B0%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">04</span><h3>Актерлік шеберлік</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>5–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Топ</td><td>12:30–14:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-dinara.jpg" alt="" loading="lazy">Далибаева Динара Даулетбековна</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%90%D0%BA%D1%82%D0%B5%D1%80%D0%BB%D1%96%D0%BA%20%D1%88%D0%B5%D0%B1%D0%B5%D1%80%D0%BB%D1%96%D0%BA%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">05</span><h3>Вокал</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Топ</td><td>11:00–14:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-kumys.jpg" alt="" loading="lazy">Жамекова Кумыс Жанабаевна</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%92%D0%BE%D0%BA%D0%B0%D0%BB%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">06</span><h3>Сурет</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>4–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Топ</td><td>11:00–14:00</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-gulzhanat.jpg" alt="" loading="lazy">Мардекова Гульжанат Мугимгалиевна</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%A1%D1%83%D1%80%D0%B5%D1%82%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
+<article class="club">
+  <div class="club-h"><span class="num">07</span><h3>Шахмат</h3></div>
+  <dl class="facts"><div><dt>Жасы</dt><dd>7–16 жас</dd></div><div><dt>Бағасы</dt><dd>12 000 ₸ <small>/ ай</small></dd></div></dl>
+  <table class="sch"><tbody><tr><td>Топ</td><td>13:00–14:30</td></tr></tbody></table>
+  <ul class="tl"><li><img src="t-darkhan.jpg" alt="" loading="lazy">Медеуов Дархан Отанович</li></ul>
+  <a class="btn-line" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20%C2%AB%D0%A8%D0%B0%D1%85%D0%BC%D0%B0%D1%82%C2%BB%20%D2%AF%D0%B9%D1%96%D1%80%D0%BC%D0%B5%D1%81%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</article>
   </div>
 </div></section>
 
-<section class="teachers" id="teachers"><div class="wrap">
-  <div class="eyebrow rv">Жетекшілер</div>
-  <h2 class="rv">Балаңызды <em>кәсіби мамандар</em> оқытады</h2>
-  <p class="lead-t rv">Жетекшілеріміз — филармония, театр мен оркестр әртістері және тәжірибелі педагогтар.</p>
-  <div class="rail"><article class="tc"><div class="tp"><img src="t-guldana.jpg" alt="Аухатова Гүлдана Бауыржанқызы" loading="lazy"><span class="tag">Ұлттық би</span></div><div class="tb"><h4>Аухатова Гүлдана Бауыржанқызы</h4><ul><li>Кіші өнер академиясы, хореография мамандығы</li><li>М. Өтемісов атындағы Батыс Қазақстан университеті, хореография мамандығы</li><li>Н. Жантөрин атындағы филармонияның «Інжу-маржан» би ансамблінің әртісі</li></ul></div></article><article class="tc"><div class="tp"><img src="t-kalyzhan.jpg" alt="Аухатова Қалыжан Бауыржанқызы" loading="lazy"><span class="tag">Заманауи би</span></div><div class="tb"><h4>Аухатова Қалыжан Бауыржанқызы</h4><ul><li>Н. Тілендиев атындағы Кіші өнер академиясы, хореография бөлімі</li><li>М. Өтемісұлы атындағы Батыс Қазақстан университеті, хореография мамандығы</li></ul></div></article><article class="tc"><div class="tp"><img src="t-erkinbek.jpg" alt="Сағындықов Еркінбек Төлегенұлы" loading="lazy"><span class="tag">Домбыра</span></div><div class="tb"><h4>Сағындықов Еркінбек Төлегенұлы</h4><ul><li>Гурьев музыкалық училищесі, Х. Досмұхамедов атындағы Атырау университеті</li><li>1991 жылдан бері Д. Нұрпейісова атындағы академиялық халық аспаптар оркестрінің әртісі</li></ul></div></article><article class="tc"><div class="tp"><img src="t-anar.jpg" alt="Қазиева Анар Гаділбекқызы" loading="lazy"><span class="tag">Домбыра</span></div><div class="tb"><h4>Қазиева Анар Гаділбекқызы</h4><ul><li>Атырау музыка колледжі, домбыра мамандығы</li><li>Х. Досмұхамедов атындағы Атырау университеті</li><li>2000 жылдан бері Д. Нұрпейісова атындағы қазақ халық аспаптары оркестрінің әртісі</li></ul></div></article><article class="tc"><div class="tp"><img src="t-dinara.jpg" alt="Далибаева Динара Даулетбековна" loading="lazy"><span class="tag">Актерлік шеберлік</span></div><div class="tb"><h4>Далибаева Динара Даулетбековна</h4><ul><li>А. Мусахожаева атындағы Қазақ ұлттық музыка академиясы, кино және театр актрисасы</li><li>Махамбет атындағы Атырау академиялық қазақ драма театрының актрисасы</li></ul></div></article><article class="tc"><div class="tp"><img src="t-kumys.jpg" alt="Жамекова Кумыс Жанабаевна" loading="lazy"><span class="tag">Вокал</span></div><div class="tb"><h4>Жамекова Кумыс Жанабаевна</h4><ul><li>Құрманғазы атындағы мемлекеттік консерватория түлегі (1988)</li><li>Б. Байқадамов атындағы мемлекеттік хор капелласының әншісі болған</li><li>Х. Досмұхамедов атындағы Атырау университетінің аға оқытушысы</li></ul></div></article><article class="tc"><div class="tp"><img src="t-gulzhanat.jpg" alt="Мардекова Гульжанат Мугимгалиевна" loading="lazy"><span class="tag">Сурет</span></div><div class="tb"><h4>Мардекова Гульжанат Мугимгалиевна</h4><ul><li>Х. Досмұхамедов атындағы Атырау университеті, «Бейнелеу өнері және көркем еңбек» мамандығы</li><li>С. Зиманов атындағы орта мектептің көркем еңбек пәнінің мұғалімі</li></ul></div></article><article class="tc"><div class="tp"><img src="t-darkhan.jpg" alt="Медеуов Дархан Отанович" loading="lazy"><span class="tag">Шахмат</span></div><div class="tb"><h4>Медеуов Дархан Отанович</h4><ul><li>Ж. Молдағалиев атындағы мамандандырылған мектеп-лицей-интернатының дене шынықтыру пәнінің мұғалімі</li></ul></div></article></div>
-  <p class="hint">← Жылжытып көріңіз · 8 жетекші</p>
+<section id="teachers"><div class="wrap">
+  <div class="label">Жетекшілер</div>
+  <h2>Балаларды кәсіби мамандар оқытады</h2>
+  <p class="intro">Филармония, театр және оркестр әртістері, тәжірибелі педагогтар.</p>
+  <div class="rail"><article class="tc"><img src="t-guldana.jpg" alt="Аухатова Гүлдана Бауыржанқызы" loading="lazy"><div class="tb"><span class="role">Ұлттық би</span><h3>Аухатова Гүлдана Бауыржанқызы</h3><ul><li>Кіші өнер академиясы, хореография мамандығы</li><li>М. Өтемісов атындағы Батыс Қазақстан университеті, хореография мамандығы</li><li>Н. Жантөрин атындағы филармонияның «Інжу-маржан» би ансамблінің әртісі</li></ul></div></article><article class="tc"><img src="t-kalyzhan.jpg" alt="Аухатова Қалыжан Бауыржанқызы" loading="lazy"><div class="tb"><span class="role">Заманауи би</span><h3>Аухатова Қалыжан Бауыржанқызы</h3><ul><li>Н. Тілендиев атындағы Кіші өнер академиясы, хореография бөлімі</li><li>М. Өтемісұлы атындағы Батыс Қазақстан университеті, хореография мамандығы</li></ul></div></article><article class="tc"><img src="t-erkinbek.jpg" alt="Сағындықов Еркінбек Төлегенұлы" loading="lazy"><div class="tb"><span class="role">Домбыра</span><h3>Сағындықов Еркінбек Төлегенұлы</h3><ul><li>Гурьев музыкалық училищесі, Х. Досмұхамедов атындағы Атырау университеті</li><li>1991 жылдан бері Д. Нұрпейісова атындағы академиялық халық аспаптар оркестрінің әртісі</li></ul></div></article><article class="tc"><img src="t-anar.jpg" alt="Қазиева Анар Гаділбекқызы" loading="lazy"><div class="tb"><span class="role">Домбыра</span><h3>Қазиева Анар Гаділбекқызы</h3><ul><li>Атырау музыка колледжі, домбыра мамандығы</li><li>Х. Досмұхамедов атындағы Атырау университеті</li><li>2000 жылдан бері Д. Нұрпейісова атындағы қазақ халық аспаптары оркестрінің әртісі</li></ul></div></article><article class="tc"><img src="t-dinara.jpg" alt="Далибаева Динара Даулетбековна" loading="lazy"><div class="tb"><span class="role">Актерлік шеберлік</span><h3>Далибаева Динара Даулетбековна</h3><ul><li>А. Мусахожаева атындағы Қазақ ұлттық музыка академиясы, кино және театр актрисасы</li><li>Махамбет атындағы Атырау академиялық қазақ драма театрының актрисасы</li></ul></div></article><article class="tc"><img src="t-kumys.jpg" alt="Жамекова Кумыс Жанабаевна" loading="lazy"><div class="tb"><span class="role">Вокал</span><h3>Жамекова Кумыс Жанабаевна</h3><ul><li>Құрманғазы атындағы мемлекеттік консерватория түлегі (1988)</li><li>Б. Байқадамов атындағы мемлекеттік хор капелласының әншісі болған</li><li>Х. Досмұхамедов атындағы Атырау университетінің аға оқытушысы</li></ul></div></article><article class="tc"><img src="t-gulzhanat.jpg" alt="Мардекова Гульжанат Мугимгалиевна" loading="lazy"><div class="tb"><span class="role">Сурет</span><h3>Мардекова Гульжанат Мугимгалиевна</h3><ul><li>Х. Досмұхамедов атындағы Атырау университеті, «Бейнелеу өнері және көркем еңбек» мамандығы</li><li>С. Зиманов атындағы орта мектептің көркем еңбек пәнінің мұғалімі</li></ul></div></article><article class="tc"><img src="t-darkhan.jpg" alt="Медеуов Дархан Отанович" loading="lazy"><div class="tb"><span class="role">Шахмат</span><h3>Медеуов Дархан Отанович</h3><ul><li>Ж. Молдағалиев атындағы мамандандырылған мектеп-лицей-интернатының дене шынықтыру пәнінің мұғалімі</li></ul></div></article></div>
+  <p class="scroll-hint">Жылжытып көріңіз →</p>
+</div></section>
+
+<section class="gallery" id="gallery"><div class="wrap">
+  <div class="label">Фотолар</div>
+  <h2>Біздің шәкірттер</h2>
+  <div class="ggrid" style="margin-top:28px"><figure class="g"><img src="award1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dance-group.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dombra1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dance1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dombra2.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="award2.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure></div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="eyebrow rv">Шәкірттеріміз</div>
-  <h2 class="rv">Сахнадағы <em>сәттер</em></h2>
-  <div class="ggrid"><figure class="g"><img src="award1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dance-group.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dombra1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dance1.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="dombra2.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure><figure class="g"><img src="award2.jpg" alt="Jas Daryn шәкірттері" loading="lazy"></figure></div>
+  <div class="transfer">
+    <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+    <div><h3>Басқа орталықтан ауысу</h3><p>Басқа өнер орталығында оқитын балалар «ЛИРА» бағдарламасы бойынша біздің орталыққа ауыса алады.</p><span class="date">Әр айдың 1–10 күндері</span></div>
+  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-  <div class="lira rv">
-    <div class="eyebrow">«ЛИРА» бағдарламасы</div>
-    <h3>Басқа орталықтан ауысқыңыз келе ме?</h3>
-    <p>Басқа өнер орталығында оқитын балалар «ЛИРА» бағдарламасы бойынша біздің орталыққа ауыса алады.</p>
-    <span class="d">📆 Әр айдың 1–10 күндері</span>
+  <div class="label">Сұрақ-жауап</div>
+  <h2>Жиі қойылатын сұрақтар</h2>
+  <div class="faq" style="margin-top:24px">
+    <details><summary>Неше жастан қабылдайсыздар?</summary><p>4 жастан 16 жасқа дейін. Домбыраға — 6 жастан, актерлік шеберлікке — 5 жастан, шахматқа — 7 жастан.</p></details>
+    <details><summary>Сабақ қай күндері өтеді?</summary><p>Аптасына 2 күн: сенбі және жексенбі. Орталық 11:00-ден 18:00-ге дейін ашық.</p></details>
+    <details><summary>Бағасы қанша?</summary><p>Домбыра — айына 15 000 ₸ (8 сабақ). Қалған үйірмелер — айына 12 000 ₸.</p></details>
+    <details><summary>Басқа орталықтан ауысуға бола ма?</summary><p>Иә, «ЛИРА» бағдарламасы бойынша әр айдың 1–10 күндері аралығында ауысуға болады.</p></details>
+    <details><summary>Қалай жазыламыз?</summary><p>«Жазылу» батырмасын басып, WhatsApp-қа жазыңыз немесе 8 701 463 04 94 нөміріне қоңырау шалыңыз.</p></details>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap faqw">
-  <div class="eyebrow rv">Сұрақ-жауап</div>
-  <h2 class="rv">Ата-аналар <em>сұрайды</em></h2>
-  <details><summary>Неше жастан қабылдайсыздар?</summary><p>4 жастан 16 жасқа дейін. Домбыраға — 6 жастан, актерлік шеберлікке — 5 жастан, шахматқа — 7 жастан.</p></details>
-  <details><summary>Сабақ қай күндері өтеді?</summary><p>Аптасына 2 күн: сенбі және жексенбі. Орталық 11:00-ден 18:00-ге дейін ашық.</p></details>
-  <details><summary>Бағасы қанша?</summary><p>Домбыра — айына 15 000 ₸ (8 сабақ). Қалған үйірмелер — айына 12 000 ₸.</p></details>
-  <details><summary>Басқа орталықтан ауысуға бола ма?</summary><p>Иә, «ЛИРА» бағдарламасы бойынша әр айдың 1–10 күндері аралығында ауысуға болады.</p></details>
-  <details><summary>Қалай жазыламыз?</summary><p>«Баланы жазу» батырмасын басып, WhatsApp-қа жазыңыз немесе қоңырау шалыңыз.</p></details>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow">Байланыс</div>
-  <h2>Бізге <em>келіңіз</em></h2>
-  <div class="cgrid2">
-    <a class="mapimg" href="https://2gis.kz/atyrau/search/%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%2C%20%D2%AE%D1%88%D2%9B%D0%BE%D2%A3%D1%8B%D1%80%209"><img src="building.jpg" alt="Орталық ғимараты" loading="lazy"><span>📍 Картадан ашу <em style="color:var(--red);font-style:normal">2GIS →</em></span></a>
-    <div style="display:grid;gap:10px;align-content:start">
-      <a class="ci wa" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><div class="i">💬</div><div><b>WhatsApp</b><span>8 701 463 04 94</span></div></a>
-      <a class="ci" href="tel:+77014630494"><div class="i">📞</div><div><b>Қоңырау шалу</b><span>8 701 463 04 94 · 8 707 755 73 88</span></div></a>
-      <a class="ci" href="https://instagram.com/jas_daryn_atyrau"><div class="i">📸</div><div><b>Instagram</b><span>@jas_daryn_atyrau</span></div></a>
-      <a class="ci gis" href="https://2gis.kz/atyrau/search/%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%2C%20%D2%AE%D1%88%D2%9B%D0%BE%D2%A3%D1%8B%D1%80%209"><div class="i">2GIS</div><div><b>2GIS-тен ашу · маршрут</b><span>Атырау қ., Нұрсая, Үшқоңыр көшесі, 9</span></div></a>
-      <div class="ci"><div class="i">🕐</div><div><b>Жұмыс уақыты</b><span>Сенбі–жексенбі, 11:00–18:00</span></div></div>
-    </div>
+<section class="contacts" id="contacts"><div class="wrap">
+  <div class="label">Байланыс</div>
+  <h2>Бізге келіңіз</h2>
+  <div class="cgrid2" style="margin-top:28px">
+    <ul class="clist">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><small>Мекенжай</small><a href="https://2gis.kz/atyrau/search/%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%2C%20%D2%AE%D1%88%D2%9B%D0%BE%D2%A3%D1%8B%D1%80%209">Атырау қ., Нұрсая, Үшқоңыр көшесі, 9</a></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><small>Телефон</small><a href="tel:+77014630494">8 701 463 04 94</a><a href="tel:+77077557388">8 707 755 73 88</a></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><div><small>WhatsApp</small><a href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазу</a></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><div><small>Instagram</small><a href="https://instagram.com/jas_daryn_atyrau">@jas_daryn_atyrau</a></div></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><small>Жұмыс уақыты</small><b>Сенбі–жексенбі, 11:00–18:00</b></div></li>
+    </ul>
+    <a class="mapcard" href="https://2gis.kz/atyrau/search/%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%2C%20%D2%AE%D1%88%D2%9B%D0%BE%D2%A3%D1%8B%D1%80%209"><img src="building.jpg" alt="Орталық ғимараты" loading="lazy"><div class="cap"><div><b>Картадан ашу</b><span>Маршрут құру</span></div><span class="gis">2GIS</span></div></a>
   </div>
 </div></section>
 
-<footer><img src="logo.png" alt="Jas Daryn">Jas Daryn өнер орталығы · Атырау<br><a href="https://instagram.com/jas_daryn_atyrau">@jas_daryn_atyrau</a><br><br>© 2021–2026</footer>
-<div class="bar" id="bar"><a class="btn red" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 Баланы жазу</a><a class="btn call" href="tel:+77014630494" aria-label="Қоңырау шалу">📞</a></div>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><img src="logo.png" alt="Jas Daryn"><p>Jas Daryn өнер орталығы — Атыраудағы балаларға арналған би, музыка, сурет және театр үйірмелері.</p></div>
+    <div><h4>Бөлімдер</h4><a href="#about">Біз туралы</a><a href="#clubs">Үйірмелер</a><a href="#teachers">Жетекшілер</a><a href="#contacts">Байланыс</a></div>
+    <div><h4>Байланыс</h4><a href="tel:+77014630494">8 701 463 04 94</a><a href="tel:+77077557388">8 707 755 73 88</a><a href="https://instagram.com/jas_daryn_atyrau">Instagram</a><a href="https://2gis.kz/atyrau/search/%D0%9D%D2%B1%D1%80%D1%81%D0%B0%D1%8F%2C%20%D2%AE%D1%88%D2%9B%D0%BE%D2%A3%D1%8B%D1%80%209">2GIS</a></div>
+  </div>
+  <div class="copy">© 2021–2026 Jas Daryn өнер орталығы. Атырау.</div>
+</div></footer>
+
+<div class="mbar"><a class="btn btn-primary" href="https://wa.me/77014630494?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%91%D0%B0%D0%BB%D0%B0%D0%BC%D0%B4%D1%8B%20Jas%20Daryn%20%D3%A9%D0%BD%D0%B5%D1%80%20%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%93%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp-қа жазу</a><a class="btn call" href="tel:+77014630494" aria-label="Қоңырау шалу"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
 
 <script>
-var hd=document.getElementById('top'),bar=document.getElementById('bar');
-function onS(){var y=scrollY;hd.classList.toggle('solid',y>innerHeight*.6);bar.classList.toggle('show',y>innerHeight*.7);
-  if(innerHeight+y>=document.documentElement.scrollHeight-500)document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});}
-addEventListener('scroll',onS,{passive:true});onS();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+var b=document.getElementById('burger'),d=document.getElementById('drawer');
+b.onclick=function(){d.classList.toggle('open')};
+d.querySelectorAll('a').forEach(function(a){a.onclick=function(){d.classList.remove('open')}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fade').forEach(function(el){io.observe(el)});
+setTimeout(function(){document.querySelectorAll('.fade').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},300);
 </script>
 </body>
 </html>
