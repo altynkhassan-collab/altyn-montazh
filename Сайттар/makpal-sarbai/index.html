@@ -125,6 +125,21 @@
   .links a span{color:var(--gold2);font-weight:300;font-size:15px}
   footer{text-align:center;color:var(--muted);font-size:13px;font-weight:300;padding:10px 16px 24px}
   footer .orn{margin-bottom:12px}
+
+  .mod{padding:0;margin-bottom:14px;overflow:hidden}
+  .mod summary{display:block;padding:0}
+  .mod .pic{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+  .mod .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .mod[open] .pic img{transform:scale(1.04)}
+  .mod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,36,27,.55))}
+  .mod .no{position:absolute;left:14px;top:14px;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif Display",serif;font-size:21px;color:#04241B;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .mod .ttl{display:flex;align-items:center;gap:10px;padding:16px 18px;font-family:"Noto Serif Display",serif;font-size:20px;line-height:1.25}
+  .mod .ttl small{display:block;font-family:Montserrat;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:3px}
+  .mod .ttl::after{content:"+";margin-left:auto;font-family:Montserrat;font-weight:300;font-size:28px;color:var(--gold2)}
+  .mod[open] .ttl::after{content:"−"}
+  .mod ul{list-style:none;padding:0 18px 14px}
+  .mod li{font-size:16px;color:var(--muted);font-weight:300;padding:9px 0 9px 24px;position:relative;border-top:1px solid rgba(212,175,55,.10)}
+  .mod li::before{content:"◆";position:absolute;left:2px;color:var(--em);font-size:10px;top:14px}
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:rgba(4,36,27,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .bar .btn{padding:16px}
   .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -180,7 +195,7 @@
       <div class="kicker rv" style="justify-content:center">Авторлық курс</div>
       <h2 class="rv">CLEANING<br>BUSINESS PRO</h2>
       <p class="text rv">Өз клининг компанияңызды <b>нөлден ашып</b>, жүйелі бизнеске айналдыруды үйрететін курс.</p>
-      <div class="chips rv"><span>🗓 2 ай</span><span>📚 8 модуль</span><span>📝 Әр аптада практика</span></div>
+      <div class="chips rv"><span>🗓 2 ай</span><span>📚 8 модуль</span><span>📂 Дайын материалдар</span></div>
     </div>
   </div>
 </section>
@@ -192,7 +207,7 @@
     <div class="list">
       <div class="item glass rv"><div class="n">✦</div><div><h3>Клининг бизнесін нөлден ашқыңыз келсе</h3><p>Нарықты зерттеуден бастап ЖК ашу мен алғашқы тапсырысқа дейін</p></div></div>
       <div class="item glass rv"><div class="n">✦</div><div><h3>Клинингіңіз бар, бірақ өсе алмай жүрсеңіз</h3><p>Команда, корпоративтік клиенттер және масштабтау жүйесі</p></div></div>
-      <div class="item glass rv"><div class="n">✦</div><div><h3>Нақты нәтиже керек болса</h3><p>Әр аптаның соңында дайын жұмыс тапсырасыз — теория емес, практика</p></div></div>
+      <div class="item glass rv"><div class="n">✦</div><div><h3>Дайын жұмыс құралдары керек болса</h3><p>Прайс-лист, калькулятор, скрипттер, келісімшарт үлгісі — бәрі дайын</p></div></div>
     </div>
   </div>
 </section>
@@ -201,56 +216,48 @@
   <div class="wrap">
     <div class="kicker rv">Бағдарлама</div>
     <h2 class="rv">2 ай · 8 модуль</h2>
-    <p class="text rv" style="margin:-4px 0 18px">Әр модуль — бір апта: нақты тақырыптар, сабақтар және практикалық тапсырма. Модульді басып, бағдарламасын оқыңыз 👇</p>
-      <details class="week glass rv"><summary><span class="wn">1</span><span><small>1-модуль · 1-апта</small>Клининг бизнесін нөлден бастау</span></summary>
-        <p class="goal">Клининг бизнесінің құрылымын түсініп, өз компанияңызды ашуға дайындаласыз.</p>
-        <ul><li>Клининг бизнесі дегеніміз не?</li><li>Клинингтің қандай бағыттары бар?</li><li>Үй клинингі, генеральная уборка, послестроительная уборка</li><li>Кеңсе және коммерциялық ғимараттарды тазалау</li><li>Өз қалаңдағы клининг нарығын зерттеу</li><li>Бәсекелестерді талдау</li><li>Мақсатты аудиторияны анықтау</li><li>Компанияға атау таңдау және бренд қалыптастыру</li><li>ЖК ашу және заңды жұмыс істеу негіздері</li><li>Бастапқы капиталды есептеу</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Өз клининг компанияңыздың бизнес-концепциясын дайындау</div>
+    <p class="text rv" style="margin:-4px 0 18px">Модульді басып, ішінде не үйретілетінін оқыңыз 👇</p>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m1.jpg" alt="" loading="lazy"><span class="no">1</span></div>
+        <div class="ttl"><span><small>1-модуль</small>Клининг бизнесіне кіріспе</span></div></summary>
+        <ul><li>Клининг бизнесі деген не?</li><li>Қандай қызмет түрлерінен бастау керек?</li><li>Нарықты зерттеу және бәсекелестерді талдау</li><li>Бастапқы капитал қанша қажет?</li><li>Қандай қызмет тиімді?</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">2</span><span><small>2-модуль · 2-апта</small>Құрал-жабдық және кәсіби химия</span></summary>
-        <p class="goal">Клининг жұмысына қажетті құралдарды дұрыс таңдауды үйренесіз.</p>
-        <ul><li>Негізгі құрал-жабдықтар</li><li>Кәсіби шаңсорғыш түрлері</li><li>Еден жуатын аппараттар</li><li>Терезе тазалайтын құралдар</li><li>Кәсіби химиялық заттар</li><li>Әртүрлі беттерге арналған химия</li><li>Құрал-жабдықты қайдан сатып алу керек?</li><li>Бастапқыда қандай құралдар міндетті?</li><li>Қауіпсіздік ережелері</li><li>Құрал-жабдыққа кететін шығынды есептеу</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Құрал-жабдықтар тізімін және сатып алу бюджетін жасау</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m2.jpg" alt="" loading="lazy"><span class="no">2</span></div>
+        <div class="ttl"><span><small>2-модуль</small>Құрал-жабдық және химия</span></div></summary>
+        <ul><li>Қандай құрал-жабдық сатып алу керек?</li><li>Кәсіби химиялық құралдар</li><li>Қандай техника міндетті?</li><li>Бюджетті тиімді бөлу</li><li>Қайдан және қалай арзан алуға болады?</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">3</span><span><small>3-модуль · 3-апта</small>Қызмет түрлері және баға қою</span></summary>
-        <p class="goal">Клининг қызметтерін дұрыс бағалап, табысты есептеуді үйренесіз.</p>
-        <ul><li>Генеральная уборка жүргізу</li><li>Поддерживающая уборка</li><li>Послестроительная уборка</li><li>Терезе және витрина тазалау</li><li>Жұмсақ жиһаз тазалау</li><li>Кеңсе клинингі</li><li>Бір тапсырыстың бағасын есептеу</li><li>Қызметкерлердің жалақысын есептеу</li><li>Шығын мен таза пайданы анықтау</li><li>Прайс-лист жасау</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Өз компанияңыздың дайын прайс-листін құрастыру</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m3.jpg" alt="" loading="lazy"><span class="no">3</span></div>
+        <div class="ttl"><span><small>3-модуль</small>Команда жинау және басқару</span></div></summary>
+        <ul><li>Алғашқы қызметкерлерді қайдан табу?</li><li>Қызметкерлерді іріктеу</li><li>Жұмысқа қабылдау және оқыту</li><li>Еңбекақы жүйесін құру</li><li>5 адамнан 50–100 адамға дейін өсу</li><li>Команданы бақылау</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">4</span><span><small>4-модуль · 4-апта</small>Клиент тарту және маркетинг</span></summary>
-        <p class="goal">Алғашқы клиенттерді тауып, тұрақты тапсырыс алуды үйренесіз.</p>
-        <ul><li>Instagram бизнес парақшасын ашу</li><li>Парақшаны дұрыс безендіру</li><li>Логотип және визуал дайындау</li><li>Контент стратегиясын құру</li><li>Reels және Stories түсіру</li><li>Клинингке арналған жарнамалық видео жасау</li><li>Instagram таргет жарнамасы</li><li>WhatsApp Business баптау</li><li>Клиентпен сөйлесу скрипттері</li><li>Алғашқы клиенттерді табу жолдары</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Instagram парақшасын дайындап, алғашқы жарнамалық ұсынысты жасау</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m4.jpg" alt="" loading="lazy"><span class="no">4</span></div>
+        <div class="ttl"><span><small>4-модуль</small>Клининг қызметін көрсету</span></div></summary>
+        <ul><li>Генеральная уборка</li><li>Поддерживающая уборка</li><li>Послестроительная уборка</li><li>Кеңсе және коммерциялық ғимараттарды тазалау</li><li>Жұмыс стандарттары</li><li>Сапаны бақылау және клиент шағымымен жұмыс</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">5</span><span><small>5-модуль · 5-апта</small>Команда жинау және қызметкерлермен жұмыс</span></summary>
-        <p class="goal">Компанияға қызметкерлер жинап, команданы басқаруды үйренесіз.</p>
-        <ul><li>Алғашқы қызметкерлерді қайдан табуға болады?</li><li>Қызметкерді жұмысқа қабылдау</li><li>Сұхбат жүргізу әдістері</li><li>Қызметкерлерді оқыту</li><li>Жұмыс міндеттерін бөлу</li><li>Еңбекақы төлеу жүйесі</li><li>Жұмыс кестесін жасау</li><li>Қызметкерлерді ынталандыру</li><li>Жауапсыз қызметкерлермен жұмыс</li><li>Командадағы тәртіп пен жауапкершілік</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Қызметкер іздеу хабарландыруын және жұмыс регламентін дайындау</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m5.jpg" alt="" loading="lazy"><span class="no">5</span></div>
+        <div class="ttl"><span><small>5-модуль</small>Баға қою және қаржылық есеп</span></div></summary>
+        <ul><li>Қызмет бағасын есептеу</li><li>Бір тапсырыстан түсетін пайда</li><li>Қызметкерлердің жалақысы</li><li>Шығындар мен таза табыс</li><li>Тиімді баға саясаты</li><li>Айлық қаржылық жоспар</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">6</span><span><small>6-модуль · 6-апта</small>Тапсырыстарды қабылдау және басқару</span></summary>
-        <p class="goal">Тапсырыс қабылдаудан бастап жұмысты аяқтауға дейінгі процесті меңгересіз.</p>
-        <ul><li>Клиенттен тапсырыс қабылдау</li><li>Объектіні бағалау</li><li>Коммерциялық ұсыныс жасау</li><li>Тапсырысты қызметкерлерге бөлу</li><li>Жұмыс жоспарын құру</li><li>Объектідегі жұмысты бақылау</li><li>Тазалау сапасын тексеру</li><li>Клиенттің шағымдарымен жұмыс</li><li>Қайта тапсырыс алу</li><li>Тапсырыстар есебі және CRM</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Бір тапсырыстың толық жұмыс процесін ұйымдастыру</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m6.jpg" alt="" loading="lazy"><span class="no">6</span></div>
+        <div class="ttl"><span><small>6-модуль</small>Клиент тарту және маркетинг</span></div></summary>
+        <ul><li>Instagram парақшасын ашу және безендіру</li><li>Контент түсіру</li><li>Reels және Stories</li><li>Таргет жарнамасы</li><li>WhatsApp арқылы клиент қабылдау</li><li>Алғашқы 10 клиентті табу</li><li>Қайта сатылым және ұсыныс арқылы клиент тарту</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">7</span><span><small>7-модуль · 7-апта</small>Корпоративтік клиенттермен жұмыс</span></summary>
-        <p class="goal">Ірі тапсырыстар мен тұрақты келісімшарттар алуды үйренесіз.</p>
-        <ul><li>Корпоративтік клининг дегеніміз не?</li><li>Кеңселермен жұмыс істеу</li><li>Бизнес орталықтарға ұсыныс жасау</li><li>Құрылыс компанияларымен жұмыс</li><li>Мейрамханалар мен коммерциялық орындар</li><li>Корпоративтік клиенттерді іздеу</li><li>Коммерциялық ұсыныс дайындау</li><li>Келісімшарт жасау</li><li>Ұзақ мерзімді тапсырыстар алу</li><li>Корпоративтік клиенттерді ұстап қалу</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> 3 компанияға коммерциялық ұсыныс дайындау</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m7.jpg" alt="" loading="lazy"><span class="no">7</span></div>
+        <div class="ttl"><span><small>7-модуль</small>Құжаттар және корпоративтік клиенттер</span></div></summary>
+        <ul><li>ЖК ашу және салық режимін таңдау</li><li>Келісімшарт жасау</li><li>Клиентпен жұмыс тәртібі</li><li>Кеңселермен, компаниялармен келісім жасау</li><li>Тұрақты корпоративтік тапсырыстар алу</li></ul>
       </details>
-      <details class="week glass rv"><summary><span class="wn">8</span><span><small>8-модуль · 8-апта</small>Бизнесті іске қосу және масштабтау</span></summary>
-        <p class="goal">Өз компанияңызды іске қосып, жүйелі бизнеске айналдырасыз.</p>
-        <ul><li>Компанияны ресми іске қосу</li><li>Алғашқы тапсырыстарды ұйымдастыру</li><li>Алғашқы команданы басқару</li><li>Күнделікті жұмыс процесін жүйелеу</li><li>Менеджер міндеттері</li><li>Бригадир міндеттері</li><li>Қаржылық есеп жүргізу</li><li>Компанияның айлық жоспарын құру</li><li>Команданы 5, 10, 20, 50 адамға дейін өсіру стратегиясы</li><li>Бизнес иесінің операциялық жұмыстан шығуы</li></ul>
-        <div class="task">📝 <b>Практикалық тапсырма:</b> Толық бизнес-жоспарды қорғау және іске қосу жоспарын дайындау</div>
+      <details class="mod glass rv"><summary><div class="pic"><img src="m8.jpg" alt="" loading="lazy"><span class="no">8</span></div>
+        <div class="ttl"><span><small>8-модуль</small>Масштабтау және жүйелеу</span></div></summary>
+        <ul><li>Бірнеше объектіні қатар басқару</li><li>Менеджер тағайындау</li><li>Тапсырыстарды бөлу</li><li>CRM және есеп жүргізу</li><li>10 адамнан 50–100 адамдық командаға өсу</li><li>Бизнес иесі күнделікті операциядан қалай шығады?</li></ul>
       </details>
   </div>
 </section>
 
-<section id="result">
+<section id="materials">
   <div class="wrap">
-    <div class="kicker rv">Нәтиже</div>
-    <h2 class="rv">Курс соңында қолыңызда</h2>
-    <div class="results"><div class="res glass rv"><span>✓</span>Компанияңыздың концепциясы</div><div class="res glass rv"><span>✓</span>Қызмет түрлері мен прайс-лист</div><div class="res glass rv"><span>✓</span>Қажетті құрал-жабдықтар тізімі</div><div class="res glass rv"><span>✓</span>Дайын Instagram парақшасы</div><div class="res glass rv"><span>✓</span>Клиент тарту жүйесі</div><div class="res glass rv"><span>✓</span>Қызметкер іздеу жоспары</div><div class="res glass rv"><span>✓</span>Қаржылық есеп жүргізу дағдысы</div><div class="res glass rv"><span>✓</span>Тапсырыстарды басқару жүйесі</div><div class="res glass rv"><span>✓</span>Бизнесті іске қосу жоспары</div></div>
-    <div class="final glass rv">Әр модульдің соңында бір дайын нәтиже тапсырасыз. Курс соңында қолыңызда жай ғана сертификат емес — <b class="gold">іске қосуға дайын клининг бизнесінің жобасы</b> болады.</div>
+    <div class="kicker rv">Дайын материалдар</div>
+    <h2 class="rv">Тек видеосабақ емес</h2>
+    <p class="text rv" style="margin:-4px 0 18px">Курста міндетті түрде берілетін дайын жұмыс құралдары:</p>
+    <div class="results"><div class="res glass rv"><span>✓</span>Клининг қызметтерінің прайс-листі</div><div class="res glass rv"><span>✓</span>Бастапқы шығындар калькуляторы</div><div class="res glass rv"><span>✓</span>Таза табысты есептейтін Excel</div><div class="res glass rv"><span>✓</span>Қызметкерлерді қабылдау анкетасы</div><div class="res glass rv"><span>✓</span>Қызметкерге арналған чек-лист</div><div class="res glass rv"><span>✓</span>Клиентпен сөйлесу скрипттері</div><div class="res glass rv"><span>✓</span>Келісімшарт үлгісі</div><div class="res glass rv"><span>✓</span>Instagram контент-жоспары</div><div class="res glass rv"><span>✓</span>Тапсырысты қабылдау формасы</div><div class="res glass rv"><span>✓</span>Сапаны тексеру чек-листі</div></div>
     <div class="orn"></div>
   </div>
 </section>
