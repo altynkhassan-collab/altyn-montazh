@@ -67,8 +67,13 @@ const esc = (s) => String(s || "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">":
 async function onUpdate(env, u) {
   // каналда "/id" жазса — канал ID-ін көрсетеді (баптау үшін)
   if (u.channel_post) {
-    if ((u.channel_post.text || "").trim() === "/id")
-      await send(env, u.channel_post.chat.id, `Канал ID: <code>${u.channel_post.chat.id}</code>`);
+    const cp = u.channel_post;
+    if ((cp.text || "").trim().replace(/@\w+$/, "") === "/id") {
+      const r = await send(env, cp.chat.id, `Канал ID: <code>${cp.chat.id}</code>`);
+      // каналға жаза алмаса да (рұқсат жоқ) — ID иесіне жеке келеді
+      if (env.ADMIN_ID) await send(env, env.ADMIN_ID, `📢 Канал «${esc(cp.chat.title)}»\nID: <code>${cp.chat.id}</code>` +
+        (r.ok ? "" : "\n\n⚠️ Бот каналға жаза алмады — админ рұқсаттарын тексеріңіз."));
+    }
     return;
   }
 
