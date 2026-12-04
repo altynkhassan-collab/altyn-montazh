@@ -166,7 +166,15 @@ export default {
 
     if (url.pathname === "/tg" && req.method === "POST") {
       if (req.headers.get("x-telegram-bot-api-secret-token") !== await secret(env)) return new Response("no", { status: 403 });
-      try { await onUpdate(env, await req.json()); } catch (e) { console.log(e.stack || e); }
+      const u = await req.json();
+      let err = "";
+      try { await onUpdate(env, u); } catch (e) { err = String(e.message || e); console.log(e.stack || e); }
+      try {   // соңғы 10 оқиға — /check үшін (жеке мәтінсіз)
+        const k = Object.keys(u).find((x) => x !== "update_id"), o = u[k] || {}, ch = o.chat || (o.message || {}).chat || {};
+        const log = JSON.parse((await env.SITE.get("_log")) || "[]");
+        log.unshift({ t: new Date().toISOString(), kind: k, chat: ch.type || "", cmd: ((o.text || "").startsWith("/") ? o.text.slice(0, 12) : ""), err });
+        await env.SITE.put("_log", JSON.stringify(log.slice(0, 10)));
+      } catch (e) {}
       return new Response("ok");
     }
 
@@ -193,6 +201,11 @@ export default {
       return html(r.ok ? `✅ Бот қосылды: @${me.result?.username}<br><br>Енді Telegram-да ботқа <b>/id</b> деп жазыңыз.` : `❌ Қате: ${esc(r.description)}`);
     }
 
+    if (url.pathname === "/check") {   // диагностика (токенсіз)
+      const w = await tg(env, "getWebhookInfo", {}), r = w.result || {};
+      return Response.json({ ok: w.ok, url_ok: r.url === `${url.origin}/tg`, pending: r.pending_update_count,
+        last_error: r.last_error_message || "", last_error_date: r.last_error_date || 0, allowed: r.allowed_updates || [], log: JSON.parse((await env.SITE.get("_log")) || "[]") });
+    }
     return html("🤖 Төлем боты жұмыс істеп тұр.");
   },
 };
