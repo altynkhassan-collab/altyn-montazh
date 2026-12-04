@@ -102,6 +102,8 @@
   details[open] summary::after{content:"–"}
   details p{font-size:14px;color:var(--muted);margin-top:8px}
 
+  .lnk{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;margin-bottom:10px;border-radius:20px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+  .lnk.wa{background:var(--dark);color:#fff}
   footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 16px}
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
        background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #EEE8F7}
@@ -167,7 +169,7 @@
         <div class="top"><span class="when">✅ Каналда бар</span></div>
         <div class="in"><h3>Кредиттік рейтингті көтеру</h3><small>/ видеосабақ</small>
           <p>Рейтингті қалай тексеру керек, оны не түсіреді және қалай жақсартуға болады.</p>
-          <div class="buy"><b>30 000 ₸</b><a class="pill" href="#buy">Сатып алу <i>→</i></a></div></div>
+          <div class="buy"><b>30 000 ₸</b><a class="pill" href="https://wa.me/77029533410?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%C2%AB%D0%9A%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D1%82%D1%96%D0%BA%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%D1%82%D1%96%20%D0%BA%D3%A9%D1%82%D0%B5%D1%80%D1%83%C2%BB%20%D1%81%D0%B0%D0%B1%D0%B0%D2%93%D1%8B%D0%BD%20%D1%81%D0%B0%D1%82%D1%8B%D0%BF%20%D0%B0%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Сатып алу <i>→</i></a></div></div>
       </div>
       <div class="card soon rv"><div class="top"><span class="when">🔜 Жақында</span></div>
         <div class="in"><h3>Банктік арестті шешу</h3><small>/ видеосабақ</small><p>Шоттағы арестті eGov арқылы тексеру және алу тәртібі.</p></div></div>
@@ -189,8 +191,8 @@
   <div class="wrap">
     <h2 class="rv">Қалай сатып аламын?</h2>
     <div class="steps">
-      <div class="step rv"><p>«Сатып алу» батырмасын басасыз — Telegram бот ашылады</p></div>
-      <div class="step rv"><p>Kaspi арқылы төлеп, чекті ботқа жібересіз</p></div>
+      <div class="step rv"><p>«Сатып алу» батырмасын басып, бізге жазасыз</p></div>
+      <div class="step rv"><p>Kaspi арқылы төлеп, чекті жібересіз</p></div>
       <div class="step rv"><p>Төлем расталған соң жабық каналға сілтеме келеді</p></div>
     </div>
   </div>
@@ -200,13 +202,23 @@
   <div class="wrap">
     <h2 class="rv">Сұрақ-жауап</h2>
     <details class="rv"><summary>Сабақтар қайда болады?</summary><p>Жабық Telegram каналда, видео форматында. Өзіңізге ыңғайлы уақытта қарайсыз.</p></details>
-    <details class="rv"><summary>Қалай төлеймін?</summary><p>Kaspi арқылы. Чекті ботқа жібересіз, расталған соң каналға сілтеме келеді.</p></details>
+    <details class="rv"><summary>Қалай төлеймін?</summary><p>Kaspi арқылы. Чекті жібересіз, расталған соң каналға сілтеме келеді.</p></details>
     <details class="rv"><summary>Қалған сабақтар қашан шығады?</summary><p>Сабақтар түсіріліп жатыр, дайын болған сайын сайтта «Каналда бар» деп белгіленеді.</p></details>
   </div>
 </section>
 
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <h2 class="rv">Байланыс</h2>
+    <div class="links">
+      <a class="lnk wa rv" href="https://wa.me/77029533410?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%A1%D0%B0%D0%B1%D0%B0%D2%9B%D1%82%D0%B0%D1%80%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D1%81%D2%B1%D1%80%D0%B0%D2%93%D1%8B%D0%BC%20%D0%B1%D0%B0%D1%80.">💬 WhatsApp-қа жазу <span>→</span></a>
+      <a class="lnk rv" href="tel:+77029533410">📞 +7 702 953 34 10 <span>→</span></a>
+    </div>
+  </div>
+</section>
+
 <footer>© Айда Базарбай · AIDA онлайн сабақтар</footer>
-<div class="bar"><div class="wrap"><a class="pill" href="#lessons"><span>Рейтинг сабағы — 30 000 ₸</span><span>Сатып алу →</span></a></div></div>
+<div class="bar"><div class="wrap"><a class="pill" href="https://wa.me/77029533410?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%C2%AB%D0%9A%D1%80%D0%B5%D0%B4%D0%B8%D1%82%D1%82%D1%96%D0%BA%20%D1%80%D0%B5%D0%B9%D1%82%D0%B8%D0%BD%D0%B3%D1%82%D1%96%20%D0%BA%D3%A9%D1%82%D0%B5%D1%80%D1%83%C2%BB%20%D1%81%D0%B0%D0%B1%D0%B0%D2%93%D1%8B%D0%BD%20%D1%81%D0%B0%D1%82%D1%8B%D0%BF%20%D0%B0%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><span>Рейтинг сабағы — 30 000 ₸</span><span>Сатып алу →</span></a></div></div>
 
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
