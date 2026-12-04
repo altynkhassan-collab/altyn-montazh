@@ -6,17 +6,29 @@
 //   KASPI_URL  — Kaspi Pay төлем сілтемесі (Kaspi Pay жоқ болса — KASPI_PHONE + KASPI_NAME: нөмірге аударым)
 //   PRICE      — баға мәтіні, мысалы "4 990 ₸"
 
-// Бір курс: аты, сипаттамасы, бағасы, Kaspi сілтемесі, канал — wrangler.toml [vars]-тан
+// Курстар. Бір курс: COURSE_NAME/DESC/PRICE/CHANNEL_ID. Бірнеше курс: COURSES — JSON
+// {"kilt":{"name":"...","desc":"...","price":"30 000 ₸","ch":"-100..."}} — тек каналы бар курстар сатылады.
+// Сайттан тікелей курсқа: https://t.me/<bot>?start=<kilt>
 function courses(env) {
-  if (!(env.KASPI_URL || env.KASPI_PHONE) || !env.CHANNEL_ID) return {};
-  return { main: { name: env.COURSE_NAME || "Курс", desc: env.COURSE_DESC || "", price: env.PRICE || "", kaspi: env.KASPI_URL || "",
-    phone: env.KASPI_PHONE || "", holder: env.KASPI_NAME || "", ch: [env.CHANNEL_ID] } };
+  if (!(env.KASPI_URL || env.KASPI_PHONE)) return {};
+  const pay = { kaspi: env.KASPI_URL || "", phone: env.KASPI_PHONE || "", holder: env.KASPI_NAME || "" };
+  if (env.COURSES) {
+    let all = {}; try { all = JSON.parse(env.COURSES); } catch (e) {}
+    const out = {};
+    for (const [k, c] of Object.entries(all)) {
+      const ch = [].concat(c.ch || []).filter(Boolean);
+      if (ch.length) out[k] = { name: c.name || k, desc: c.desc || "", price: c.price || "", ...pay, ch };
+    }
+    return out;
+  }
+  if (!env.CHANNEL_ID) return {};
+  return { main: { name: env.COURSE_NAME || "Курс", desc: env.COURSE_DESC || "", price: env.PRICE || "", ...pay, ch: [env.CHANNEL_ID] } };
 }
 
 const T = {
   start: (c) =>
     `👋 Сәлеметсіз бе!\n\n<b>${c.name}</b>\n${c.desc}\n\n` +
-    `Курс бағасы — <b>${c.price}</b>\n\n` +
+    `Бағасы — <b>${c.price}</b>\n\n` +
     (c.kaspi ? `1️⃣ Төмендегі батырма арқылы Kaspi-де төлеңіз.\n`
       : `1️⃣ Kaspi-ге аударым жасаңыз:\n📱 <code>${c.phone}</code>${c.holder ? ` (${c.holder})` : ""}\nНөмірді басып тұрсаңыз, көшіріледі.\n`) +
     `2️⃣ Төлем чегін (скриншот немесе PDF) осы чатқа жіберіңіз.\n` +
@@ -73,7 +85,8 @@ async function onUpdate(env, u) {
     }
     let note;
     if (act === "ok") {
-      const c = courses(env).main;
+      const C = courses(env), c = C[key0] || C.main || Object.values(C)[0];
+      if (!c) return;
       const links = [];
       for (const ch of c.ch) {
         const inv = await tg(env, "createChatInviteLink", { chat_id: ch, member_limit: 1, name: `user ${uid}` });
@@ -106,8 +119,8 @@ async function onUpdate(env, u) {
 
   if (text.startsWith("/start")) {
     const C = courses(env), arg = text.split(/\s+/)[1] || "";
-    const key = "main";
-    if (C[key]) return showCourse(env, m.chat.id, key);
+    const key = C[arg] ? arg : (C.main ? "main" : "");
+    if (key) return showCourse(env, m.chat.id, key);
     if (!Object.keys(C).length) return send(env, m.chat.id, "Бот бапталып жатыр. Сіздің ID: <code>" + m.chat.id + "</code>");
     const keys = Object.keys(C);
     if (keys.length === 1) return showCourse(env, m.chat.id, keys[0]);
@@ -119,8 +132,10 @@ async function onUpdate(env, u) {
     const who = `${esc(m.from.first_name)} ${esc(m.from.last_name || "")}`.trim() +
       (m.from.username ? ` (@${esc(m.from.username)})` : "") + `\nID: <code>${m.from.id}</code>`;
     const C = courses(env);
-    let key = "main";
+    let key = env.SITE ? await env.SITE.get("_choice_" + m.chat.id) : "";
+    if (!C[key]) key = C.main ? "main" : Object.keys(C)[0];
     const c = C[key];
+    if (!c) return send(env, m.chat.id, "Бот бапталып жатыр, сәл кейінірек жіберіңіз 🙏");
     await send(env, env.ADMIN_ID, `🧾 <b>Жаңа чек</b>\n${who}\n\nКурс: <b>${c.name}</b>\nKaspi-ге <b>${c.price}</b> түскенін тексеріп, батырманы басыңыз:`);
     await tg(env, "copyMessage", {
       chat_id: env.ADMIN_ID, from_chat_id: m.chat.id, message_id: m.message_id,
