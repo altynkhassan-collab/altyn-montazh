@@ -17,7 +17,7 @@ function courses(env) {
     const out = {};
     for (const [k, c] of Object.entries(all)) {
       const ch = [].concat(c.ch || []).filter(Boolean);
-      if (ch.length) out[k] = { name: c.name || k, desc: c.desc || "", price: c.price || "", ...pay, ch };
+      if (ch.length && c.sale !== false) out[k] = { name: c.name || k, desc: c.desc || "", price: c.price || "", ...pay, ch };
     }
     return out;
   }
@@ -204,11 +204,21 @@ export default {
     if (url.pathname === "/check") {   // диагностика (токенсіз)
       const w = await tg(env, "getWebhookInfo", {}), r = w.result || {};
       return Response.json({ ok: w.ok, url_ok: r.url === `${url.origin}/tg`, pending: r.pending_update_count,
-        last_error: r.last_error_message || "", last_error_date: r.last_error_date || 0, allowed: r.allowed_updates || [], log: JSON.parse((await env.SITE.get("_log")) || "[]") });
+        last_error: r.last_error_message || "", last_error_date: r.last_error_date || 0, allowed: r.allowed_updates || [], log: JSON.parse((await env.SITE.get("_log")) || "[]"), channels: await chans(env) });
     }
     return html("🤖 Төлем боты жұмыс істеп тұр.");
   },
 };
+
+async function chans(env) {   // бот әр каналда админ бе, сілтеме жасай ала ма
+  const me = (await tg(env, "getMe", {})).result || {}, out = {};
+  let all = {}; try { all = env.COURSES ? JSON.parse(env.COURSES) : { main: { ch: env.CHANNEL_ID } }; } catch (e) {}
+  for (const [k, c] of Object.entries(all)) for (const ch of [].concat(c.ch || []).filter(Boolean)) {
+    const m = await tg(env, "getChatMember", { chat_id: ch, user_id: me.id }), r = m.result || {};
+    out[k] = m.ok ? { status: r.status, invite: !!r.can_invite_users, post: !!r.can_post_messages } : { error: m.description };
+  }
+  return out;
+}
 
 async function secret(env) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kurs:" + env.BOT_TOKEN));
