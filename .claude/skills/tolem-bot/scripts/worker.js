@@ -154,7 +154,7 @@ export default {
       if (req.method === "POST") {
         if (env.BOT_TOKEN) return html("✅ Токен бұрын қойылған.");
         const f = await req.formData();
-        const tok = String(f.get("token") || "").trim();
+        const raw = String(f.get("token") || ""), m = raw.match(/\d{6,}:[\w-]{30,}/), tok = m ? m[0] : raw.trim();
         const chk = await (await fetch(`https://api.telegram.org/bot${tok}/getMe`)).json().catch(() => ({}));
         if (!/^\d+:[\w-]+$/.test(tok) || !chk.ok) return html("❌ Токен қате. BotFather берген токенді толық көшіріп қойыңыз.<br><br><a href=/setup>Қайта көру</a>");
         await env.SITE.put("_bot_token", tok);
