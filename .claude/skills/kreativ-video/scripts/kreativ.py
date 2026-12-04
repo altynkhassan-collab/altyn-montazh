@@ -405,6 +405,71 @@ class Plan:
         self.body = o; self.total = o + self.end_dur
         self.face = self.data.get("face", [540, 800, 400])
         self.bgp = self.make_bg(SEAM); self.bgf = self.make_bg(H)
+        self.scr = {}
+
+    # --- экран жазбасы (screen режимі)
+    def screen_src(self, path):
+        """экран жазбасын 600 px енге, 30 fps-ке келтіріп кэштейді"""
+        d = os.path.join(os.path.dirname(self.path), "screens"); os.makedirs(d, exist_ok=True)
+        out = os.path.join(d, os.path.splitext(os.path.basename(path))[0] + ".mp4")
+        if not os.path.exists(out):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-an", "-vf", f"fps={FPS},scale=600:-2",
+                            "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-g", "15", out], check=True)
+        return out
+
+    def screen_frame(self, L, t):
+        import cv2
+        from PIL import Image, ImageFilter
+        seq = L["seq"]; tot = sum(b - a for a, b in seq)
+        p = min(max((t - L["s"]) / max(1e-6, L["e"] - L["s"]), 0), .9999) * tot
+        for a, b in seq:
+            if p < b - a: st = a + p; break
+            p -= b - a
+        else: st = seq[-1][1] - .05
+        src = self.screen_src(L["src"])
+        c = self.scr.get(src)
+        if c is None: c = self.scr[src] = {"cap": cv2.VideoCapture(src), "pos": -1, "img": None}
+        idx = int(round(st * FPS))
+        if idx != c["pos"]:
+            if not (c["pos"] < idx <= c["pos"] + 60): c["cap"].set(cv2.CAP_PROP_POS_FRAMES, idx); c["pos"] = idx - 1
+            while c["pos"] < idx:
+                ok, fr = c["cap"].read(); c["pos"] += 1
+                if ok: c["img"] = fr
+        im = Image.fromarray(cv2.cvtColor(c["img"], cv2.COLOR_BGR2RGB))
+        for b in L.get("blur", []):
+            if b[0] <= st < b[1]:
+                box = tuple(int(v * (im.width if k % 2 == 0 else im.height)) for k, v in enumerate(b[2:6]))
+                im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(18)), box[:2])
+        return im
+
+    def screen_canvas(self, fr, t, L):
+        from PIL import Image, ImageDraw
+        img = self.bgf.copy()
+        sc = self.screen_frame(L, t); sw = 600; sh = int(sc.height * sw / sc.width)
+        sc = sc.resize((sw, sh), Image.BILINEAR)
+        maxh = 1330
+        if sh > maxh:
+            y0 = int((sh - maxh) * L.get("crop_y", .5)); sc = sc.crop((0, y0, sw, y0 + maxh)); sh = maxh
+        x0, y0 = (W - sw) // 2, 40
+        sh_ = Image.new("RGBA", (sw + 60, sh + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(sh_).rounded_rectangle([30, 36, sw + 30, sh + 36], 46, fill=(0, 0, 0, 70))
+        from PIL import ImageFilter
+        img.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(14)), (x0 - 30, y0 - 30))
+        m = Image.new("L", (sw, sh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, sw - 1, sh - 1], 42, fill=255)
+        img.paste(sc.convert("RGBA"), (x0, y0), m)
+        ImageDraw.Draw(img).rounded_rectangle([x0 - 2, y0 - 2, x0 + sw + 1, y0 + sh + 1], 44, outline=self.th.ink, width=5)
+        # адам — дөңгелек ішінде
+        if fr is not None:
+            fx, fy, fh = self.face; side = int(min(fh * 1.3, W, H))
+            cx = min(max(fx, side // 2), W - side // 2); cy = min(max(fy + int(fh * .05), side // 2), H - side // 2)
+            r = 190
+            face = Image.fromarray(fr).crop((cx - side // 2, cy - side // 2, cx + side // 2, cy + side // 2)).resize((2 * r, 2 * r), Image.BILINEAR)
+            mk = Image.new("L", (2 * r, 2 * r), 0); ImageDraw.Draw(mk).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
+            px, py = 870 - r, 1185 - r
+            ImageDraw.Draw(img).ellipse([px - 10, py - 10, px + 2 * r + 10, py + 2 * r + 10], fill=self.th.acc)
+            img.paste(face.convert("RGBA"), (px, py), mk)
+        self.sub_panel(img, t, y0=1440, accent_y=1690)
+        return img
 
     def make_bg(self, h):
         import numpy as np
@@ -429,9 +494,12 @@ class Plan:
         return None
 
     def mode_at(self, t):
+        return self.layout_at(t)["mode"]
+
+    def layout_at(self, t):
         for L in self.layout:
-            if L["s"] <= t < L["e"]: return L["mode"]
-        return "split"
+            if L["s"] <= t < L["e"]: return L
+        return {"mode": "split"}
 
     def sub_at(self, t):
         for s, e, tx in self.subs:
@@ -517,6 +585,15 @@ class Plan:
         from PIL import Image
         fx, fy, fh = self.face
         im = Image.fromarray(fr)
+        if split and self.p.get("person_fit"):
+            from PIL import ImageFilter
+            y0f, phh = self.p["person_fit"]; hh = H - SEAM
+            ch = phh / zoom; cw = W / zoom; x0 = (W - cw) / 2; y0 = y0f + (phh - ch) * .3
+            reg = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
+            nw = int(cw * hh / ch)
+            bg = reg.resize((W // 8, hh // 8)).filter(ImageFilter.GaussianBlur(3)).resize((W, hh), Image.BILINEAR)
+            bg.paste(reg.resize((nw, hh), Image.BILINEAR), ((W - nw) // 2, 0))
+            return bg
         if split:
             hh = H - SEAM; cw, ch = W / zoom, hh / zoom
             x0 = min(max(fx - cw / 2, 0), W - cw); y0 = min(max(fy - fh * .9 - ch * .12, 0), H - ch)
@@ -537,8 +614,10 @@ class Plan:
         if to >= self.body: return self.end_card(to - self.body).convert("RGB")
         t, seg = self.src_of(to)
         zoom = 1.0 if seg % 2 == 0 else 1.08
-        mode = self.mode_at(t)
-        if mode == "gfx":
+        L = self.layout_at(t); mode = L["mode"]
+        if mode == "screen":
+            img = self.screen_canvas(fr, t, L)
+        elif mode == "gfx":
             img = self.bgf.copy(); self.draw_elements(img, t, "gfx")
             self.sub_panel(img, t, y0=1180, accent_y=None)
         elif mode == "full":
