@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Altyn Khassan — AI Creator</title>
+<meta name="description" content="Алтын Хасан — таргетолог, AI Creator. Claude арқылы жарнама видео, мультфильм, сайт жасаймын және үйретемін.">
+<meta name="theme-color" content="#0B0807">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B0807;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#FFF4EC;--muted:#C9B6AA;
+        --or:#FF5A1F;--or2:#FF9A3D;--glow:rgba(255,90,31,.45)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;line-height:1.45;overflow-x:hidden;
+       padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+       background:radial-gradient(40% 30% at 85% 8%,rgba(255,90,31,.35),transparent 70%),
+                  radial-gradient(35% 25% at 5% 40%,rgba(255,154,61,.18),transparent 70%),
+                  radial-gradient(45% 30% at 90% 85%,rgba(255,60,90,.18),transparent 70%)}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  section{padding:44px 0}
+  h2{font-size:28px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:18px;letter-spacing:-.01em}
+  h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+          color:var(--or2);margin-bottom:10px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--or)}
+  .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,8,7,.6);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:900;font-size:17px;letter-spacing:.02em}
+  .logo b{color:var(--or)}
+  nav a.mini{font-size:12px;font-weight:800;color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;
+             background:linear-gradient(90deg,var(--or),var(--or2))}
+
+  /* hero */
+  .hero{padding-top:26px}
+  .hero .pic{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px var(--glow);margin-bottom:22px}
+  .hero .pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+  .hero .pic .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .hero .pic .badge span{font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;background:rgba(11,8,7,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  h1{font-size:44px;font-weight:900;line-height:1;text-transform:uppercase;margin-bottom:12px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);font-weight:600;font-size:16px;margin-bottom:20px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:18px;text-decoration:none;
+       color:#fff;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.02em;
+       background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 12px 30px var(--glow)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;margin-top:10px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{padding:18px 10px;text-align:center}
+  .stat b{display:block;font-size:28px;white-space:nowrap;font-weight:900;background:linear-gradient(180deg,#fff,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:12px;color:var(--muted);font-weight:700}
+
+  /* services */
+  .svc{display:flex;gap:14px;align-items:flex-start;padding:16px;margin-bottom:10px}
+  .svc .n{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;
+          background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 8px 20px var(--glow)}
+  .svc h3{font-size:16px;font-weight:800;margin-bottom:3px}
+  .svc p{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* works */
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:4px 16px 10px;margin:0 -16px}
+  .rail::after{content:"";flex:0 0 4px}
+  .rail::-webkit-scrollbar{display:none}
+  .work{flex:0 0 62%;scroll-snap-align:start}
+  .work .ph{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .work video{width:100%;height:100%;object-fit:cover;display:block}
+  .work .snd{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:99px;display:grid;place-items:center;
+             background:rgba(0,0,0,.55);font-size:14px;pointer-events:none}
+  .case ul.cl{list-style:none;margin:8px 0 0;padding:0;font-size:12px;opacity:.85}
+  .case ul.cl li{padding:3px 0 3px 16px;position:relative}.case ul.cl li:before{content:"✓";position:absolute;left:0;color:var(--or,#ff6a2b);font-weight:900}
+  .case .lk{display:inline-block;margin-top:8px;font-weight:800;font-size:13px;color:var(--or,#ff6a2b);text-decoration:none}
+  .work h4{font-size:14px;font-weight:800;margin-top:10px}
+  .work small{font-size:12px;color:var(--muted);font-weight:600}
+  .hint{font-size:12px;color:var(--muted);font-weight:600;margin-top:6px}
+
+  /* course */
+  .course{padding:22px;position:relative;overflow:hidden}
+  .course::after{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-60px;border-radius:50%;
+                 background:radial-gradient(circle,var(--glow),transparent 70%)}
+  .course .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 10px;border-radius:99px;background:rgba(255,90,31,.18);color:var(--or2);margin-bottom:12px}
+  .course h3{font-size:30px;font-weight:900;line-height:1.05;margin-bottom:10px}
+  .course ul{list-style:none;margin:0 0 18px}
+  .course li{font-size:14px;font-weight:600;color:var(--muted);padding:6px 0 6px 26px;position:relative}
+  .course li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:900}
+  .price{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .price b{font-size:40px;font-weight:900;color:var(--or2)}
+  .price s{color:var(--muted);font-weight:700}
+
+  /* about */
+  .about{display:flex;gap:16px;padding:16px;align-items:center}
+  .about img{width:96px;height:120px;object-fit:cover;border-radius:16px;flex:0 0 96px}
+  .about p{font-size:14px;color:var(--muted);font-weight:500}
+  .about h3{font-size:19px;font-weight:900;margin-bottom:4px}
+
+  /* contacts */
+  .links a{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;margin-bottom:10px;text-decoration:none;color:var(--ink);font-weight:800}
+  .links a.wa{border-color:rgba(37,211,102,.5);background:rgba(37,211,102,.12)}
+  .links a span{color:var(--muted);font-weight:600;font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 20px}
+
+  /* sticky */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+       background:rgba(11,8,7,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bar .btn{padding:15px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+  .mini-list{list-style:none;margin:0 0 16px}
+  .mini-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+  .course .mini-list li{padding:10px 0}.course .mini-list li::before{content:none}
+  .mini-list li:last-child{border-bottom:0}
+  .mini-list li span{color:var(--or2);white-space:nowrap;font-weight:900}
+  .course .sub{font-size:13px;color:var(--muted);font-weight:600;margin:-4px 0 14px}
+  .deadline{font-size:12px;font-weight:800;color:var(--or2);margin:-8px 0 14px}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1182086251169815');fbq('track','PageView');fbq('track','ViewContent',{content_name:document.title});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(h.indexOf('t.me/claude_montaj_kurs_bot')>-1){var k=(h.split('start=')[1]||'menu');fbq('track','InitiateCheckout',{content_name:k,currency:'KZT'});}
+else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1182086251169815&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">ALTYN <b>KHASSAN</b></div><a class="mini" href="#course">Курстар</a></div></nav>
+<header class="hero">
+  <div class="wrap">
+    <div class="pic rv"><img src="/img/author.jpg" alt="Алтын Хасан">
+      <div class="badge"><span>🎯 Таргетолог</span><span>✨ AI Creator</span><span>🤖 Claude</span></div></div>
+    <div class="kicker rv">Жасанды интеллект · Жарнама</div>
+    <h1 class="rv">Алтын <em>Хасан</em></h1>
+    <p class="rv">Claude арқылы жарнама видео, сайт және төлем ботын жасаймын — және мұны телефоннан, нөлден үйретемін.</p>
+    <a class="btn rv" href="#course">Курсты таңдау →</a>
+    <a class="btn ghost rv" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21">💬 WhatsApp-қа жазу</a>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat glass rv"><b data-n="6">6+</b><span>жыл тәжірибе</span></div>
+      <div class="stat glass rv"><b data-n="2000">2 000+</b><span>шәкірт</span></div>
+      <div class="stat glass rv"><b data-n="30">30+</b><span>жоба</span></div>
+    </div>
+  </div>
+</section>
+<section id="works">
+  <div class="wrap">
+    <div class="kicker rv">Портфолио</div>
+    <h2 class="rv">Менің <em>жұмыстарым</em></h2>
+    <div class="rail">
+      <div class="work rv"><div class="ph"><video src="/v/t3b.mp4" poster="/v/t3b.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div><h4>Lengerskoe Royal</h4><small>Мульт-оқиға жарнамасы</small></div>
+      <div class="work rv"><div class="ph"><video src="/v/t2d.mp4" poster="/v/t2d.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div><h4>Sultan Basha</h4><small>ИИ суреттерімен жарнама</small></div>
+      <div class="work rv"><div class="ph"><video src="/v/t1d.mp4" poster="/v/t1d.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div><h4>Курс жарнамасы</h4><small>Түсірілген видеодан креатив</small></div>
+      <div class="work rv"><div class="ph"><video src="/v/before-after.mp4" poster="/v/before-after.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div><h4>Дейін және кейін</h4><small>Қарапайым видео → жарнама</small></div>
+    </div>
+    <p class="hint">← Жылжытып көріңіз · басса дыбысы қосылады</p>
+  </div>
+</section>
+<section id="course">
+  <div class="wrap">
+    <div class="kicker rv">Онлайн курстар</div>
+    <h2 class="rv">Сізге <em>қайсысы керек?</em></h2>
+    <div class="course glass rv">
+      <span class="tag">Курс немесе тауар сататындарға</span>
+      <h3>АВТОВОРОНКА</h3>
+      <p class="sub">Сайт + Kaspi төлем боты + Meta пиксель. Курсыңызды бот сатады — сіз тек «Растау» басасыз.</p>
+      <div class="price"><b>39 990 ₸</b><s>49 990 ₸</s></div>
+      <p class="deadline">⏳ 15 желтоқсанға дейін · 16.12-ден 49 990 ₸ · 🎁 CLAUDE PRO сыйлыққа</p>
+      <a class="btn" href="/avto/">Толығырақ →</a>
+    </div>
+    <div class="course glass rv" style="margin-top:16px">
+      <span class="tag">Контент жасағысы келетіндерге</span>
+      <h3>CLAUDE PRO</h3>
+      <p class="sub">Жарнама видео, мульт, мәтіннен видео, сайт, төлем боты — барлық Claude сабақтары бір жерде.</p>
+      <div class="price"><b>29 990 ₸</b><s>39 990 ₸</s></div>
+      <a class="btn" href="/">Толығырақ →</a>
+    </div>
+    <div class="course glass rv" style="margin-top:16px">
+      <span class="tag">Таргетолог болғысы келетіндерге</span>
+      <h3>ТАРГЕТ 0-ДЕН</h3>
+      <p class="sub">Instagram мен Facebook жарнамасы нөлден: кабинет ашудан WhatsApp-қа заявкаға дейін. 3 тариф.</p>
+      <div class="price"><b>19 990 ₸-ден</b></div>
+      <a class="btn" href="/target/">Толығырақ →</a>
+    </div>
+  </div>
+</section>
+<section id="offline">
+  <div class="wrap">
+    <div class="kicker rv">Офлайн оқыту</div>
+    <div class="course glass rv">
+      <span class="tag">📍 Астана — 14.12 дейін, кейін Атырау · топ 6–8 адам</span>
+      <h3>ЖАНЫНДА ОТЫРЫП ҮЙРЕНУ</h3>
+      <ul class="mini-list">
+        <li>Claude интенсив · 2 күн <span>59 990 ₸</span></li>
+        <li>Таргет офлайн · 4 апта <span>89 990 ₸</span></li>
+        <li>Таргет + Claude · 5 апта <span>119 990 ₸</span></li>
+      </ul>
+      <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D0%BE%D2%9B%D1%83%D2%93%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">WhatsApp-қа жазу →</a>
+    </div>
+    <p class="rv" style="opacity:.7;font-size:13px;margin-top:12px">Офлайнға: телефон (ноутбук болса жақсы) және Claude Pro жазылымы (~$20/ай, бағаға кірмейді). Орынды бекіту — 50% алдын ала төлем.</p>
+  </div>
+</section>
+<section id="services">
+  <div class="wrap">
+    <div class="kicker rv">Қызметтер</div>
+    <div class="course glass rv">
+      <span class="tag">Өзім жасап беремін</span>
+      <h3>САЙТ ПЕН БОТ</h3>
+      <ul class="mini-list">
+        <li>Курс / қызмет сайты <span>60 000 ₸-ден</span></li>
+        <li>Сайт + Kaspi төлем боты <span>120 000 ₸-ден</span></li>
+        <li>Курсты сатуға шығару (толық жүйе) <span>200 000 ₸-ден</span></li>
+      </ul>
+      <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BF%D0%B5%D0%BD%20%D1%82%D3%A9%D0%BB%D0%B5%D0%BC%20%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA">WhatsApp-қа жазу →</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker rv">Мен туралы</div>
+    <div class="about glass rv"><img src="/img/author.jpg" alt=""><div><h3>Алтын Хасан</h3>
+      <p>6 жылдан астам тәжірибесі бар таргетолог және оқытушымын. Жасанды интеллектті күнделікті жұмыста қолданып, басқаларға да үйретемін.</p></div></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker rv">Байланыс</div>
+    <div class="links">
+      <a class="glass rv wa" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21">WhatsApp <span>+7 702 319 41 43 →</span></a>
+      <a class="glass rv" href="https://instagram.com/altyn_khassan">Instagram <span>@altyn_khassan →</span></a>
+      <a class="glass rv" href="https://t.me/claude_montaj_kurs_bot">Telegram <span>курс боты →</span></a>
+    </div>
+  </div>
+</section>
+<footer>© Altyn Khassan · Claude — Anthropic компаниясының өнімі, бұл сайт онымен байланысты емес.</footer>
+<div class="bar"><div class="wrap"><a class="btn" href="#course">Курсты таңдау →</a></div></div>
+<div style="text-align:center;font-size:13px;padding:18px 16px 120px;opacity:.75"><a href="/oferta/" style="color:inherit">Жария оферта · Публичная оферта</a> · ИП Хасанова А.</div>
+<script>
+  // элементтер біртіндеп шығады
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);
+      var b=e.target.querySelector('b[data-n]'); if(b) count(b); } }); }, {threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay = (i%4)*70+'ms'; io.observe(el); });
+  function count(b){ var n=+b.dataset.n, t0=performance.now();
+    (function f(t){ var p=Math.min(1,(t-t0)/1400), v=Math.round(n*(1-Math.pow(1-p,3)));
+      b.textContent = v.toLocaleString('ru-RU').replace(/ /g,' ') + (p===1?'+':''); if(p<1) requestAnimationFrame(f); })(t0); }
+
+  // видеолар
+  var vids=[].slice.call(document.querySelectorAll('.work video'));
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){ e.isIntersecting?e.target.play().catch(function(){}):e.target.pause(); })},{threshold:.6});
+  vids.forEach(function(v){ vo.observe(v); v.parentNode.addEventListener('click',function(){
+    var on=v.muted; vids.forEach(function(o){o.muted=true;o.nextSibling.textContent='🔇'});
+    v.muted=!on; v.nextSibling.textContent=on?'🔊':'🔇'; v.play().catch(function(){}); }); });
+</script>
+</body>
+</html>
