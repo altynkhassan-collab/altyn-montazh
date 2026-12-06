@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Жанар Иманбаевна — массажды үйрету, Атырау</title>
 <meta name="description" content="9 жылдық тәжірибесі және медициналық білімі бар массаж эксперті. Офлайн топ, жеке оқыту, сопровождение. Атырау.">
-<meta name="theme-color" content="#6E1A2C">
+<meta name="theme-color" content="#12060A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet">
@@ -118,6 +118,58 @@
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* ===== LUX + неон жарқыл ===== */
+  :root{--gold:#E3BF78;--gold2:#F7DFA6;--neon:#FF3D7F;--glass:rgba(255,255,255,.05);--gl:rgba(227,191,120,.28)}
+  body{background:#12060A;color:#F6E9DE}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+    background:radial-gradient(35% 25% at 85% 10%,rgba(255,61,127,.22),transparent 70%),
+               radial-gradient(40% 30% at 0% 45%,rgba(140,30,60,.45),transparent 70%),
+               radial-gradient(35% 25% at 95% 80%,rgba(227,191,120,.14),transparent 70%)}
+  h2{background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 0 14px rgba(227,191,120,.35))}
+  .btn span,.btn i{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#2A1408;box-shadow:0 0 22px rgba(227,191,120,.45)}
+  .hero{background-color:#5A1022;background-image:radial-gradient(60% 50% at 80% 70%,rgba(255,61,127,.35),transparent 70%),
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+        background-size:auto,34px 34px,34px 34px;box-shadow:0 0 0 1px var(--gl),0 30px 80px rgba(255,61,127,.18)}
+  .logo{color:var(--gold2);text-shadow:0 0 12px rgba(227,191,120,.5)}
+  nav a{border-color:var(--gold);color:var(--gold2)}
+  h1{color:#fff;text-shadow:0 0 24px rgba(255,61,127,.45)}
+  .script{color:var(--gold2)}
+  .arch.a1{background:linear-gradient(180deg,#F3D9C9,#C98A8A);box-shadow:0 0 50px rgba(255,61,127,.5)}
+  .arch.a2{background:linear-gradient(180deg,var(--gold2),#B88A3E);box-shadow:0 0 40px rgba(227,191,120,.55)}
+  .feat{background:rgba(30,10,16,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--gl);box-shadow:0 0 40px rgba(255,61,127,.15)}
+  .feat div{color:#E9D6CC;border-color:rgba(227,191,120,.18)!important}
+  .feat b{color:var(--gold2);text-shadow:0 0 14px rgba(227,191,120,.5)}
+  .lead{color:#C9B0A8}
+  .card{background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .card::before{background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 16px rgba(227,191,120,.6)}
+  .card h3{color:#fff}
+  .card li{color:#E3D0C8}
+  .card li::before{background:var(--neon);box-shadow:0 0 8px var(--neon)}
+  .card .price{color:var(--gold2);text-shadow:0 0 16px rgba(227,191,120,.45)}
+  .card .num{color:var(--gold)}
+  .card .num::after{background:repeating-linear-gradient(115deg,rgba(227,191,120,.3) 0 1px,transparent 1px 7px)}
+  .card a{background:linear-gradient(90deg,#8A1F3A,#C2305A);box-shadow:0 0 22px rgba(255,61,127,.35)}
+  .card.hl{background:linear-gradient(160deg,#6B1328,#3A0A16);border:1px solid rgba(255,61,127,.55);box-shadow:0 0 40px rgba(255,61,127,.3)}
+  .card.hl a{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#2A1408;box-shadow:0 0 22px rgba(227,191,120,.5)}
+  .card.vip{background:linear-gradient(160deg,rgba(227,191,120,.16),rgba(227,191,120,.04));border:1.5px solid var(--gold);box-shadow:0 0 44px rgba(227,191,120,.3)}
+  .card.vip a{background:linear-gradient(90deg,#B98E45,var(--gold2));color:#2A1408}
+  .badge{background:linear-gradient(90deg,var(--gold),var(--gold2))!important;color:#2A1408!important;box-shadow:0 0 14px rgba(227,191,120,.6)}
+  .sop{background:linear-gradient(160deg,#5A1022,#24060D);border:1px solid var(--gl);box-shadow:0 0 60px rgba(255,61,127,.22)}
+  .sop .st4 div{background:rgba(255,255,255,.04)}
+  .sop .st4 b,.sop .pr b{color:var(--gold2);text-shadow:0 0 14px rgba(227,191,120,.5)}
+  .about .pic{background:radial-gradient(70% 60% at 50% 40%,#7A1A33,#2A0710);border:1px solid var(--gl);box-shadow:0 0 50px rgba(255,61,127,.2)}
+  .about .pic::after{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+  .about p,.about li{color:#E9D6CC}
+  .about h4{color:var(--gold)}
+  .tag{background:transparent;color:var(--gold2);border-color:var(--gold)}
+  .step,.links a{background:var(--glass);border:1px solid var(--gl);color:#F6E9DE}
+  .step b{background:linear-gradient(135deg,#C2305A,#8A1F3A);box-shadow:0 0 16px rgba(255,61,127,.5)}
+  .links a.wa{background:linear-gradient(90deg,#8A1F3A,#C2305A);border:0;box-shadow:0 0 26px rgba(255,61,127,.35)}
+  footer{color:#9C8580}
+  .bar{background:rgba(18,6,10,.85);border-top:1px solid var(--gl)}
+  .bar a{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#2A1408;box-shadow:0 0 24px rgba(227,191,120,.45)}
 </style>
 </head>
 <body>
