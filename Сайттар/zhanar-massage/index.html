@@ -73,6 +73,22 @@
   .card.hl a{background:var(--sand);color:var(--ink)}
   .badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;background:var(--sand);color:var(--ink);padding:5px 10px;border-radius:99px}
 
+  .card.vip{background:linear-gradient(160deg,#FBF3E6,#F1DEC0);border:2px solid #D4AF6A;box-shadow:0 14px 34px rgba(180,140,70,.25)}
+  .card.vip::before{background:linear-gradient(90deg,#D4AF6A,#F0D79C)}
+  .card.vip .badge{background:linear-gradient(90deg,#B98E45,#E2C27E);color:#fff}
+  .card.vip a{background:linear-gradient(90deg,#9A7434,#C9A15A)}
+  .sop{background:var(--bd);color:#fff;border-radius:32px;margin:0 10px;padding:40px 0;position:relative;overflow:hidden}
+  .sop::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(235,210,166,.35)}
+  .sop .script{color:var(--sand)}
+  .sop h2{color:#fff;text-align:left;font-size:36px;margin-bottom:12px}
+  .sop p.l{color:#F2DCE0;font-size:14px;margin-bottom:22px}
+  .sop .st4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .sop .st4 div{background:rgba(255,255,255,.07);border:1px solid rgba(235,210,166,.35);border-radius:18px;padding:16px 14px}
+  .sop .st4 b{display:block;font-family:Oswald;font-size:26px;color:var(--sand);line-height:1;margin-bottom:8px}
+  .sop .st4 span{font-size:13.5px;font-weight:600;line-height:1.3;display:block}
+  .sop .pr{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+  .sop .pr b{font-family:Oswald;font-size:36px;color:var(--sand)}
+  .sop .pr span{font-size:13px;color:#F2DCE0}
   /* about */
   .about .pic{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--nude),#D9B3A6);height:420px;margin-bottom:20px}
   .about .pic img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%}
@@ -147,7 +163,8 @@
         <ul><li>20-дан астам массаж техникасы</li><li>Индивидуалды, жеке оқу</li><li>Шексіз кері байланыс</li><li>Сертификат + 7 түрлі халықаралық сертификат</li></ul>
         <a href="https://wa.me/77782567343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%96%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%8B%D1%82%D1%83%C2%BB%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%8B%20%D2%9B%D1%8B%D0%B7%D1%8B%D2%9B%D1%82%D1%8B%D1%80%D0%B0%D0%B4%D1%8B.">Жазылу</a>
       </div>
-      <div class="card rv">
+      <div class="card vip rv">
+        <span class="badge">★ Премиум</span>
         <div class="num">03</div>
         <h3>Сопровождение</h3>
         <div class="price">1 000 000 ₸-дан</div>
@@ -155,6 +172,22 @@
         <a href="https://wa.me/77782567343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%A1%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%C2%BB%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Толығырақ білу</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sop rv">
+  <div class="wrap">
+    <div class="script">Сопровождение</div>
+    <h2>Өз массаж орталығыңызды ашқыңыз келе ме?</h2>
+    <p class="l">Оқудан кейін өз ісіңізді бастауға толық сопровождение жасаймын: бастан аяғына дейін қасыңызда боламын.</p>
+    <div class="st4">
+      <div><b>01</b><span>Instagram упаковка</span></div>
+      <div><b>02</b><span>Команда жинау</span></div>
+      <div><b>03</b><span>Өз орталығыңызды ашу</span></div>
+      <div><b>04</b><span>Толық сопровождение</span></div>
+    </div>
+    <div class="pr"><b>1 000 000 ₸</b><span>-дан бастап</span></div>
+    <a class="btn" href="https://wa.me/77782567343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%A1%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%C2%BB%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><span>Толығырақ білу</span><i>↗</i></a>
   </div>
 </section>
 
