@@ -102,7 +102,28 @@ class Plan:
             self._img[f] = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), self.Image.LANCZOS)
         return self._img[f]
 
+    def vid_frame(self, sc, t):
+        """видео-сахна: {"img": "v1.mp4", "ss": 2.0} — клиптің ss-секундынан бастап ойнайды"""
+        import numpy as np
+        if not hasattr(self, "_vid"): self._vid = {}
+        key = (sc["img"], sc.get("ss", 0), sc["s"])
+        for k in [k for k in self._vid if k[2] + 12 < t or k[2] > t + 1]: del self._vid[k]   # жадты босату
+        if key not in self._vid:
+            f = sc["img"] if os.path.exists(sc["img"]) else os.path.join(self.data["folder"], sc["img"])
+            w0, h0 = 540, 960; dur = sc["e"] - sc["s"] + self.xf + .3
+            r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(sc.get("ss", 0)), "-i", f, "-t", f"{dur:.2f}",
+                                "-vf", f"fps={FPS},scale={w0}:{h0}:force_original_aspect_ratio=increase,crop={w0}:{h0}",
+                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True)
+            a = np.frombuffer(r.stdout, np.uint8).reshape(-1, h0, w0, 3); self._vid[key] = a
+        a = self._vid[key]; i = max(0, min(len(a) - 1, int((t - sc["s"]) * FPS)))
+        im = self.Image.fromarray(a[i]); p = max(0, min(1, (t - sc["s"]) / max(.1, sc["e"] - sc["s"])))
+        z = 1.0 + .07 * p if sc.get("motion", "in") == "in" else 1.07 - .07 * p if sc.get("motion") == "out" else 1.0
+        cw, ch = im.width / z, im.height / z; fx, fy = sc.get("focus", [0.5, 0.5])
+        x0 = min(max(im.width * fx - cw / 2, 0), im.width - cw); y0 = min(max(im.height * fy - ch / 2, 0), im.height - ch)
+        return im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), self.Image.BICUBIC)
+
     def scene_frame(self, sc, t):
+        if sc["img"].lower().endswith((".mp4", ".mov")): return self.vid_frame(sc, t)
         im = self.base(sc["img"]); p = (t - sc["s"]) / max(.1, sc["e"] - sc["s"]); p = max(0, min(1, p))
         p = p * p * (3 - 2 * p) * .85 + p * .15
         mo = sc.get("motion", "in"); fw, fh = im.width, im.height
@@ -207,7 +228,8 @@ class Plan:
         if sc and sc[0]["s"] > .05: w.append("бірінші сахна 0-ден басталмайды")
         if self.data.get("dur") and self.body < self.data["dur"] - .3: w.append(f"дауыс {self.data['dur']:.1f} с, сахналар {self.body:.1f} с-та бітеді")
         for s in self.scenes:
-            try: self.img_file(s["img"])
+            try:
+                if not s["img"].lower().endswith((".mp4", ".mov")): self.img_file(s["img"])
             except SystemExit as e: w.append(str(e))
             if s["e"] - s["s"] > 7: w.append(f"{s['img']}: {s['e'] - s['s']:.1f} с — ұзақ (≤6 с ұсынылады)")
         for s, e, tx in self.subs:
