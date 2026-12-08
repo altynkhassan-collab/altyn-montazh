@@ -189,7 +189,21 @@ class Plan:
                 if t >= ts: self.g.paste(img, im, 540, int(sc.get("title_y", 330)), t, ts, sc["e"])
         for e in self.el:
             if e["s"] <= t < e["e"]:
-                im = K.Plan.el_sprite(self, e, t); self.g.paste(img, im, e.get("x", 540), e["y"], t, e["s"], e["e"])
+                im = self.img_sprite(e) if e["type"] == "image" else K.Plan.el_sprite(self, e, t); self.g.paste(img, im, e.get("x", 540), e["y"], t, e["s"], e["e"])
+
+    def img_sprite(self, e):
+        """{"type": "image", "file": "logo.jpg", "w": 560} — ақ фонды кесіп, дөңгелек бұрышты карточка"""
+        def mk():
+            import numpy as np
+            from PIL import ImageDraw
+            f = e["file"] if os.path.exists(e["file"]) else os.path.join(self.data["folder"], e["file"])
+            im = self.Image.open(f).convert("RGB"); a = np.asarray(im)
+            ys, xs = np.where(a.min(axis=2) < 225); pad = int(.06 * im.width)
+            im = im.crop((max(0, xs.min() - pad), max(0, ys.min() - pad), min(im.width, xs.max() + pad), min(im.height, ys.max() + pad)))
+            w = int(e.get("w", 560)); im = im.resize((w, int(im.height * w / im.width)), self.Image.LANCZOS).convert("RGBA")
+            m = self.Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=int(w * .06), fill=255)
+            im.putalpha(m); return im
+        return self.g.sprite(("img", e["file"], e.get("w", 560)), mk)
 
     def shadow_text(self, text, size):
         f = K.F(size, "Black")
