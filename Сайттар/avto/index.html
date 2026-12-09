@@ -171,7 +171,9 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
   <div class="price">
     <span class="tag">Курс бағасы</span>
     <div class="p">49 990 ₸</div>
-    <div class="old">🎁 CLAUDE PRO сыйлыққа</div>
+    <div class="old">🎁 CLAUDE PRO сыйлыққа · 💡 маған тапсырыс берсеңіз — 200 000 ₸</div>
+    <div class="js-lad" style="display:none;margin:10px 0 4px;font-size:14px;line-height:1.7"></div>
+    <div class="bar js-bar" style="display:none"><span style="width:0"></span></div>
     <div class="left js-left2" style="display:none"></div>
     <ul>
       <li>Сайт жасау · Kaspi төлем боты · жабық канал</li>
@@ -211,16 +213,23 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()})},{threshold:.6});
 document.querySelectorAll('video').forEach(function(v){vo.observe(v)});
-(function(){var end=0;
-function full(){document.querySelectorAll('.btn small,.js-p').forEach(function(e){e.textContent='49 990 ₸'});
-  document.querySelector('.price .p').textContent='49 990 ₸';document.querySelector('.price .tag').textContent='Курс бағасы';
-  document.querySelectorAll('.js-left,.js-left2').forEach(function(e){e.style.display='none'})}
-function tick(){var ms=end-Date.now();if(ms<=0){full();return}
-  var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
-  var t=(d?d+' күн ':'')+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2);
-  document.querySelector('.js-left2').textContent='⏳ Акция бітуіне: '+t;
-  document.querySelector('.js-left').textContent=d?d+' күн қалды':'Бүгін соңғы күн';setTimeout(tick,1000)}
-tick()})();
+(function(){
+function set(p){document.querySelectorAll('.btn small,.js-p').forEach(function(e){e.textContent=p});document.querySelector('.price .p').textContent=p}
+fetch('/avto-left',{cache:'no-store'}).then(function(r){return r.json()}).then(function(T){
+  set(T.price); if(T.step>=3) return;
+  var top=document.querySelector('.js-left'); top.style.display=''; top.textContent=T.left+' орын қалды';
+  document.querySelector('.price .tag').textContent='🔥 '+(T.step===1?'1–10':'11–20')+' орын · '+T.left+' орын қалды';
+  var L=document.querySelector('.js-lad'); L.style.display='';
+  L.innerHTML=(T.step===1?'👉 <b>1–10 орын — 39 990 ₸</b><br>':'<s>1–10 орын — 39 990 ₸</s> ✅ толды<br>')+
+    (T.step===2?'👉 <b>11–20 орын — 44 990 ₸</b><br>':'11–20 орын — 44 990 ₸<br>')+'Кейін — 49 990 ₸';
+  var b=document.querySelector('.js-bar'); b.style.display=''; b.firstChild.style.width=Math.round((T.sold%10)/10*100)+'%';
+  var end=Date.parse(T.end), el=document.querySelector('.js-left2'); el.style.display='';
+  (function tick(){var ms=end-Date.now(); if(ms<=0){location.reload();return}
+    var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+    el.textContent='⏳ 20 желтоқсан, 23:59-ға дейін: '+(d?d+' күн ':'')+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2);
+    setTimeout(tick,1000)})();
+}).catch(function(){});
+})();
 </script>
 </body>
 </html>
