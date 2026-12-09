@@ -708,6 +708,9 @@ def make_sfx(plan, tl, path):
 
 # ---------------------------------------------------------------- раскадровка / рендер
 def make_renderer(plan, tl):
+    if plan.get("look") == "bej":
+        import bej
+        return bej.Renderer(plan, tl)
     if plan.get("look") == "altyn":
         import altyn
         return altyn.Renderer(plan, tl)
