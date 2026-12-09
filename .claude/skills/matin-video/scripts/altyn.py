@@ -5,7 +5,9 @@
   icon   — иконка аты (ICONS ішінен), label — иконка үстіндегі шағын жазу
   chip   — қай бөлім белсенді (plan["chips"] индексі)
   bg     — "navy" (әдепкі) | "warm" | "teal" | "night"
-  kind   — hook | say | features | places | cta
+  kind   — hook | say | features | places | prices | cta
+  prices — items: [{"word", "title", "rows": [[кімге, баға], ...]}] (word айтылғанда карточка шығады)
+  cta    — phone: батырма астындағы нөмір/мәтін (міндетті емес)
   items  — features/places үшін: [{"icon", "label", "word"}] (word айтылғанда иконка жанады)
 """
 import math
@@ -154,7 +156,82 @@ def icon_strokes(name):
               (_ln((0.13, 0.64), (0.87, 0.64)), g, 0.5), (_ln((0.13, 0.64), (0.42, 0.64)), "w", 0.9), (_arc(0.42, 0.64, 0.02), "w", 0.9),
               (_ln((0.2, 0.95), (0.36, 0.95), (0.36, 0.88), (0.52, 0.88), (0.52, 0.81), (0.68, 0.81), (0.68, 0.76)), g, 0.8)]
         S += [(p, g, 0.8) for p in _arrow(0.72, 0.95, 0.86, 0.79, 0.04)]
+    elif name == "clock_x":
+        S += [(_arc(0.5, 0.5, 0.34), g, 1.0), (_ln((0.5, 0.5), (0.5, 0.27)), g, 1.0), (_ln((0.5, 0.5), (0.66, 0.59)), g, 0.9),
+              (_arc(0.5, 0.5, 0.025), g, 0.8)]
+        for k in range(12):
+            a = math.radians(k * 30)
+            r0 = 0.28 if k % 3 else 0.26
+            S.append((_ln((0.5 + r0 * math.cos(a), 0.5 + r0 * math.sin(a)), (0.5 + 0.31 * math.cos(a), 0.5 + 0.31 * math.sin(a))), g, 0.5))
+        S += [(_arc(0.5, 0.5, 0.45, a0=-135, a1=225), "r", 1.2), (_ln((0.18, 0.18), (0.82, 0.82)), "r", 1.2)]
+    elif name == "briefcase":
+        S += [(_rrect(0.1, 0.32, 0.9, 0.84, 0.04), g, 1.0), (_ln((0.37, 0.32), (0.37, 0.2), (0.63, 0.2), (0.63, 0.32)), g, 1.0),
+              (_ln((0.1, 0.53), (0.9, 0.53)), g, 0.6), (_rrect(0.44, 0.48, 0.56, 0.6, 0.015), g, 0.8)]
+    elif name == "kid":
+        S += [(_arc(0.38, 0.2, 0.09), g, 1.0), (_ln((0.38, 0.29), (0.38, 0.6)), g, 1.0), (_ln((0.2, 0.44), (0.38, 0.36), (0.56, 0.44)), g, 0.9),
+              (_ln((0.27, 0.88), (0.38, 0.6), (0.49, 0.88)), g, 0.9),
+              (_arc(0.7, 0.44, 0.065), g, 0.9), (_ln((0.7, 0.505), (0.7, 0.7)), g, 0.9), (_ln((0.58, 0.6), (0.7, 0.56), (0.82, 0.6)), g, 0.8),
+              (_ln((0.62, 0.88), (0.7, 0.7), (0.78, 0.88)), g, 0.8), (_ln((0.56, 0.44), (0.64, 0.58)), g, 0.6)]
+    elif name == "body_pain":
+        S += [(_arc(0.5, 0.13, 0.075), g, 1.0), (_ln((0.5, 0.205), (0.5, 0.56)), g, 1.0), (_ln((0.3, 0.47), (0.5, 0.28), (0.7, 0.47)), g, 0.9),
+              (_ln((0.4, 0.94), (0.5, 0.56), (0.6, 0.94)), g, 0.9)]
+        for cx, cy, sd in ((0.5, 0.245, 1), (0.5, 0.48, -1), (0.43, 0.8, -1), (0.57, 0.8, 1)):
+            S.append((_arc(cx, cy, 0.05), "r", 0.9))
+            bx = cx + sd * 0.1
+            S.append((_ln((bx, cy - 0.06), (bx + sd * 0.04, cy - 0.01), (bx - sd * 0.01, cy + 0.01), (bx + sd * 0.04, cy + 0.06)), "r", 0.7))
+    elif name == "moon":
+        out = _arc(0.45, 0.52, 0.3, a0=40, a1=320)
+        inn = _arc(0.62, 0.52, 0.202, a0=287.3, a1=72.7)
+        S += [(np.concatenate([out, inn, out[:1]]), g, 1.0)]
+        S += [(_ln((0.66, 0.16), (0.8, 0.16), (0.66, 0.3), (0.8, 0.3)), g, 0.7), (_ln((0.82, 0.36), (0.9, 0.36), (0.82, 0.44), (0.9, 0.44)), g, 0.5)]
+    elif name == "warn":
+        S += [(_closed((0.5, 0.12), (0.92, 0.86), (0.08, 0.86)), g, 1.0), (_ln((0.5, 0.38), (0.5, 0.64)), "r", 1.3), (_arc(0.5, 0.75, 0.025), "r", 1.2)]
+    elif name == "battery":
+        S += [(_rrect(0.1, 0.32, 0.82, 0.68, 0.04), g, 1.0), (_rrect(0.82, 0.42, 0.9, 0.58, 0.015), g, 0.9),
+              (_rrect(0.16, 0.38, 0.27, 0.62, 0.01), "r", 1.0)]
+        S += [(p, "r", 0.8) for p in _arrow(0.55, 0.12, 0.55, 0.26, 0.05)]
+    elif name == "lotus":
+        S += [(_bezier((0.5, 0.74), (0.3, 0.42), (0.5, 0.16)), g, 1.0), (_bezier((0.5, 0.16), (0.7, 0.42), (0.5, 0.74)), g, 1.0)]
+        for m in (1, -1):
+            X = lambda x: 0.5 + m * (x - 0.5)
+            S += [(_bezier((0.5, 0.74), (X(0.17), 0.64), (X(0.2), 0.34)), g, 0.9), (_bezier((X(0.2), 0.34), (X(0.43), 0.44), (0.5, 0.74)), g, 0.9),
+                  (_bezier((0.5, 0.76), (X(0.1), 0.76), (X(0.05), 0.56)), g, 0.7), (_bezier((X(0.05), 0.56), (X(0.3), 0.58), (0.5, 0.76)), g, 0.7)]
+        S += [(_ln((0.2, 0.86), (0.8, 0.86)), g, 0.6), (_ln((0.33, 0.92), (0.67, 0.92)), g, 0.4)]
+    elif name == "feather":
+        S += [(_bezier((0.2, 0.9), (0.45, 0.52), (0.8, 0.1)), g, 1.0), (_bezier((0.8, 0.1), (0.9, 0.48), (0.36, 0.72)), g, 1.0),
+              (_bezier((0.8, 0.1), (0.38, 0.18), (0.3, 0.68)), g, 1.0)]
+        for u in (0.3, 0.45, 0.6, 0.75):
+            x, y = 0.2 + (0.8 - 0.2) * u, 0.9 + (0.1 - 0.9) * u
+            S += [(_ln((x, y), (x + 0.12, y + 0.04)), g, 0.4), (_ln((x, y), (x - 0.06, y - 0.1)), g, 0.4)]
+        S += [(_spark(0.2, 0.28, 0.07), g, 0.7), (_spark(0.82, 0.7, 0.05), g, 0.6)]
+    elif name == "tag":
+        S += [(_closed((0.12, 0.5), (0.42, 0.18), (0.86, 0.18), (0.86, 0.82), (0.42, 0.82)), g, 1.0), (_arc(0.33, 0.5, 0.05), g, 0.8),
+              (_arc(0.55, 0.38, 0.045), g, 0.8), (_arc(0.75, 0.62, 0.045), g, 0.8), (_ln((0.76, 0.33), (0.54, 0.67)), g, 0.9)]
     return S
+
+
+def price_card(title, rows):
+    """Баға карточкасы: тақырып + [(кімге, баға)]."""
+    cw, rh = 760, 92
+    ch = 120 + rh * len(rows) + 30
+    img = Image.new("RGBA", (cw + 80, ch + 80), (0, 0, 0, 0))
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).rounded_rectangle([40, 40, 40 + cw, 40 + ch], 34, outline=(242, 183, 58, 200), width=10)
+    img = Image.alpha_composite(img, gl.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([40, 40, 40 + cw, 40 + ch], 34, fill=(12, 16, 38, 235), outline=(242, 183, 58, 255), width=4)
+    ft = font(58, 900)
+    tw = ft.getlength(title)
+    d.text((40 + (cw - tw) / 2, 62), title, font=ft, fill=(242, 183, 58, 255))
+    d.line([(40 + cw / 2 - 90, 150), (40 + cw / 2 + 90, 150)], fill=(242, 183, 58, 160), width=3)
+    fl, fp = font(52, 700), font(66, 900)
+    y = 172
+    for who, price in rows:
+        d.text((85, y + 8), who, font=fl, fill=(255, 255, 255, 255))
+        pw = fp.getlength(price)
+        d.text((40 + cw - 50 - pw, y), price, font=fp, fill=(255, 220, 120, 255))
+        y += rh
+    return img
 
 
 def draw_icon(strokes, size, prog, prog_r=None, lw=7):
@@ -611,6 +688,24 @@ class Renderer:
                 else:
                     self.blend(fr, lab, x - lw_ / 2, y2 + size / 2 + 8, al)
             self.subtitles(fr, s, t, 1270, al)
+        elif kind == "prices":
+            lb = self.cached(s, "label", lambda: mono_label(sc.get("label", "— ЖЕҢІЛДІК —"), 34))
+            self.blend(fr, lb, (W - lb[1].shape[1]) / 2, 330 + dy, al)
+            tg = self.icon("tag", 150, st + 0.05, t, 0.8)
+            self.add(fr, tg, W / 2, 470 + dy, al)
+            for k, (it, cy) in enumerate(zip(sc["items"], (685, 1045))):
+                if t < it["_t"] - 0.15:
+                    continue
+                im = self.cached(s, ("card", k), lambda it=it: price_card(it["title"], it["rows"]))
+                u = (t - it["_t"] + 0.15)
+                pop = M.ease(u / 0.3)
+                bnc = 1 + 0.08 * math.exp(-u * 6) * math.cos(u * 14)
+                rgb, a = im
+                sz = (int(a.shape[1] * bnc), int(a.shape[0] * bnc))
+                rgb2, a2 = cv2.resize(rgb, sz), cv2.resize(a, sz)[:, :, None]
+                self.blend(fr, (rgb2, a2), 515 - sz[0] / 2, cy - sz[1] / 2 + (1 - pop) * 40 + dy, al * pop)
+                self.ring(fr, 515, cy, 380, u, GOLD_BGR, 0.9)
+            self.subtitles(fr, s, t, 1350, al)
         elif kind == "cta":
             card = sc.get("card") or sc["text"]
             if "card_items" not in s:
@@ -635,9 +730,14 @@ class Renderer:
                 self.ring(fr, W / 2, by, 300, (t - st - 1.0) % 1.3, GOLD_BGR, 1.1)
             self.blend(fr, (rgb2, a2), (W - sz[0]) / 2, by - sz[1] / 2, al * pk)
             bounce = abs(math.sin((t - st) * 4.0)) * 20
+            ay = by + 150
+            if sc.get("phone"):
+                ph = self.cached(s, "phone", lambda: text_block([{"w": w} for w in sc["phone"].split()], 99, 62, 900, weight=900))
+                self.blend(fr, ph, (W - ph[1].shape[1]) / 2, by + 95, al * pk)
+                ay = by + 250
             ar = draw_icon([(p, "g", 1.0) for p in _arrow(0.5, 0.1, 0.5, 0.9, 0.3)], 120, 1.0, lw=9)
-            self.add(fr, ar, W / 2, by + 150 + bounce, al * pk)
-            self.subtitles(fr, s, t, 1270, al)
+            self.add(fr, ar, W / 2, ay + bounce, al * pk)
+            self.subtitles(fr, s, t, 1350 if sc.get("phone") else 1270, al)
         return self.fx(fr, t)
 
     def fx(self, fr, t):
