@@ -133,6 +133,11 @@
   .brandcard{background:#fff;border-radius:22px;padding:14px;margin-bottom:18px;text-align:center}
   .brandcard img{width:62%;max-width:260px}
   .work .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .herologo{margin-bottom:16px}
+  .herologo img{width:70%;max-width:280px}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block}
+  .gal img.wide{grid-column:span 2;aspect-ratio:4/3}
   .steps{counter-reset:s}
   .step{display:flex;gap:14px;padding:16px;margin-bottom:10px;align-items:center}
   .step .n{flex:0 0 38px;height:38px;border-radius:99px;display:grid;place-items:center;font-weight:900;border:2px solid var(--or);color:var(--or2)}
@@ -160,6 +165,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="brandcard herologo rv"><img src="logo.jpg" alt="Senim Kurylys"></div>
     <div class="pic rv"><img src="p1.jpg" alt="Senim Kurylys нысаны">
       <div class="badge"><span data-i="b1">🏗 Үлкен бригада</span><span data-i="b2">📍 Атырау</span></div></div>
     <div class="kicker rv" data-i="kick">Құрылыс · Жөндеу · Әрлеу</div>
@@ -175,6 +181,7 @@
     <div class="kicker rv" data-i="w_k">Біздің жұмыстар</div>
     <h2 class="rv" data-i="w_h">Нақты <em>нысандар</em></h2>
     <div class="rail">
+      <div class="work rv"><div class="ph"><video src="protsess.mp4" poster="protsess.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w0">Жұмыс барысы</h4><small data-i="w0s">Дәнекерлеу, құбыр, еден, тротуар</small></div>
       <div class="work rv"><div class="ph"><video src="w-buzu.mp4" poster="w-buzu.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w1">Бұзу және дайындық</h4><small data-i="w1s">Ескі ғимаратты жаңартуға дайындау</small></div>
       <div class="work rv"><div class="ph"><video src="w-qalau.mp4" poster="w-qalau.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w2">Қабырға қалау</h4><small data-i="w2s">Блоктан қабырға тұрғызу</small></div>
       <div class="work rv"><div class="ph"><video src="w-eden.mp4" poster="w-eden.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w3">Еденді арматуралау</h4><small data-i="w3s">Құюға дайындық</small></div>
@@ -186,6 +193,27 @@
       <div class="work rv"><div class="ph"><video src="w-pater.mp4" poster="w-pater.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w9">Пәтерді толық жөндеу</h4><small data-i="w9s">Ас үй, еден, төбе</small></div>
     </div>
     <p class="hint" data-i="hint">← Жылжытып көріңіз</p>
+  </div>
+</section>
+
+<section id="pater">
+  <div class="wrap">
+    <div class="kicker rv" data-i="p_k">Пәтер жөндеу</div>
+    <h2 class="rv" data-i="p_h">Дайын <em>нәтиже</em></h2>
+    <p class="rv" data-i="p_s">Біз жөндеген нақты пәтер — жұмыс біткеннен кейінгі суреттер.</p>
+    <div class="gal rv">
+      <img class="wide" src="pater1.jpg" alt="" loading="lazy">
+      <img src="pater2.jpg" alt="" loading="lazy">
+      <img src="pater3.jpg" alt="" loading="lazy">
+      <img src="pater4.jpg" alt="" loading="lazy">
+      <img src="pater5.jpg" alt="" loading="lazy">
+      <img class="wide" src="pater7.jpg" alt="" loading="lazy">
+      <img src="pater6.jpg" alt="" loading="lazy">
+      <img src="pater8.jpg" alt="" loading="lazy">
+      <img src="pater9.jpg" alt="" loading="lazy">
+      <img src="pater10.jpg" alt="" loading="lazy">
+    </div>
+    <a class="btn rv wa-link" href="#" data-i="p_cta">💬 Пәтеріме баға сұрау</a>
   </div>
 </section>
 
@@ -283,6 +311,10 @@
    w7:["Қабырға безендіру","Оформление стен"],w7s:["Сырлау және өрнек","Покраска и орнамент"],
    w8:["Ванна бөлмесі","Ванная комната"],w8s:["Бұрын / кейін","До / после"],
    w9:["Пәтерді толық жөндеу","Ремонт квартиры под ключ"],w9s:["Ас үй, еден, төбе","Кухня, полы, потолки"],
+   w0:["Жұмыс барысы","Процесс работы"],w0s:["Дәнекерлеу, құбыр, еден, тротуар","Сварка, трубы, полы, брусчатка"],
+   p_k:["Пәтер жөндеу","Ремонт квартир"],p_h:["Дайын <em>нәтиже</em>","Готовый <em>результат</em>"],
+   p_s:["Біз жөндеген нақты пәтер — жұмыс біткеннен кейінгі суреттер.","Реальная квартира после нашего ремонта."],
+   p_cta:["💬 Пәтеріме баға сұрау","💬 Узнать цену ремонта"],
    hint:["← Жылжытып көріңіз","← Листайте"],
    c_k:["Толық цикл","Полный цикл"],c_h:["Басынан <em>аяғына дейін</em>","От начала <em>до конца</em>"],
    c1:["<i>1</i> Бұзу","<i>1</i> Демонтаж"],c2:["<i>2</i> Қалау","<i>2</i> Кладка"],c3:["<i>3</i> Еден","<i>3</i> Полы"],
