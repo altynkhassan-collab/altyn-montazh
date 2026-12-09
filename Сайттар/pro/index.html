@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE PRO — барлық Claude сабақтары · Алтынай Хасан</title>
+<meta name="description" content="Claude 0-ден: жасанды интеллектімен жұмыс істеуді нөлден бастап үйрен. Қазақша видео сабақтар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f3; --card:#ffffff; --ink:#1a1210; --muted:#6b5d57;
+    --or:#ff5a1f; --or2:#ff8a3d; --soft:#ffe9dc; --line:#f3dccd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;
+       line-height:1.4;padding-bottom:96px;overflow-x:hidden}
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+  h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+  h2{font-size:26px;margin-bottom:16px}
+  h2 em,h1 em{font-style:normal;color:var(--or)}
+  section{padding:36px 0}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding-top:28px}
+  .tag{display:inline-block;background:var(--soft);color:var(--or);font-weight:800;font-size:12px;
+       padding:7px 12px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+  .hero h1{font-size:34px;margin:16px 0 12px}
+  .hero p{color:var(--muted);font-weight:600;font-size:16px}
+  .hero .pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-weight:700;font-size:13px}
+  .author{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;font-size:14px;color:var(--muted)}
+  .ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--or2));
+       color:#fff;display:grid;place-items:center;font-weight:900}
+
+  /* button */
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+       background:linear-gradient(90deg,var(--or),var(--or2));color:#fff;text-decoration:none;
+       font-weight:900;text-transform:uppercase;font-size:15px;padding:16px 16px 16px 20px;border-radius:16px;
+       box-shadow:0 10px 24px rgba(255,90,31,.35);animation:pulse 2.2s infinite}
+  .btn b{background:#fff;color:var(--or);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+  /* examples */
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;margin:0 -16px}
+  .rail::-webkit-scrollbar{display:none}
+  .ex{flex:0 0 62%;scroll-snap-align:start;text-align:center;font-weight:800;font-size:13px}
+  .ex .ph{aspect-ratio:9/16;border-radius:18px;border:3px solid var(--or);background:#1a1210;overflow:hidden;
+          margin-bottom:8px;display:grid;place-items:center;color:#fff;font-size:14px;position:relative}
+  .ex video{width:100%;height:100%;object-fit:cover}
+
+  /* learn list */
+  .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+        padding:16px;margin-bottom:10px;align-items:flex-start}
+  .num{flex:0 0 42px;height:42px;border-radius:12px;background:var(--soft);color:var(--or);
+       font-weight:900;font-size:18px;display:grid;place-items:center}
+  .item h3{font-size:16px;font-weight:800;margin-bottom:4px}
+  .item p{font-size:14px;color:var(--muted);font-weight:500}
+  .item.bonus .num{background:var(--or);color:#fff}
+
+  .for{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .for div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:14px}
+  .for span{display:block;font-size:22px;margin-bottom:6px}
+
+  /* price */
+  .price{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 18px;text-align:center;
+         box-shadow:0 14px 40px rgba(255,90,31,.12)}
+  .price h2{font-size:20px;margin-bottom:10px}
+  .old{font-weight:800;font-size:20px;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--or)}
+  .new{font-weight:900;font-size:58px;color:var(--or);line-height:1;margin:4px 0 16px}
+  .timer{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);
+         border-radius:14px;padding:8px 12px;font-weight:700;font-size:13px;margin-bottom:14px}
+  .timer i{font-style:normal;background:var(--or);color:#fff;border-radius:8px;padding:4px 7px;font-weight:900;font-size:18px}
+  .price p{font-weight:700;font-size:14px;margin-bottom:18px}
+  .steps{margin-top:16px;text-align:left;font-size:13px;color:var(--muted);font-weight:600}
+  .steps li{margin:6px 0 6px 18px}
+
+  footer{text-align:center;padding:24px 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
+  footer a{color:var(--or);text-decoration:none}
+
+  /* sticky bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+       box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:9}
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .bar small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+  .bar strong{font-size:22px;font-weight:900;color:var(--or)}
+  .bar .btn{flex:1;font-size:13px;padding:13px 10px 13px 14px;animation:none}
+  .done .timer i,.done .bar strong{background:#999}
+  .sub{color:var(--muted);font-weight:600;font-size:14px;margin:-6px 0 18px}
+  .type{margin-bottom:22px}
+  .type .rail{margin-top:2px}
+  .ex{flex:0 0 46%}
+  .ph{position:relative}
+  .ph video{width:100%;height:100%;object-fit:cover;display:block}
+  .snd{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;
+       width:30px;height:30px;display:grid;place-items:center;font-size:14px;pointer-events:none}
+  .ba{margin:4px 0 20px;text-align:center;font-weight:800;font-size:13px;color:var(--muted)}
+  .ba .ph{aspect-ratio:9/16;max-height:62vh;margin:0 auto 8px;border-radius:20px;overflow:hidden;
+          border:3px solid var(--or);background:#1a1210;box-shadow:0 14px 34px rgba(255,90,31,.25)}
+  .photo{margin:6px 0 20px;border-radius:22px;overflow:hidden;border:3px solid var(--or);box-shadow:0 14px 34px rgba(255,90,31,.22)}
+  .photo img{display:block;width:100%;height:auto}
+  .lead{font-size:16px;font-weight:600;color:var(--muted);margin:4px 0 14px}
+  .can{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .can div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;font-size:14px}
+  .can span{display:block;font-size:24px;margin-bottom:6px}
+  .author img.ava{width:38px;height:38px;border-radius:50%;object-fit:cover}
+  .authorbox{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;align-items:flex-start}
+  .authorbox img{width:110px;height:138px;object-fit:cover;border-radius:16px;flex:0 0 110px}
+  .authorbox h3{font-size:20px;font-weight:900;margin-bottom:6px}
+  .authorbox p{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:8px}
+  .authorbox a{color:var(--or);font-weight:800;text-decoration:none;font-size:14px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  summary{font-weight:800;font-size:15px;cursor:pointer}
+  details p{margin-top:8px;color:var(--muted);font-size:14px;font-weight:500}
+  .disc{font-size:11px;font-weight:500;margin-top:10px;opacity:.8}
+  .hero h1{font-size:50px}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1182086251169815');fbq('track','PageView');fbq('track','ViewContent',{content_name:document.title});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';
+if(h.indexOf('t.me/claude_montaj_kurs_bot')>-1){var k=(h.split('start=')[1]||'menu');fbq('track','InitiateCheckout',{content_name:k,currency:'KZT'});}
+else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1182086251169815&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+</head>
+<body>
+
+
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Барлық Claude сабақтары бір жерде</span>
+    <h1><em>CLAUDE</em> <span style="white-space:nowrap">PRO</span></h1>
+    <p>Жасанды интеллектімен видео креатив, мульт, сайт, төлем боты және тойға шақыру жасауды нөлден бастап үйрен!</p>
+    <div class="pills">
+      <span class="pill">🇰🇿 Қазақ тіліндегі видео сабақтар</span>
+      <span class="pill">🛠 Практикалық материалдар</span>
+      <span class="pill">♾ Шексіз қолжетімділік</span>
+      <span class="pill">🔄 Жаңа сабақтар — қосымша ақысыз</span>
+    </div>
+    <div class="photo"><img src="/img/work.jpg" alt="Claude-пен жұмыс" loading="eager"></div>
+    <a class="btn js-buy" href="#price">Курсқа қатысу <b>29 990 ₸</b></a>
+    <div class="author"><img class="ava" src="/img/author.jpg" alt="">Автор: Алтынай · @altyn_khassan</div>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:10px"><a href="/" style="color:var(--muted);font-weight:700;font-size:14px;text-decoration:none">← Барлық курстар</a></div>
+
+<section>
+  <div class="wrap">
+    <h2>Claude деген <em>не?</em></h2>
+    <div class="photo wide"><img src="/img/claude.jpg" alt="Claude" loading="lazy"></div>
+    <p class="lead">Claude — жасанды интеллект көмекші. Сіз оған қарапайым тілмен, қазақша жазасыз: «маған жарнама видео жаса», «сайт жасап бер», «контент-жоспар құр» — ал ол жұмысты өзі орындайды. Компьютер міндетті емес, бәрі телефонда.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Claude не <em>жасай алады?</em></h2>
+    <div class="can">
+      <div><span>🎬</span>Жарнама видео, креатив</div>
+      <div><span>🧸</span>Мультфильм</div>
+      <div><span>🌐</span>Сайт, лендинг</div>
+      <div><span>📅</span>Контент-жоспар</div>
+      <div><span>📱</span>Сторис, Reels сценарийі</div>
+      <div><span>🖼</span>Баннер, обложка</div>
+      <div><span>✍️</span>Жарнама мәтіні, оффер</div>
+      <div><span>🤖</span>Telegram бот</div>
+    </div>
+    <div class="ba"><div class="ph"><video src="/v/before-after.mp4" poster="/v/before-after.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div><span>Мысал: қарапайым видео → Claude жасаған жарнама</span></div>
+    <p class="lead">Мысалы, осы сайттың өзі де, төлем қабылдайтын Telegram бот та Claude арқылы жасалды 🙂</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Курста <em>не үйренесіз?</em></h2>
+    <p class="sub">Claude-ты нөлден бастап қосамыз, сосын жарнама видеоның 3 түрін қадам-қадаммен жасауды үйретемін. Төменде — курс әдісімен жасалған видеолардың алғашқы секундтары.</p>
+    <div class="item"><span class="num">00</span><div><h3>Дайындық</h3><p>Тіркелу, Claude-ты қосу, дайын шаблонды алу — бір рет баптап аламыз.</p></div></div>
+    <div class="type">
+      <div class="item"><span class="num">01</span><div><h3>Түсірілген видеодан жарнама</h3><p>Адам немесе тауар түсірілген видеоға субтитр, плашка, белгішелер, зум қосу.</p></div></div>
+      <div class="rail"><div class="ex"><div class="ph"><video src="/v/t1d.mp4" poster="/v/t1d.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Курс жарнамасы</div><div class="ex"><div class="ph"><video src="/v/t1a.mp4" poster="/v/t1a.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Жиһаз</div><div class="ex"><div class="ph"><video src="/v/t1b.mp4" poster="/v/t1b.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Жасау</div><div class="ex"><div class="ph"><video src="/v/t1c.mp4" poster="/v/t1c.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Балалар орталығы</div></div>
+    </div>
+    <div class="type">
+      <div class="item"><span class="num">02</span><div><h3>Түсірмей, ИИ суретімен жарнама</h3><p>Мәтін жазасыз: ИИ дауыс, ИИ суреттер және экрандағы үлкен жазулар.</p></div></div>
+      <div class="rail"><div class="ex"><div class="ph"><video src="/v/t2d.mp4" poster="/v/t2d.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Банкет залы</div><div class="ex"><div class="ph"><video src="/v/t2a.mp4" poster="/v/t2a.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Рухани видео</div><div class="ex"><div class="ph"><video src="/v/t2b.mp4" poster="/v/t2b.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Бренд тарихы</div><div class="ex"><div class="ph"><video src="/v/t2c.mp4" poster="/v/t2c.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Өнім жарнамасы</div></div>
+    </div>
+    <div class="type">
+      <div class="item"><span class="num">03</span><div><h3>Мульт-оқиға</h3><p>Кейіпкері бар қысқа оқиға, соңында бренд шығады.</p></div></div>
+      <div class="rail"><div class="ex"><div class="ph"><video src="/v/t3b.mp4" poster="/v/t3b.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Балмұздақ мульті</div><div class="ex"><div class="ph"><video src="/v/t3a.mp4" poster="/v/t3a.jpg" muted loop playsinline preload="none"></video><span class="snd">🔇</span></div>Мульт-сторителлинг</div></div>
+    </div>
+    <div class="item"><span class="num">04</span><div><h3>Сайт жасау</h3><p>Портфолио, курс, кафе, дүкен сайты — эскизден интернетке дейін, телефоннан.</p></div></div>
+    <div class="item"><span class="num">05</span><div><h3>Курс сататын төлем боты</h3><p>Kaspi → чек → «Растау» → жабық каналға сілтеме. Тарифтермен.</p></div></div>
+    <div class="item"><span class="num">06</span><div><h3>Тойға шақыру сайт-билеті</h3><p>Музыка, суреттер, қонақтың жауабы WhatsApp-қа.</p></div></div>
+    <div class="item"><span class="num">07</span><div><h3>Жаңа сабақтар</h3><p>Claude-пен жаңа мүмкіндіктер шыққан сайын жаңа сабақ қосылады — сіз үшін тегін.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Кімге <em>арналған?</em></h2>
+    <div class="for">
+      <div><span>🎯</span>Таргетологтар</div>
+      <div><span>🛍</span>Кәсіпкерлер</div>
+      <div><span>📲</span>SMM мамандары</div>
+      <div><span>⭐</span>Блогерлер</div>
+      <div><span>🎨</span>Дизайнерлер, мобилографтар</div>
+      <div><span>🌱</span>Жаңадан бастаушылар, аналар, студенттер</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Курс <em>авторы</em></h2>
+    <div class="authorbox">
+      <img src="/img/author.jpg" alt="Алтынай">
+      <div><h3>Алтынай</h3>
+      <p>Мен — Алтынай. 6 жылдан астам тәжірибесі бар таргетолог және оқытушымын, 2000+ шәкірт оқыттым. Бұл курста Claude құралын нөлден бастап, түсінікті тілде үйретемін.</p>
+      <a href="https://instagram.com/altyn_khassan">@altyn_khassan</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="price">
+      <h2>Курсқа қатысу құны</h2>
+      <div class="new">29 990 ₸</div>
+      <p>Бір реттік төлем · Kaspi арқылы</p>
+      <a class="btn js-buy" href="#">Курсқа қатысу <b>29 990 ₸</b></a>
+      <ol class="steps">
+        <li>Батырманы басасыз, Telegram бот ашылады.</li>
+        <li>Kaspi арқылы төлейсіз.</li>
+        <li>Курс каналына кіру сілтемесі ботқа келеді.</li>
+      </ol>
+    </div>
+    <a href="https://t.me/claude_montaj_kurs_bot?start=upgrade" style="display:block;margin-top:16px;text-decoration:none;background:#fff;border:2px dashed var(--or);border-radius:20px;padding:16px;color:var(--ink)">
+      <div style="font-size:12px;font-weight:800;color:var(--or);letter-spacing:.05em">БҰРЫН САТЫП АЛҒАНДАРҒА</div>
+      <div style="font-size:18px;font-weight:900;margin:4px 0">CLAUDE PRO-ға жеңілдікпен ауысу</div>
+      <div style="font-size:14px;color:var(--muted)">Пакетті алғандарға — <b style="color:var(--or)">19 990 ₸</b> · бір курсты алғандарға — <b style="color:var(--or)">24 990 ₸</b> →</div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Жиі қойылатын <em>сұрақтар</em></h2>
+    <details><summary>Компьютер керек пе?</summary><p>Жоқ, бәрі телефонмен жасалады.</p></details>
+    <details><summary>Тәжірибем жоқ, үйрене аламын ба?</summary><p>Иә. Курс нөлден басталады: тіркелуден бастап бәрін қадам-қадаммен көрсетемін.</p></details>
+    <details><summary>Тағы не керек болады?</summary><p>Видео монтаждайтын бөлім үшін Claude-тың ақылы жазылымы (Pro) керек. Суреттер үшін ChatGPT, дауыс үшін ElevenLabs — тегін нұсқалары да жетеді.</p></details>
+    <details><summary>Сабақтарды қалай көремін?</summary><p>Төлемнен кейін бот жабық Telegram каналға сілтеме жібереді. Сабақтар сонда шексіз тұрады.</p></details>
+    <details><summary>Қалай төлеймін?</summary><p>Kaspi арқылы. «Курсқа қатысу» батырмасын басыңыз — бот төлем сілтемесін береді.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Instagram: <a href="https://instagram.com/altyn_khassan">@altyn_khassan</a> ·
+    Threads: <a href="https://www.threads.net/@altyn_khassan">@altyn_khassan</a>
+    <p class="disc">Бұл курс Anthropic компаниясымен байланысты емес. Claude — Anthropic компаниясының өнімі.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <div class="wrap">
+    <div><small>CLAUDE PRO · барлық сабақ</small><strong>29 990 ₸</strong></div>
+    <a class="btn js-buy" href="#">Курсқа қатысу <b>29 990 ₸</b></a>
+  </div>
+</div>
+
+<div style="text-align:center;font-size:13px;padding:18px 16px 120px;opacity:.75"><a href="/oferta/" style="color:inherit">Жария оферта · Публичная оферта</a> · ИП Хасанова А.</div>
+<script>
+  // Telegram бот сілтемесі (бот жасалған соң ауыстырылады)
+  var BOT = "https://t.me/claude_montaj_kurs_bot?start=pro";
+  document.querySelectorAll('.js-buy').forEach(function(a){ if(a.getAttribute('href')==='#') a.href = BOT; });
+
+  // видеолар: экранға шыққанда ойнайды, басса дыбыс қосылады
+  var vids=[].slice.call(document.querySelectorAll('.ph video'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.play().catch(function(){})}else{e.target.pause()}})},{threshold:.5});
+  vids.forEach(function(v){ io.observe(v);
+    v.parentNode.addEventListener('click',function(){
+      var on=v.muted; vids.forEach(function(o){o.muted=true;o.nextSibling.textContent='🔇'});
+      v.muted=!on; v.nextSibling.textContent=on?'🔊':'🔇'; v.play().catch(function(){});
+    });
+  });
+</script>
+</body>
+</html>

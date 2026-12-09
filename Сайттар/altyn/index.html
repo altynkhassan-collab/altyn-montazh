@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Altyn Khassan — AI Creator</title>
 <meta name="description" content="Алтын Хасан — таргетолог, AI Creator. Claude арқылы жарнама видео, мультфильм, сайт жасаймын және үйретемін.">
-<meta name="theme-color" content="#0B0807">
+<meta name="theme-color" content="#FFF7F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0B0807;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#FFF4EC;--muted:#C9B6AA;
-        --or:#FF5A1F;--or2:#FF9A3D;--glow:rgba(255,90,31,.45)}
+  :root{--bg:#FFF7F1;--card:#FFFFFF;--line:rgba(90,45,20,.10);--ink:#21140E;--muted:#6F5A4E;
+        --or:#FF5A1F;--or2:#FF9A3D;--glow:rgba(255,90,31,.25)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;line-height:1.45;overflow-x:hidden;
        padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
-       background:radial-gradient(40% 30% at 85% 8%,rgba(255,90,31,.35),transparent 70%),
-                  radial-gradient(35% 25% at 5% 40%,rgba(255,154,61,.18),transparent 70%),
-                  radial-gradient(45% 30% at 90% 85%,rgba(255,60,90,.18),transparent 70%)}
+       background:radial-gradient(40% 30% at 85% 8%,rgba(255,90,31,.16),transparent 70%),
+                  radial-gradient(35% 25% at 5% 40%,rgba(255,154,61,.12),transparent 70%),
+                  radial-gradient(45% 30% at 90% 85%,rgba(255,60,90,.08),transparent 70%)}
   .wrap{max-width:520px;margin:0 auto;padding:0 16px}
   section{padding:44px 0}
   h2{font-size:28px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:18px;letter-spacing:-.01em}
   h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-          color:var(--or2);margin-bottom:10px}
+          color:var(--or);margin-bottom:10px}
   .kicker::before{content:"";width:22px;height:2px;background:var(--or)}
-  .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(90,45,20,.08)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,8,7,.6);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,247,241,.85);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
   .logo{font-weight:900;font-size:17px;letter-spacing:.02em}
   .logo b{color:var(--or)}
@@ -42,18 +42,18 @@
   .hero .pic{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px var(--glow);margin-bottom:22px}
   .hero .pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
   .hero .pic .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap}
-  .hero .pic .badge span{font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;background:rgba(11,8,7,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .hero .pic .badge span{font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.88);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
   h1{font-size:44px;font-weight:900;line-height:1;text-transform:uppercase;margin-bottom:12px;letter-spacing:-.02em}
   .hero p{color:var(--muted);font-weight:600;font-size:16px;margin-bottom:20px}
   .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:18px;text-decoration:none;
        color:#fff;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.02em;
        background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 12px 30px var(--glow)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;margin-top:10px}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:10px}
 
   /* stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .stat{padding:18px 10px;text-align:center}
-  .stat b{display:block;font-size:28px;white-space:nowrap;font-weight:900;background:linear-gradient(180deg,#fff,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat b{display:block;font-size:28px;white-space:nowrap;font-weight:900;background:linear-gradient(180deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .stat span{font-size:12px;color:var(--muted);font-weight:700}
 
   /* services */
@@ -83,13 +83,13 @@
   .course{padding:22px;position:relative;overflow:hidden}
   .course::after{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-60px;border-radius:50%;
                  background:radial-gradient(circle,var(--glow),transparent 70%)}
-  .course .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 10px;border-radius:99px;background:rgba(255,90,31,.18);color:var(--or2);margin-bottom:12px}
+  .course .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 10px;border-radius:99px;background:rgba(255,90,31,.12);color:var(--or);margin-bottom:12px}
   .course h3{font-size:30px;font-weight:900;line-height:1.05;margin-bottom:10px}
   .course ul{list-style:none;margin:0 0 18px}
   .course li{font-size:14px;font-weight:600;color:var(--muted);padding:6px 0 6px 26px;position:relative}
   .course li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:900}
   .price{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
-  .price b{font-size:40px;font-weight:900;color:var(--or2)}
+  .price b{font-size:40px;font-weight:900;color:var(--or)}
   .price s{color:var(--muted);font-weight:700}
 
   /* about */
@@ -106,7 +106,7 @@
 
   /* sticky */
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
-       background:rgba(11,8,7,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+       background:rgba(255,247,241,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
   .bar .btn{padding:15px}
 
   /* reveal */
@@ -117,9 +117,11 @@
   .mini-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
   .course .mini-list li{padding:10px 0}.course .mini-list li::before{content:none}
   .mini-list li:last-child{border-bottom:0}
-  .mini-list li span{color:var(--or2);white-space:nowrap;font-weight:900}
+  .mini-list li span{color:var(--or);white-space:nowrap;font-weight:900}
   .course .sub{font-size:13px;color:var(--muted);font-weight:600;margin:-4px 0 14px}
-  .deadline{font-size:12px;font-weight:800;color:var(--or2);margin:-8px 0 14px}
+  .deadline{font-size:12px;font-weight:800;color:var(--or);margin:-8px 0 14px}
+  .stat b{font-size:26px}
+  .trust{font-size:13px;font-weight:700;color:var(--ink);padding:14px 16px;margin-top:14px;line-height:1.5}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -178,22 +180,26 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
       <span class="tag">Курс немесе тауар сататындарға</span>
       <h3>АВТОВОРОНКА</h3>
       <p class="sub">Сайт + Kaspi төлем боты + Meta пиксель. Курсыңызды бот сатады — сіз тек «Растау» басасыз.</p>
-      <div class="price"><b>39 990 ₸</b><s>49 990 ₸</s></div>
-      <p class="deadline">⏳ 15 желтоқсанға дейін · 16.12-ден 49 990 ₸ · 🎁 CLAUDE PRO сыйлыққа</p>
+      <div class="price"><b>49 990 ₸</b></div>
+      <p class="deadline">🎁 CLAUDE PRO сыйлыққа</p>
       <a class="btn" href="/avto/">Толығырақ →</a>
     </div>
     <div class="course glass rv" style="margin-top:16px">
       <span class="tag">Контент жасағысы келетіндерге</span>
       <h3>CLAUDE PRO</h3>
       <p class="sub">Жарнама видео, мульт, мәтіннен видео, сайт, төлем боты — барлық Claude сабақтары бір жерде.</p>
-      <div class="price"><b>29 990 ₸</b><s>39 990 ₸</s></div>
-      <a class="btn" href="/">Толығырақ →</a>
+      <div class="price"><b>29 990 ₸</b></div>
+      <a class="btn" href="/pro/">Толығырақ →</a>
     </div>
     <div class="course glass rv" style="margin-top:16px">
       <span class="tag">Таргетолог болғысы келетіндерге</span>
       <h3>ТАРГЕТ 0-ДЕН</h3>
-      <p class="sub">Instagram мен Facebook жарнамасы нөлден: кабинет ашудан WhatsApp-қа заявкаға дейін. 3 тариф.</p>
-      <div class="price"><b>19 990 ₸-ден</b></div>
+      <p class="sub">Instagram мен Facebook жарнамасы нөлден: кабинет ашудан WhatsApp-қа заявкаға дейін.</p>
+      <ul class="mini-list">
+        <li>Базалық <span>59 990 ₸</span></li>
+        <li>Стандарт <span>89 990 ₸</span></li>
+        <li>VIP <span>180 000 ₸</span></li>
+      </ul>
       <a class="btn" href="/target/">Толығырақ →</a>
     </div>
   </div>
@@ -202,31 +208,37 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
   <div class="wrap">
     <div class="kicker rv">Офлайн оқыту</div>
     <div class="course glass rv">
-      <span class="tag">📍 Астана — 14.12 дейін, кейін Атырау · топ 6–8 адам</span>
+      <span class="tag">📍 Астана — 14.12 дейін, кейін Атырау · топта максимум 5 адам</span>
       <h3>ЖАНЫНДА ОТЫРЫП ҮЙРЕНУ</h3>
       <ul class="mini-list">
-        <li>Claude интенсив · 2 күн <span>59 990 ₸</span></li>
-        <li>Таргет офлайн · 4 апта <span>89 990 ₸</span></li>
-        <li>Таргет + Claude · 5 апта <span>119 990 ₸</span></li>
+        <li>1 ай · Таргет + SMM + Мобилография + Claude <span>300 000 ₸</span></li>
       </ul>
       <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D0%BE%D2%9B%D1%83%D2%93%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">WhatsApp-қа жазу →</a>
     </div>
-    <p class="rv" style="opacity:.7;font-size:13px;margin-top:12px">Офлайнға: телефон (ноутбук болса жақсы) және Claude Pro жазылымы (~$20/ай, бағаға кірмейді). Орынды бекіту — 50% алдын ала төлем.</p>
+    <p class="rv" style="opacity:.7;font-size:13px;margin-top:12px">Офлайнға: телефон (ноутбук болса жақсы) және Claude Pro жазылымы (~$20/ай, бағаға кірмейді). Орынды бекіту — 50% алдын ала төлем. Оқу соңында <b>ИП Хасанова А.</b> атынан сертификат беріледі.</p>
   </div>
 </section>
 <section id="services">
   <div class="wrap">
     <div class="kicker rv">Қызметтер</div>
     <div class="course glass rv">
+      <span class="tag">6 жылдық тәжірибе</span>
+      <h3>ТАРГЕТ ҚЫЗМЕТІ</h3>
+      <p class="sub">2026–2027 жылдардың жаңа әдістемесімен бизнесіңізге клиент әкелемін.</p>
+      <div class="price"><b>300 000 ₸</b><s style="text-decoration:none">/ ай</s></div>
+      <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%A2%D0%B0%D1%80%D0%B3%D0%B5%D1%82%20%D2%9B%D1%8B%D0%B7%D0%BC%D0%B5%D1%82%D1%96%20%D0%B1%D0%BE%D0%B9%D1%8B%D0%BD%D1%88%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BF%20%D1%82%D2%B1%D1%80%D0%BC%D1%8B%D0%BD">WhatsApp-қа жазу →</a>
+    </div>
+    <div class="course glass rv" style="margin-top:16px">
       <span class="tag">Өзім жасап беремін</span>
-      <h3>САЙТ ПЕН БОТ</h3>
+      <h3>САЙТ · БОТ ·<br><span style="font-size:22px">ПРОДЮСИРОВАНИЕ</span></h3>
       <ul class="mini-list">
-        <li>Курс / қызмет сайты <span>60 000 ₸-ден</span></li>
-        <li>Сайт + Kaspi төлем боты <span>120 000 ₸-ден</span></li>
-        <li>Курсты сатуға шығару (толық жүйе) <span>200 000 ₸-ден</span></li>
+        <li>Сайт + бот қосу <span>200 000 ₸</span></li>
+        <li>Сайт + автоворонка + курс түсіру + таргет <span>300 000 ₸</span></li>
+        <li>Толық сценарий бойынша продюсирование <span>500 000 ₸</span></li>
       </ul>
       <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%9C%D0%B0%D2%93%D0%B0%D0%BD%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BF%D0%B5%D0%BD%20%D1%82%D3%A9%D0%BB%D0%B5%D0%BC%20%D0%B1%D0%BE%D1%82%D1%8B%20%D0%BA%D0%B5%D1%80%D0%B5%D0%BA">WhatsApp-қа жазу →</a>
     </div>
+    <p class="trust glass rv">📄 Барлық қызмет пен оқыту <b>заңды түрде, келісімшарт (договор) бойынша</b> жүргізіледі. Оқу соңында <b>ИП Хасанова А.</b> атынан сертификат беріледі.</p>
   </div>
 </section>
 <section>
