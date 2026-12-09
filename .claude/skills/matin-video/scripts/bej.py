@@ -428,7 +428,7 @@ def cmd_voice(path):
     M.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", "-af", "apad=pad_dur=3", vw])
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                                capture_output=True, text=True).stdout)
-    ps = [p for p in pauses(src) if p[0] > 0.3]
+    ps = [p for p in pauses(src, *plan.get("pause", [-33, 0.22])) if p[0] > 0.3]
     s0 = 0.0
     ends = [p for p in ps if p[1] >= dur - 0.05]
     v_end = ends[0][0] if ends else dur
