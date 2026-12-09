@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Senim Kurylys — құрылыс және жөндеу</title>
+<meta name="description" content="Senim Kurylys — Атыраудағы құрылыс бригадасы: бұзудан бастап ішкі әрлеуге дейін, үй мен пәтерді толық жөндеу.">
+<meta name="theme-color" content="#0E0C09">
+<meta property="og:title" content="Senim Kurylys — құрылыс және жөндеу">
+<meta property="og:image" content="p1.jpg">
+<link rel="icon" href="icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* СТИЛЬ: body класы арқылы — neon (әдепкі), light, gold. Акцент түсі --or/--or2 */
+  :root{--bg:#0B0807;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#FFF4EC;--muted:#C9B6AA;
+        --or:#FF5A1F;--or2:#FF9A3D;--glow:rgba(255,90,31,.45);--navbg:rgba(11,8,7,.6)}
+  body.light{--bg:#FFF8F3;--card:#FFFFFF;--line:#F3DCCD;--ink:#1A1210;--muted:#6B5D57;--glow:rgba(255,90,31,.25);--navbg:rgba(255,248,243,.8)}
+  body.gold{--bg:#0E0C09;--card:rgba(232,176,75,.07);--line:rgba(232,176,75,.25);--ink:#FBF3E4;--muted:#CDBFA6;
+        --or:#E8B04B;--or2:#F6D58E;--glow:rgba(232,176,75,.35);--navbg:rgba(14,12,9,.65)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;line-height:1.45;overflow-x:hidden;
+       padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+       background:radial-gradient(40% 30% at 85% 8%,rgba(255,90,31,.35),transparent 70%),
+                  radial-gradient(35% 25% at 5% 40%,rgba(255,154,61,.18),transparent 70%),
+                  radial-gradient(45% 30% at 90% 85%,rgba(255,60,90,.18),transparent 70%)}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  section{padding:44px 0}
+  h2{font-size:28px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:18px;letter-spacing:-.01em}
+  h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+          color:var(--or2);margin-bottom:10px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--or)}
+  .glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--navbg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:900;font-size:17px;letter-spacing:.02em}
+  .logo b{color:var(--or)}
+  nav a.mini{font-size:12px;font-weight:800;color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;
+             background:linear-gradient(90deg,var(--or),var(--or2))}
+
+  /* hero */
+  .hero{padding-top:26px}
+  .hero .pic{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px var(--glow);margin-bottom:22px}
+  .hero .pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+  .hero .pic .badge{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .hero .pic .badge span{font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;background:rgba(11,8,7,.7);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  h1{font-size:44px;font-weight:900;line-height:1;text-transform:uppercase;margin-bottom:12px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);font-weight:600;font-size:16px;margin-bottom:20px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 20px;border-radius:18px;text-decoration:none;
+       color:#fff;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.02em;
+       background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 12px 30px var(--glow)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;margin-top:10px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{padding:18px 10px;text-align:center}
+  .stat b{display:block;font-size:28px;white-space:nowrap;font-weight:900;background:linear-gradient(180deg,var(--ink),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:12px;color:var(--muted);font-weight:700}
+
+  /* services */
+  .svc{display:flex;gap:14px;align-items:flex-start;padding:16px;margin-bottom:10px}
+  .svc .n{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;
+          background:linear-gradient(135deg,var(--or),var(--or2));box-shadow:0 8px 20px var(--glow)}
+  .svc h3{font-size:16px;font-weight:800;margin-bottom:3px}
+  .svc p{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* works */
+  .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:4px 16px 10px;margin:0 -16px}
+  .rail::after{content:"";flex:0 0 4px}
+  .rail::-webkit-scrollbar{display:none}
+  .work{flex:0 0 62%;scroll-snap-align:start}
+  .work .ph{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .work video{width:100%;height:100%;object-fit:cover;display:block}
+  .work .snd{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:99px;display:grid;place-items:center;
+             background:rgba(0,0,0,.55);font-size:14px;pointer-events:none}
+  .work h4{font-size:14px;font-weight:800;margin-top:10px}
+  .work small{font-size:12px;color:var(--muted);font-weight:600}
+  .hint{font-size:12px;color:var(--muted);font-weight:600;margin-top:6px}
+
+  /* course */
+  .course{padding:22px;position:relative;overflow:hidden}
+  .course::after{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-60px;border-radius:50%;
+                 background:radial-gradient(circle,var(--glow),transparent 70%)}
+  .course .tag{display:inline-block;font-size:11px;font-weight:900;padding:6px 10px;border-radius:99px;background:rgba(255,90,31,.18);color:var(--or2);margin-bottom:12px}
+  .course h3{font-size:30px;font-weight:900;line-height:1.05;margin-bottom:10px}
+  .course ul{list-style:none;margin:0 0 18px}
+  .course li{font-size:14px;font-weight:600;color:var(--muted);padding:6px 0 6px 26px;position:relative}
+  .course li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:900}
+  .price{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .price b{font-size:40px;font-weight:900;color:var(--or2)}
+  .price s{color:var(--muted);font-weight:700}
+
+  /* about */
+  .about{display:flex;gap:16px;padding:16px;align-items:center}
+  .about img{width:96px;height:120px;object-fit:cover;border-radius:16px;flex:0 0 96px}
+  .about p{font-size:14px;color:var(--muted);font-weight:500}
+  .about h3{font-size:19px;font-weight:900;margin-bottom:4px}
+
+  /* contacts */
+  .links a{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;margin-bottom:10px;text-decoration:none;color:var(--ink);font-weight:800}
+  .links a.wa{border-color:rgba(37,211,102,.5);background:rgba(37,211,102,.12)}
+  .links a span{color:var(--muted);font-weight:600;font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 20px}
+
+  /* sticky */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+       background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .bar .btn{padding:15px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* Senim қосымша */
+  body.gold::before{background:radial-gradient(40% 30% at 85% 8%,rgba(232,176,75,.22),transparent 70%),
+                  radial-gradient(35% 25% at 5% 45%,rgba(232,176,75,.10),transparent 70%),
+                  radial-gradient(45% 30% at 90% 88%,rgba(232,176,75,.12),transparent 70%)}
+  body.gold .btn,body.gold nav a.mini,body.gold .svc .n{color:#1A1206}
+  body.gold .btn.ghost{color:var(--ink)}
+  .logo{display:flex;align-items:center;gap:9px}
+  .logo img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:9px;padding:2px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-right:8px}
+  .lang button{background:none;border:0;color:var(--muted);font:800 11px Montserrat,sans-serif;padding:7px 9px;cursor:pointer}
+  .lang button.on{background:var(--or);color:#1A1206}
+  .navr{display:flex;align-items:center}
+  .brandcard{background:#fff;border-radius:22px;padding:14px;margin-bottom:18px;text-align:center}
+  .brandcard img{width:62%;max-width:260px}
+  .work .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .steps{counter-reset:s}
+  .step{display:flex;gap:14px;padding:16px;margin-bottom:10px;align-items:center}
+  .step .n{flex:0 0 38px;height:38px;border-radius:99px;display:grid;place-items:center;font-weight:900;border:2px solid var(--or);color:var(--or2)}
+  .step p{font-size:14px;font-weight:700}
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .why div{padding:16px 14px}
+  .why b{display:block;font-size:22px;margin-bottom:6px}
+  .why h3{font-size:14px;font-weight:800;margin-bottom:3px}
+  .why p{font-size:12px;color:var(--muted);font-weight:500}
+  .cycle{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .cycle span{font-size:12px;font-weight:800;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+  .cycle span i{font-style:normal;color:var(--or)}
+  details{padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--or);font-weight:900}
+  details[open] summary::after{content:"–"}
+  details p{font-size:14px;color:var(--muted);font-weight:500;margin-top:10px}
+</style>
+</head>
+<body class="gold">
+<nav><div class="wrap"><div class="logo"><img src="icon.jpg" alt="">SENIM <b>KURYLYS</b></div>
+<div class="navr"><div class="lang"><button data-l="kk" class="on">ҚАЗ</button><button data-l="ru">РУС</button></div>
+<a class="mini wa-link" href="#" data-i="nav_btn">Жазу</a></div></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pic rv"><img src="p1.jpg" alt="Senim Kurylys нысаны">
+      <div class="badge"><span data-i="b1">🏗 Үлкен бригада</span><span data-i="b2">📍 Атырау</span></div></div>
+    <div class="kicker rv" data-i="kick">Құрылыс · Жөндеу · Әрлеу</div>
+    <h1 class="rv" data-i="h1">Сенімді <em>құрылыс бригадасы</em></h1>
+    <p class="rv" data-i="lead">Бұзудан бастап ішкі әрлеуге дейін — бәрін өзіміз жасаймыз. Үй, пәтер және ірі нысандар.</p>
+    <a class="btn rv wa-link" href="#" data-i="cta">💬 Объект фотосын жіберу</a>
+    <a class="btn ghost rv" href="#works" data-i="cta2">Жұмыстарымызды көру ↓</a>
+  </div>
+</header>
+
+<section id="works">
+  <div class="wrap">
+    <div class="kicker rv" data-i="w_k">Біздің жұмыстар</div>
+    <h2 class="rv" data-i="w_h">Нақты <em>нысандар</em></h2>
+    <div class="rail">
+      <div class="work rv"><div class="ph"><video src="w-buzu.mp4" poster="w-buzu.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w1">Бұзу және дайындық</h4><small data-i="w1s">Ескі ғимаратты жаңартуға дайындау</small></div>
+      <div class="work rv"><div class="ph"><video src="w-qalau.mp4" poster="w-qalau.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w2">Қабырға қалау</h4><small data-i="w2s">Блоктан қабырға тұрғызу</small></div>
+      <div class="work rv"><div class="ph"><video src="w-eden.mp4" poster="w-eden.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w3">Еденді арматуралау</h4><small data-i="w3s">Құюға дайындық</small></div>
+      <div class="work rv"><div class="ph"><img src="p2.jpg" alt=""></div><h4 data-i="w4">Фасадты қаптау</h4><small data-i="w4s">Желдетілетін фасад</small></div>
+      <div class="work rv"><div class="ph"><video src="w-abat.mp4" poster="w-abat.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w5">Абаттандыру</h4><small data-i="w5s">Аумақты тығыздау, жол жиегі</small></div>
+      <div class="work rv"><div class="ph"><img src="p3.jpg" alt=""></div><h4 data-i="w6">Ішкі әрлеу</h4><small data-i="w6s">Дәліз, төбе, еден</small></div>
+      <div class="work rv"><div class="ph"><img src="p5.jpg" alt=""></div><h4 data-i="w7">Қабырға безендіру</h4><small data-i="w7s">Сырлау және өрнек</small></div>
+      <div class="work rv"><div class="ph"><video src="w-vanna.mp4" poster="w-vanna.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w8">Ванна бөлмесі</h4><small data-i="w8s">Бұрын / кейін</small></div>
+      <div class="work rv"><div class="ph"><video src="w-pater.mp4" poster="w-pater.jpg" muted loop playsinline preload="none"></video><span class="snd">▶</span></div><h4 data-i="w9">Пәтерді толық жөндеу</h4><small data-i="w9s">Ас үй, еден, төбе</small></div>
+    </div>
+    <p class="hint" data-i="hint">← Жылжытып көріңіз</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv" data-i="c_k">Толық цикл</div>
+    <h2 class="rv" data-i="c_h">Басынан <em>аяғына дейін</em></h2>
+    <div class="cycle rv">
+      <span data-i="c1"><i>1</i> Бұзу</span><span data-i="c2"><i>2</i> Қалау</span><span data-i="c3"><i>3</i> Еден</span>
+      <span data-i="c4"><i>4</i> Фасад</span><span data-i="c5"><i>5</i> Абаттандыру</span><span data-i="c6"><i>6</i> Ішкі әрлеу</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv" data-i="s_k">Қызметтер</div>
+    <h2 class="rv" data-i="s_h">Не <em>жасаймыз?</em></h2>
+    <div class="svc glass rv"><div class="n">01</div><div><h3 data-i="s1">Құрылыс жұмыстары</h3><p data-i="s1p">Бұзу, қабырға қалау, еденді арматуралау.</p></div></div>
+    <div class="svc glass rv"><div class="n">02</div><div><h3 data-i="s2">Фасад және сыртқы әрлеу</h3><p data-i="s2p">Фасадты қаптау, сыртқы беттерді әрлеу.</p></div></div>
+    <div class="svc glass rv"><div class="n">03</div><div><h3 data-i="s3">Ішкі әрлеу</h3><p data-i="s3p">Қабырға, төбе, еден — коммерциялық нысандар мен үйлерде.</p></div></div>
+    <div class="svc glass rv"><div class="n">04</div><div><h3 data-i="s4">Үй мен пәтерді толық жөндеу</h3><p data-i="s4p">Ванна бөлмесі, ас үй, еден мен төбе.</p></div></div>
+    <div class="svc glass rv"><div class="n">05</div><div><h3 data-i="s5">Абаттандыру және брусчатка</h3><p data-i="s5p">Аумақты дайындау, жер төсеу жұмыстары.</p></div></div>
+    <div class="svc glass rv"><div class="n">06</div><div><h3 data-i="s6">Монтаж жұмыстары</h3><p data-i="s6p">Металл құрылымдары, инженерлік монтаж, дәнекерлеу.</p></div></div>
+    <div class="svc glass rv"><div class="n">07</div><div><h3 data-i="s7">Қосалқы мердігерлік</h3><p data-i="s7p">Бас мердігерлермен ірі нысандарда жұмыс істейміз.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv" data-i="y_k">Неге біз</div>
+    <h2 class="rv" data-i="y_h">Senim <em>Kurylys</em></h2>
+    <div class="why">
+      <div class="glass rv"><b>👷</b><h3 data-i="y1">Үлкен бригада</h3><p data-i="y1p">Ірі көлемді жұмысты да атқарамыз</p></div>
+      <div class="glass rv"><b>🏢</b><h3 data-i="y2">Ірі нысандар</h3><p data-i="y2p">Мектеп, коммерциялық ғимараттар</p></div>
+      <div class="glass rv"><b>🛠</b><h3 data-i="y3">Құрал-сайман өзімізде</h3><p data-i="y3p">Жұмысқа толық жабдықталып келеміз</p></div>
+      <div class="glass rv"><b>🚐</b><h3 data-i="y4">Басқа қалаларға барамыз</h3><p data-i="y4p">Қазақстан бойынша жобалар</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker rv" data-i="h_k">Қалай басталады</div>
+    <h2 class="rv" data-i="h_h">Үш <em>қадам</em></h2>
+    <div class="step glass rv"><div class="n">1</div><p data-i="h1s">Объектіңіздің фотосын WhatsApp-қа жіберіңіз</p></div>
+    <div class="step glass rv"><div class="n">2</div><p data-i="h2s">Жұмыс көлемі мен мерзімін талқылаймыз</p></div>
+    <div class="step glass rv"><div class="n">3</div><p data-i="h3s">Бригада жұмысқа кіріседі</p></div>
+    <a class="btn rv wa-link" href="#" data-i="cta" style="margin-top:8px">💬 Объект фотосын жіберу</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker rv" data-i="f_k">Сұрақтар</div>
+    <h2 class="rv" data-i="f_h">Жиі <em>сұрайды</em></h2>
+    <details class="glass rv"><summary data-i="q1">Бағасы қанша тұрады?</summary><p data-i="a1">Баға объектінің көлемі мен жұмыс түріне байланысты. Фотосын WhatsApp-қа жіберіңіз — есептеп береміз.</p></details>
+    <details class="glass rv"><summary data-i="q2">Басқа қалаларға барасыздар ма?</summary><p data-i="a2">Иә. Атырауда жұмыс істейміз, басқа қалалардағы жобаларды да талқылаймыз.</p></details>
+    <details class="glass rv"><summary data-i="q3">Пәтер жөндеуді де жасайсыздар ма?</summary><p data-i="a3">Иә, үй мен пәтерді толық жөндейміз: ванна бөлмесі, ас үй, еден, төбе.</p></details>
+    <details class="glass rv"><summary data-i="q4">Қосалқы мердігер бола аласыздар ма?</summary><p data-i="a4">Иә, бас мердігерлермен ірі нысандарда жұмыс істейміз.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="brandcard rv"><img src="logo.jpg" alt="Senim Kurylys"></div>
+    <div class="kicker rv" data-i="k_k">Байланыс</div>
+    <h2 class="rv" data-i="k_h">Хабарласыңыз</h2>
+    <div class="links">
+      <a class="glass rv wa wa-link" href="#">WhatsApp <span>+7 706 725 1330 →</span></a>
+      <a class="glass rv" href="tel:+77067251330"><span data-i="call" style="color:var(--ink);font-weight:800;font-size:16px">Қоңырау шалу</span> <span>+7 706 725 1330 →</span></a>
+      <a class="glass rv" href="https://instagram.com/senim.kurylys">Instagram <span>@senim.kurylys →</span></a>
+      <a class="glass rv" href="#" onclick="return false"><span data-i="loc" style="color:var(--ink);font-weight:800;font-size:16px">📍 Атырау</span> <span data-i="locs">Қазақстан бойынша</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© Senim Kurylys · <span data-i="ft">Құрылыс және жөндеу</span></footer>
+<div class="bar"><div class="wrap"><a class="btn wa-link" href="#" data-i="bar">💬 WhatsApp-қа жазу</a></div></div>
+
+<script>
+  var T={
+   nav_btn:["Жазу","Написать"],b1:["🏗 Үлкен бригада","🏗 Большая бригада"],b2:["📍 Атырау","📍 Атырау"],
+   kick:["Құрылыс · Жөндеу · Әрлеу","Строительство · Ремонт · Отделка"],
+   h1:["Сенімді <em>құрылыс бригадасы</em>","Надёжная <em>строительная бригада</em>"],
+   lead:["Бұзудан бастап ішкі әрлеуге дейін — бәрін өзіміз жасаймыз. Үй, пәтер және ірі нысандар.","От демонтажа до внутренней отделки — всё делаем сами. Дома, квартиры и крупные объекты."],
+   cta:["💬 Объект фотосын жіберу","💬 Отправить фото объекта"],cta2:["Жұмыстарымызды көру ↓","Смотреть наши работы ↓"],
+   w_k:["Біздің жұмыстар","Наши работы"],w_h:["Нақты <em>нысандар</em>","Реальные <em>объекты</em>"],
+   w1:["Бұзу және дайындық","Демонтаж и подготовка"],w1s:["Ескі ғимаратты жаңартуға дайындау","Подготовка старого здания к ремонту"],
+   w2:["Қабырға қалау","Кладка стен"],w2s:["Блоктан қабырға тұрғызу","Возведение стен из блоков"],
+   w3:["Еденді арматуралау","Армирование полов"],w3s:["Құюға дайындық","Подготовка к заливке"],
+   w4:["Фасадты қаптау","Облицовка фасада"],w4s:["Желдетілетін фасад","Вентилируемый фасад"],
+   w5:["Абаттандыру","Благоустройство"],w5s:["Аумақты тығыздау, жол жиегі","Уплотнение, бордюры"],
+   w6:["Ішкі әрлеу","Внутренняя отделка"],w6s:["Дәліз, төбе, еден","Коридор, потолок, пол"],
+   w7:["Қабырға безендіру","Оформление стен"],w7s:["Сырлау және өрнек","Покраска и орнамент"],
+   w8:["Ванна бөлмесі","Ванная комната"],w8s:["Бұрын / кейін","До / после"],
+   w9:["Пәтерді толық жөндеу","Ремонт квартиры под ключ"],w9s:["Ас үй, еден, төбе","Кухня, полы, потолки"],
+   hint:["← Жылжытып көріңіз","← Листайте"],
+   c_k:["Толық цикл","Полный цикл"],c_h:["Басынан <em>аяғына дейін</em>","От начала <em>до конца</em>"],
+   c1:["<i>1</i> Бұзу","<i>1</i> Демонтаж"],c2:["<i>2</i> Қалау","<i>2</i> Кладка"],c3:["<i>3</i> Еден","<i>3</i> Полы"],
+   c4:["<i>4</i> Фасад","<i>4</i> Фасад"],c5:["<i>5</i> Абаттандыру","<i>5</i> Благоустройство"],c6:["<i>6</i> Ішкі әрлеу","<i>6</i> Отделка"],
+   s_k:["Қызметтер","Услуги"],s_h:["Не <em>жасаймыз?</em>","Что мы <em>делаем?</em>"],
+   s1:["Құрылыс жұмыстары","Строительные работы"],s1p:["Бұзу, қабырға қалау, еденді арматуралау.","Демонтаж, кладка стен, армирование полов."],
+   s2:["Фасад және сыртқы әрлеу","Фасад и наружная отделка"],s2p:["Фасадты қаптау, сыртқы беттерді әрлеу.","Облицовка фасада, наружная отделка."],
+   s3:["Ішкі әрлеу","Внутренняя отделка"],s3p:["Қабырға, төбе, еден — коммерциялық нысандар мен үйлерде.","Стены, потолки, полы — в коммерческих объектах и домах."],
+   s4:["Үй мен пәтерді толық жөндеу","Ремонт домов и квартир под ключ"],s4p:["Ванна бөлмесі, ас үй, еден мен төбе.","Ванная, кухня, полы и потолки."],
+   s5:["Абаттандыру және брусчатка","Благоустройство и брусчатка"],s5p:["Аумақты дайындау, жер төсеу жұмыстары.","Подготовка территории, укладка покрытий."],
+   s6:["Монтаж жұмыстары","Монтажные работы"],s6p:["Металл құрылымдары, инженерлік монтаж, дәнекерлеу.","Металлоконструкции, инженерный монтаж, сварка."],
+   s7:["Қосалқы мердігерлік","Субподряд"],s7p:["Бас мердігерлермен ірі нысандарда жұмыс істейміз.","Работаем с генподрядчиками на крупных объектах."],
+   y_k:["Неге біз","Почему мы"],y_h:["Senim <em>Kurylys</em>","Senim <em>Kurylys</em>"],
+   y1:["Үлкен бригада","Большая бригада"],y1p:["Ірі көлемді жұмысты да атқарамыз","Справляемся с большими объёмами"],
+   y2:["Ірі нысандар","Крупные объекты"],y2p:["Мектеп, коммерциялық ғимараттар","Школы, коммерческие здания"],
+   y3:["Құрал-сайман өзімізде","Свой инструмент"],y3p:["Жұмысқа толық жабдықталып келеміз","Приезжаем полностью оснащёнными"],
+   y4:["Басқа қалаларға барамыз","Выезжаем в другие города"],y4p:["Қазақстан бойынша жобалар","Проекты по всему Казахстану"],
+   h_k:["Қалай басталады","Как начать"],h_h:["Үш <em>қадам</em>","Три <em>шага</em>"],
+   h1s:["Объектіңіздің фотосын WhatsApp-қа жіберіңіз","Отправьте фото объекта в WhatsApp"],
+   h2s:["Жұмыс көлемі мен мерзімін талқылаймыз","Обсудим объём работ и сроки"],h3s:["Бригада жұмысқа кіріседі","Бригада приступает к работе"],
+   f_k:["Сұрақтар","Вопросы"],f_h:["Жиі <em>сұрайды</em>","Часто <em>спрашивают</em>"],
+   q1:["Бағасы қанша тұрады?","Сколько стоит?"],a1:["Баға объектінің көлемі мен жұмыс түріне байланысты. Фотосын WhatsApp-қа жіберіңіз — есептеп береміз.","Цена зависит от объёма и вида работ. Отправьте фото объекта в WhatsApp — посчитаем."],
+   q2:["Басқа қалаларға барасыздар ма?","Выезжаете в другие города?"],a2:["Иә. Атырауда жұмыс істейміз, басқа қалалардағы жобаларды да талқылаймыз.","Да. Работаем в Атырау, проекты в других городах тоже обсуждаем."],
+   q3:["Пәтер жөндеуді де жасайсыздар ма?","Делаете ремонт квартир?"],a3:["Иә, үй мен пәтерді толық жөндейміз: ванна бөлмесі, ас үй, еден, төбе.","Да, ремонтируем дома и квартиры под ключ: ванная, кухня, полы, потолки."],
+   q4:["Қосалқы мердігер бола аласыздар ма?","Можете быть субподрядчиком?"],a4:["Иә, бас мердігерлермен ірі нысандарда жұмыс істейміз.","Да, работаем с генподрядчиками на крупных объектах."],
+   k_k:["Байланыс","Контакты"],k_h:["Хабарласыңыз","Свяжитесь с нами"],call:["Қоңырау шалу","Позвонить"],
+   loc:["📍 Атырау","📍 Атырау"],locs:["Қазақстан бойынша","По всему Казахстану"],
+   ft:["Құрылыс және жөндеу","Строительство и ремонт"],bar:["💬 WhatsApp-қа жазу","💬 Написать в WhatsApp"]};
+  var WAT=["Сәлеметсіз бе! Объект бойынша кеңес алғым келеді","Здравствуйте! Хочу обсудить объект"];
+  function setLang(l){ var k=l==="ru"?1:0; document.documentElement.lang=l==="ru"?"ru":"kk";
+    document.querySelectorAll("[data-i]").forEach(function(e){ var v=T[e.dataset.i]; if(v) e.innerHTML=v[k]; });
+    document.querySelectorAll(".wa-link").forEach(function(a){ a.href="https://wa.me/77067251330?text="+encodeURIComponent(WAT[k]); });
+    document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on",b.dataset.l===l); });
+    try{localStorage.setItem("lang",l)}catch(e){} }
+  document.querySelectorAll(".lang button").forEach(function(b){ b.onclick=function(){setLang(b.dataset.l)}; });
+  var L0="kk"; try{L0=localStorage.getItem("lang")||((navigator.language||"").indexOf("ru")===0?"ru":"kk")}catch(e){}
+  setLang(L0);
+
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay = (i%4)*70+'ms'; io.observe(el); });
+  setTimeout(function(){ document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); }); }, 2500);
+  var vids=[].slice.call(document.querySelectorAll('.work video'));
+  var vo=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.play().catch(function(){}); e.target.nextSibling.style.display='none';} else e.target.pause(); })},{threshold:.6});
+  vids.forEach(function(v){ vo.observe(v); });
+</script>
+</body>
+</html>
