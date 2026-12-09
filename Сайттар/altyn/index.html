@@ -181,7 +181,7 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
       <h3>АВТОВОРОНКА</h3>
       <p class="sub">Сайт + Kaspi төлем боты + Meta пиксель. Курсыңызды бот сатады — сіз тек «Растау» басасыз.</p>
       <div class="price"><b id="avP">49 990 ₸</b></div>
-      <p class="deadline" id="avD">🎁 CLAUDE PRO сыйлыққа</p>
+      <p class="deadline" id="avD"></p>
       <a class="btn" href="/avto/">Толығырақ →</a>
     </div>
     <div class="course glass rv" style="margin-top:16px">
@@ -281,7 +281,7 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
 <script>
 fetch('/avto-left',{cache:'no-store'}).then(function(r){return r.json()}).then(function(T){
   document.getElementById('avP').textContent=T.price; if(T.step>=3) return;
-  document.getElementById('avD').textContent='🔥 '+(T.step===1?'1–10':'11–20')+' орын · '+T.left+' орын қалды · 20.12 дейін, кейін 49 990 ₸ · 🎁 CLAUDE PRO сыйлыққа';
+  document.getElementById('avD').textContent='🔥 '+(T.step===1?'1–10':'11–20')+' орын · '+T.left+' орын қалды · 20.12 дейін, кейін 49 990 ₸';
 }).catch(function(){});
 </script>
 </body>
