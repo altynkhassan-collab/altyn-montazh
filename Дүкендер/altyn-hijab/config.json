@@ -1,0 +1,31 @@
+{
+ "SHOP_NAME": "",
+ "SHOP_DESC": "",
+ "ADMIN_ID": "",
+ "KASPI_URL": "",
+ "KASPI_PHONE": "",
+ "KASPI_NAME": "",
+ "DELIVERY": 1000,
+ "DELIVERY_CITY": "",
+ "DISCOUNT_FROM": 3,
+ "DISCOUNT_PERCENT": 10,
+ "cover": "",
+ "products": [
+  {
+   "id": "p1",
+   "name": "Тауар аты",
+   "price": 10000,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "img": "p1.jpg",
+   "desc": "",
+   "pairs": [
+    "p2"
+   ],
+   "why": "Неге жарасады — бір сөйлем"
+  }
+ ]
+}
