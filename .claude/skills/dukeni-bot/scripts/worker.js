@@ -90,10 +90,10 @@ async function onUpdate(env, u, base) {
     if (!o) return;
     const cust = o.uid;
     let note, kb;
-    if (a === "ok") { note = "✅ Төлем расталды"; await send(env, cust, `✅ <b>Тапсырысыңыз №${x} қабылданды!</b>\n${o.deliv ? "Ертең жеткіземіз 🚚" : "Дүкеннен алып кете аласыз 🏬"}\nРақмет! 🤍`, MAIN);
+    if (a === "ok") { note = "✅ Төлем расталды"; await send(env, cust, `✅ <b>Тапсырысыңыз №${x} қабылданды!</b>\n${o.deliv ? "Ертең жеткіземіз 🚚" : "Дүкеннен алып кете аласыз 🏬" + (CFG.PICKUP_ADDR ? "\n📍 " + esc(CFG.PICKUP_ADDR) : "")}\nРақмет! 🤍`, MAIN);
       kb = ik([[{ text: o.deliv ? "🚚 Жолда" : "📦 Дайын", callback_data: `way:${x}` }]]); }
     else if (a === "no") { note = "❌ Бас тартылды"; await send(env, cust, "😔 Төлем табылмады. Чекті қайта жіберіңіз немесе сұрағыңызды жазыңыз."); }
-    else if (a === "way") { note = o.deliv ? "🚚 Жолда" : "📦 Алып кетуге дайын"; await send(env, cust, o.deliv ? `🚚 Тапсырыс №${x} жолда! Курьер жақында хабарласады.` : `📦 Тапсырыс №${x} дайын, алып кетуге болады.`);
+    else if (a === "way") { note = o.deliv ? "🚚 Жолда" : "📦 Алып кетуге дайын"; await send(env, cust, o.deliv ? `🚚 Тапсырыс №${x} жолда! Курьер жақында хабарласады.` : `📦 Тапсырыс №${x} дайын, алып кетуге болады.` + (CFG.PICKUP_ADDR ? "\n📍 " + esc(CFG.PICKUP_ADDR) : ""));
       kb = ik([[{ text: "✅ Жеткізілді", callback_data: `done:${x}` }]]); }
     else if (a === "done") { note = "✅ Жеткізілді"; await send(env, cust, `🎉 Тапсырыс №${x} жеткізілді. Киім ұнаса — Instagram-да белгілеңіз! 🤍`); }
     return tg(env, "editMessageReplyMarkup", { chat_id: q.message.chat.id, message_id: q.message.message_id, reply_markup: kb || ik([[{ text: note, callback_data: "x" }]]) });
@@ -126,7 +126,7 @@ async function onUpdate(env, u, base) {
   if (st && st.s === "phone" && (m.contact || text)) {
     st.phone = m.contact ? m.contact.phone_number : text.slice(0, 30); st.s = "dv"; await putJ(env, "st_" + uid, st);
     await tg(env, "sendMessage", { chat_id: uid, text: "✓", reply_markup: { remove_keyboard: true } });
-    return send(env, uid, "3/3. Қалай аласыз?", ik([[{ text: DELIV ? `🚚 Жеткізу (${fmt(DELIV)})` : "🚚 Жеткізу (тегін)", callback_data: "dv:1" }], [{ text: "🏬 Өзім алып кетемін", callback_data: "dv:0" }]]));
+    return send(env, uid, "3/3. Қалай аласыз?", ik([[{ text: DELIV ? `🚚 Жеткізу (${fmt(DELIV)})` : "🚚 Жеткізу (тегін)", callback_data: "dv:1" }], [{ text: "🏬 Өзім алып кетемін" + (CFG.PICKUP_ADDR ? " · " + CFG.PICKUP_ADDR : ""), callback_data: "dv:0" }]]));
   }
   if (st && st.s === "addr" && text) { st.addr = text.slice(0, 200); return pay(env, uid, st); }
   if (m.photo || m.document) {

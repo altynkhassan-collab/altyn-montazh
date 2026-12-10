@@ -1,12 +1,12 @@
 {
  "SHOP_NAME": "Altyn Hijab",
- "SHOP_DESC": "Мұсылман әйелдер дүкені · хиджаб, абая, аксессуарлар",
+ "SHOP_DESC": "Мұсылман әйелдер дүкені · хиджаб, абая, аксессуарлар\n📍 Атырау, Алмагүл 23",
  "ADMIN_ID": "",
  "KASPI_URL": "https://pay.kaspi.kz/pay/vud6kuar",
  "KASPI_PHONE": "",
  "KASPI_NAME": "",
  "DELIVERY": 1500,
- "DELIVERY_CITY": "",
+ "DELIVERY_CITY": "Атырау қаласы ішінде",
  "DISCOUNT_FROM": 3,
  "DISCOUNT_PERCENT": 10,
  "cover": "logo.jpg",
@@ -226,5 +226,6 @@
    ],
    "why": "Алтын жиынтық абаяның кестесімен үндеседі."
   }
- ]
+ ],
+ "PICKUP_ADDR": "Атырау, Алмагүл 23"
 }
