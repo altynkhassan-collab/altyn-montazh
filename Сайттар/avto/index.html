@@ -235,6 +235,8 @@ fetch('/avto-left',{cache:'no-store'}).then(function(r){return r.json()}).then(f
 }).catch(function(){});
 })();
 </script>
+
+
 <!-- ==== CHAT START ==== -->
 <style>
 .cb-fab{position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;
@@ -299,7 +301,7 @@ function stop(){st.wait=null;I.disabled=true;I.value='';I.placeholder='Баты�
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function btn(x){if(x==='menu')return {l:'← Мәзір',fn:function(){menu()}};
  if(x==='other')return {l:'✍️ Басқа сұрақ',fn:other};
- if(x==='offline')return {l:'📍 Офлайнға жазылу',c:'go',fn:function(){signup(C.offTopic)}};
+ if(x==='offline')return {l:C.bookL||'📍 Офлайнға жазылу',c:'go',fn:function(){signup(C.offTopic)}};
  if(x.pay)return {l:'💳 '+x.pay,href:'https://t.me/claude_montaj_kurs_bot?start='+x.start,c:'go'};
  if(x.page)return {l:x.page,href:x.href};
  if(x.go)return {l:x.l,fn:function(){show(x.go)}};
