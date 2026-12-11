@@ -208,10 +208,13 @@ else if(h.indexOf('wa.me/')>-1){fbq('track','Contact');}},true);
   <div class="wrap">
     <div class="kicker rv">Офлайн оқыту</div>
     <div class="course glass rv">
-      <span class="tag">📍 Астана — 14.12 дейін, кейін Атырау · топта максимум 5 адам</span>
+      <span class="tag">📍 Атырау · 14.12-ден бастап · топта максимум 5 адам</span>
       <h3>ЖАНЫНДА ОТЫРЫП ҮЙРЕНУ</h3>
       <ul class="mini-list">
-        <li>1 ай · Таргет + SMM + Мобилография + Claude <span>300 000 ₸</span></li>
+        <li>1 ай · 16 сабақ · Таргет + SMM + Мобилография + ИИ Claude + сайт + бот</li>
+        <li>Топпен (5 адам) <span>300 000 ₸</span></li>
+        <li>Жеке оқыту <span>400 000 ₸</span></li>
+        <li>Сертификат + нақты клиентпен жұмыс</li>
       </ul>
       <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D0%BE%D2%9B%D1%83%D2%93%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">WhatsApp-қа жазу →</a>
     </div>
@@ -284,5 +287,98 @@ fetch('/avto-left',{cache:'no-store'}).then(function(r){return r.json()}).then(f
   document.getElementById('avD').textContent='🔥 '+(T.step===1?'1–10':'11–20')+' орын · '+T.left+' орын қалды · 20.12 дейін, кейін 49 990 ₸ · 🎁 3 990 ₸ видео курс сыйлыққа';
 }).catch(function(){});
 </script>
+<!-- ==== CHAT START ==== -->
+<style>
+.cb-fab{position:fixed;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;
+ background:linear-gradient(135deg,#FF5A1F,#FF9A3D);color:#fff;font-size:28px;box-shadow:0 8px 26px rgba(255,90,31,.45),0 0 0 4px #fff}
+.cb-fab::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#16A34A;border:2px solid #fff}
+.cb-tip{position:fixed;right:84px;bottom:calc(110px + env(safe-area-inset-bottom));z-index:40;background:#fff;color:#21140E;font:600 13px/1.3 inherit;padding:9px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 20px rgba(90,45,20,.18);max-width:200px;animation:cbin .4s ease}
+.cb-wrap{position:fixed;inset:0;z-index:60;display:none;background:rgba(33,20,14,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cb-wrap.on{display:block}
+.cb{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:86vh;height:86dvh;display:flex;flex-direction:column;
+ background:#FFF7F1;border-radius:24px 24px 0 0;box-shadow:0 -10px 50px rgba(90,45,20,.25);animation:cbup .35s cubic-bezier(.2,.8,.2,1);font-family:inherit}
+.cb-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border-radius:24px 24px 0 0;border-bottom:1px solid #F0DCCD}
+.cb-h img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid #FF9A3D}
+.cb-h b{display:block;font-size:15px;color:#21140E}
+.cb-h small{font-size:12px;color:#16A34A;font-weight:600}
+.cb-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid #F0DCCD;background:#FFF7F1;color:#6F5A4E;font-size:18px;cursor:pointer}
+.cb-b{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.cb .m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;white-space:pre-line;animation:cbin .25s ease}
+.cb .m.bot{align-self:flex-start;background:#fff;border:1px solid #F0DCCD;color:#21140E;border-bottom-left-radius:6px}
+.cb .m.me{align-self:flex-end;background:linear-gradient(135deg,#FF5A1F,#FF9A3D);color:#fff;border-bottom-right-radius:6px}
+.cb .m.bot b{color:#E04A12}
+.cb .typing{align-self:flex-start;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid #F0DCCD}
+.cb .typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#FF9A3D;animation:tp 1s infinite}
+.cb .typing i:nth-child(2){animation-delay:.15s}.cb .typing i:nth-child(3){animation-delay:.3s}
+.cb .q{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 6px}
+.cb .q button,.cb .q a{font:600 13.5px/1.2 inherit;padding:10px 13px;border-radius:99px;cursor:pointer;text-decoration:none;background:#fff;color:#C2410C;border:1.5px solid #FFB58A}
+.cb .q .go{background:linear-gradient(90deg,#FF5A1F,#FF9A3D);color:#fff;border:0;box-shadow:0 6px 18px rgba(255,90,31,.35);font-size:15px;padding:13px 18px}
+.cb .q .wa{background:#16A34A;color:#fff;border:0;font-size:15px;padding:13px 18px}
+.cb-f{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #F0DCCD;background:#fff}
+.cb-f input{flex:1;font:500 16px inherit;padding:12px 16px;border-radius:99px;border:1px solid #F0DCCD;background:#FFF7F1;color:#21140E;outline:none}
+.cb-f input:disabled{opacity:.5}
+.cb-f button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#FF5A1F,#FF9A3D);color:#fff;font-size:20px;cursor:pointer}
+@keyframes cbup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cbin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+</style>
+<button class="cb-fab" id="cbFab" aria-label="Онлайн кеңесші">💬</button>
+<div class="cb-tip" id="cbTip" style="display:none">Сұрағыңыз бар ма? 👋</div>
+<div class="cb-wrap" id="cbWrap"><div class="cb">
+ <div class="cb-h"><img src="/img/author.jpg" alt=""><div><b>Алтынның көмекшісі</b><small>● онлайн</small></div><button class="cb-x" id="cbX" type="button">✕</button></div>
+ <div class="cb-b" id="cbB"></div>
+ <form class="cb-f" id="cbF"><input id="cbI" placeholder="Батырманы таңдаңыз ☝️" autocomplete="off" disabled><button>➤</button></form>
+</div></div>
+<script>
+(function(){
+var C={"hello": "Сәлеметсіз бе! 👋 Мен Алтынның көмекшісімін.\nКурстар, баға, офлайн оқу туралы бірден жауап беремін. Не қызықтырады?", "offTopic": "Офлайн оқыту (Атырау)", "menu": [["🧭 Маған қай курс керек?", "which"], ["🤖 Автоворонка", "avto"], ["✨ Claude Pro", "pro"], ["🎯 Таргет 0-ден", "tgt"], ["📍 Офлайн оқыту", "off"], ["🛠 Өзім жасатып алсам", "serv"], ["⚡ Тез үйренемін бе?", "fast"], ["🙂 Оңай ма?", "easy"], ["🤖 Claude ақылы ма?", "claude"], ["💬 Кері байланыс", "fb"], ["🏷 Скидка бар ма?", "sale"], ["💸 Табыс таба аламын ба?", "earn"]], "A": {"fast": {"t": "Иә ⚡ Сабақтар қысқа, қадамдап түсірілген. Алғашқы сайтыңызды <b>бірінші күні-ақ</b> жасайсыз — Claude-пен сайттың өзі шамамен 15 минутта дайын болады."}, "easy": {"t": "Иә, оңай 🙂 Код білу керек емес — Claude-қа қарапайым тілмен жазасыз, қалғанын ол өзі жасайды. Бәрі <b>телефоннан</b>, қадамдап."}, "claude": {"t": "Иә, Claude-тың ақылы жазылымы (<b>Pro</b>) керек, ол курс бағасына кірмейді.\nАл сайт пен бот <b>Cloudflare-де тегін</b> тұрады — хостингке ақша төлемейсіз."}, "fb": {"t": "Иә 💬 Мысалы, Автоворонка курсында <b>жабық чат</b> бар — кері байланыс <b>шексіз</b>. Басқа курстар бойынша WhatsApp-қа жазыңыз, нақты айтып беремін."}, "sale": {"t": "Жоқ, скидка жоқ 🙂\nБірақ Автоворонканың алғашқы 10 орны — <b>{P}</b>, кейін баға көтеріледі. {L}"}, "earn": {"t": "Курстан кейін өз курсыңызды не тауарыңызды бот арқылы сата аласыз, басқаларға сайт пен бот жасап беру қызметін де ұсына аласыз.\nНәтиже өз еңбегіңізге байланысты — табысқа кепілдік бермейміз, бірақ құралдың бәрін үйретемін 💪"}, "which": {"t": "Қысқаша 👇\n• <b>Курс немесе тауар сатасыз</b> → Автоворонка\n• <b>Контент, видео жасағыңыз келеді</b> → Claude Pro\n• <b>Таргетолог болғыңыз келеді</b> → Таргет 0-ден\n• <b>Қасымда отырып үйренгіңіз келеді</b> → Офлайн", "b": [{"go": "avto", "l": "🤖 Автоворонка"}, {"go": "pro", "l": "✨ Claude Pro"}, {"go": "tgt", "l": "🎯 Таргет"}, {"go": "off", "l": "📍 Офлайн"}]}, "avto": {"t": "<b>АВТОВОРОНКА</b> — курс не тауар сататындарға.\nСайт + Kaspi төлем боты + дүкен боты. Курсыңызды бот сатады — сіз тек «Растау» басасыз.\n💰 <b>{P}</b> {L}\n🎁 «Claude-пен 3 видео жасау» курсы сыйлыққа", "b": [{"page": "Толығырақ →", "href": "/avto/"}, {"pay": "Төлем жасаймын", "start": "avto"}]}, "pro": {"t": "<b>CLAUDE PRO</b> — контент жасағысы келетіндерге.\nЖарнама видео, мульт, мәтіннен видео, сайт, төлем боты — барлық Claude сабақтары бір жерде.\n💰 <b>29 990 ₸</b>", "b": [{"page": "Толығырақ →", "href": "/pro/"}, {"pay": "Төлем жасаймын", "start": "pro"}]}, "tgt": {"t": "<b>ТАРГЕТ 0-ДЕН</b> — Instagram мен Facebook жарнамасы нөлден: кабинет ашудан WhatsApp-қа заявкаға дейін.\n• Базалық — <b>59 990 ₸</b>\n• Стандарт — <b>89 990 ₸</b>\n• VIP — <b>180 000 ₸</b>", "b": [{"page": "Тарифтерді көру →", "href": "/target/"}]}, "off": {"t": "📍 <b>Офлайн оқыту — қасымда отырып үйрену</b>\nАтырау · 14.12-ден бастап\n1 ай · 16 сабақ\nТаргет + SMM + Мобилография + ИИ Claude + сайт + бот\n• Топпен (тек 5 адам) — <b>300 000 ₸</b>\n• Жеке оқыту — <b>400 000 ₸</b>\n🎓 Сертификат + нақты клиентпен жұмыс", "b": ["offline"]}, "serv": {"t": "Өзім жасап беремін 🛠\n• Таргет қызметі — <b>300 000 ₸ / ай</b>\n• Сайт + бот — <b>200 000 ₸</b>\n• Сайт + автоворонка + курс түсіру + таргет — <b>300 000 ₸</b>\n• Толық продюсирование — <b>500 000 ₸</b>\nБәрі келісімшарт (договор) бойынша.", "b": [{"l": "💬 WhatsApp-қа жазу", "waT": "Сәлеметсіз бе! Сайттан жазып отырмын 👋 Қызметтеріңіз қызықтырады."}]}}};
+var WA='77023194143',B=document.getElementById('cbB'),I=document.getElementById('cbI'),W=document.getElementById('cbWrap');
+var st={wait:null,started:false,name:'',topic:'',price:C.price||''};
+fetch('/avto-left',{cache:'no-store'}).then(function(r){return r.json()}).then(function(T){st.price=T.price;st.left=T.left;st.step=T.step}).catch(function(){});
+function V(x){return x.replace(/\{P\}/g,st.price).replace(/\{L\}/g,(st.step<3&&st.left!=null)?'🔥 Осы бағамен '+st.left+' орын қалды.':'')}
+function esc(x){return String(x).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+function sc(){B.scrollTop=B.scrollHeight}
+function clr(){[].forEach.call(B.querySelectorAll('.q'),function(q){q.remove()})}
+function me(t){clr();var d=document.createElement('div');d.className='m me';d.textContent=t;B.appendChild(d);sc()}
+function bot(h,bs,after){var t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';B.appendChild(t);sc();
+ setTimeout(function(){t.remove();var d=document.createElement('div');d.className='m bot';d.innerHTML=V(h);B.appendChild(d);
+  if(bs&&bs.length){var q=document.createElement('div');q.className='q';bs.forEach(function(b){var e;
+   if(b.href){e=document.createElement('a');e.href=b.href;if(!/^\//.test(b.href)){e.target='_blank';e.rel='noopener'}}else{e=document.createElement('button');e.type='button';e.onclick=function(){me(b.l);b.fn()}}
+   if(b.c)e.className=b.c;e.textContent=b.l;q.appendChild(e)});B.appendChild(q)}
+  sc();if(after)after()},600)}
+function ask(k,ph){st.wait=k;I.disabled=false;I.placeholder=ph;setTimeout(function(){I.focus()},650)}
+function stop(){st.wait=null;I.disabled=true;I.value='';I.placeholder='Батырманы таңдаңыз ☝️'}
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+function btn(x){if(x==='menu')return {l:'← Мәзір',fn:function(){menu()}};
+ if(x==='other')return {l:'✍️ Басқа сұрақ',fn:other};
+ if(x==='offline')return {l:'📍 Офлайнға жазылу',c:'go',fn:function(){signup(C.offTopic)}};
+ if(x.pay)return {l:'💳 '+x.pay,href:'https://t.me/claude_montaj_kurs_bot?start='+x.start,c:'go'};
+ if(x.page)return {l:x.page,href:x.href};
+ if(x.go)return {l:x.l,fn:function(){show(x.go)}};
+ if(x.waT)return {l:x.l,href:wa(x.waT),c:'wa'};
+ return x}
+function show(k){stop();var a=C.A[k];bot(a.t,(a.b||[]).concat(['menu']).map(btn))}
+function menu(txt){stop();bot(txt||'Тағы не қызықтырады?',C.menu.map(function(m){return {l:m[0],fn:function(){show(m[1])}}}).concat([btn('other')]))}
+function other(){bot('Сұрағыңызды жазыңыз — Алтынға WhatsApp арқылы жіберемін 🙌',[],function(){ask('q','Сұрағыңыз…')})}
+function signup(topic){st.topic=topic;bot('Керемет! <b>'+topic+'</b> 👍\nАтыңыз кім?',[],function(){ask('name','Атыңыз…')})}
+function askTime(){bot('Рақмет, '+esc(st.name)+'! Сізбен қай уақытта байланысқан ыңғайлы?',
+ ['Таңертең','Түсте','Кешке','Кез келген уақыт'].map(function(x){return {l:x,fn:function(){done(x.toLowerCase())}}}),function(){ask('time','Немесе өзіңіз жазыңыз…')})}
+function done(tm){stop();var t='Сәлеметсіз бе! Сайттан жазып отырмын 👋\nАтым: '+st.name+'\nҚызықтырады: '+st.topic+'\nЫңғайлы уақыт: '+tm;
+ bot('Дайын! ✅\n\n<b>Атыңыз:</b> '+esc(st.name)+'\n<b>Тақырып:</b> '+st.topic+'\n<b>Уақыт:</b> '+esc(tm)+'\n\nБатырманы басыңыз — WhatsApp ашылады, хабарлама дайын тұрады. Тек «Жіберу» басыңыз 👇',
+ [{l:'💬 WhatsApp-қа жіберу',href:wa(t),c:'wa'},btn('menu')])}
+document.getElementById('cbF').onsubmit=function(e){e.preventDefault();var v=I.value.trim();if(!v||!st.wait)return;var k=st.wait;me(v);stop();
+ if(k==='name'){st.name=v.slice(0,40);askTime()}else if(k==='time'){done(v.slice(0,60))}
+ else if(k==='q'){bot('Рақмет! Батырманы басыңыз — сұрағыңыз WhatsApp-та дайын тұрады 👇',[{l:'💬 WhatsApp-қа жіберу',href:wa('Сәлеметсіз бе! Сайттан жазып отырмын 👋\nСұрағым: '+v),c:'wa'},btn('menu')])}};
+function open(){W.classList.add('on');document.body.style.overflow='hidden';document.getElementById('cbTip').style.display='none';
+ if(!st.started){st.started=true;menu(C.hello)}}
+function close(){W.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('cbFab').onclick=open;document.getElementById('cbX').onclick=close;
+W.addEventListener('click',function(e){if(e.target===W)close()});
+setTimeout(function(){if(!st.started)document.getElementById('cbTip').style.display=''},6000);
+window.cbOpen=open;
+})();
+</script>
+<!-- ==== CHAT END ==== -->
+
 </body>
 </html>
