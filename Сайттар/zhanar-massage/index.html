@@ -183,6 +183,40 @@
   footer{color:#9C8580}
   .bar{background:rgba(18,6,10,.85);border-top:1px solid var(--gl)}
   .bar a{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#2A1408;box-shadow:0 0 24px rgba(227,191,120,.45)}
+
+  /* ===== Сайттағы чат-бот ===== */
+  .cb-fab{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#C2305A,#8A1F3A);color:#fff;font-size:28px;box-shadow:0 0 0 3px rgba(227,191,120,.6),0 0 30px rgba(255,61,127,.55)}
+  .cb-fab::after{content:"";position:absolute;right:4px;top:4px;width:14px;height:14px;border-radius:50%;background:#3CE07A;border:2px solid #12060A}
+  .cb-wrap{position:fixed;inset:0;z-index:60;display:none;background:rgba(8,2,5,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .cb-wrap.on{display:block}
+  .cb{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;height:86vh;height:86dvh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#24080F,#12060A);border:1px solid rgba(227,191,120,.35);border-bottom:0;border-radius:26px 26px 0 0;
+    box-shadow:0 -10px 60px rgba(255,61,127,.25);animation:cbup .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes cbup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .cb-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(227,191,120,.2)}
+  .cb-h img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#5A1022;border:2px solid #E3BF78}
+  .cb-h b{display:block;font-size:15px;color:#fff}
+  .cb-h small{font-size:12px;color:#3CE07A;font-weight:600}
+  .cb-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(227,191,120,.4);background:transparent;color:#F7DFA6;font-size:20px;cursor:pointer}
+  .cb-b{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:84%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;white-space:pre-line;animation:cbin .25s ease}
+  @keyframes cbin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  .m.bot{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(227,191,120,.22);color:#F6E9DE;border-bottom-left-radius:6px}
+  .m.me{align-self:flex-end;background:linear-gradient(135deg,#C2305A,#8A1F3A);color:#fff;border-bottom-right-radius:6px}
+  .m b{color:#F7DFA6}
+  .typing{align-self:flex-start;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.07)}
+  .typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#E3BF78;animation:tp 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+  .q{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+  .q button,.q a{font:600 13.5px Montserrat,sans-serif;padding:10px 14px;border-radius:99px;cursor:pointer;text-decoration:none;
+    background:transparent;color:#F7DFA6;border:1.5px solid rgba(227,191,120,.6)}
+  .q .go{background:linear-gradient(90deg,#E3BF78,#F7DFA6);color:#2A1408;border:0;box-shadow:0 0 20px rgba(227,191,120,.5);font-size:15px;padding:13px 18px}
+  .cb-f{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(227,191,120,.2)}
+  .cb-f input{flex:1;font:500 16px Montserrat,sans-serif;padding:12px 16px;border-radius:99px;border:1px solid rgba(227,191,120,.35);background:rgba(255,255,255,.06);color:#fff;outline:none}
+  .cb-f input:disabled{opacity:.4}
+  .cb-f button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#E3BF78,#F7DFA6);color:#2A1408;font-size:20px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -193,7 +227,7 @@
     <h1>Массажды үйреніп, сұранысқа ие маман болыңыз</h1>
     <p>9 жылдық тәжірибесі, медициналық білімі бар және 1000-нан астам шәкірт дайындаған маманнан 20-дан астам массаж техникасы. Офлайн топ, жеке оқыту және премиум пакет: жеке оқыту + өз орталығыңызды ашуға сопровождение.</p>
     <a class="btn" href="#programs"><span>Форматты таңдау</span><i>↗</i></a><br>
-    <a class="more" href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">WhatsApp-қа жазу</a>
+    <a class="more" href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 Онлайн кеңесші</a>
   </div>
   <div class="stage">
     <div class="arch a2"></div><div class="arch a1"></div>
@@ -219,7 +253,7 @@
         <h3>Офлайн топ</h3>
         <div class="price">300 000 ₸</div>
         <ul><li>20 түрлі массаж техникасы</li><li>Топпен офлайн оқу, Атырау қаласы</li><li>6 ай кері байланыс</li><li>Сертификат беріледі</li></ul>
-        <a href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D1%82%D0%BE%D0%BF%C2%BB%20%D0%BE%D2%9B%D1%83%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу</a>
+        <a href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%9E%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D1%82%D0%BE%D0%BF%C2%BB%20%D0%BE%D2%9B%D1%83%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">Жазылу</a>
       </div>
       <div class="card hl rv">
         <span class="badge">Сертификат</span>
@@ -227,7 +261,7 @@
         <h3>Жеке оқыту</h3>
         <div class="price">500 000 ₸</div>
         <ul><li>20-дан астам массаж техникасы</li><li>Индивидуалды, жеке оқу</li><li>Шексіз кері байланыс</li><li>Сертификат + 7 түрлі халықаралық сертификат</li></ul>
-        <a href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%96%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%8B%D1%82%D1%83%C2%BB%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%8B%20%D2%9B%D1%8B%D0%B7%D1%8B%D2%9B%D1%82%D1%8B%D1%80%D0%B0%D0%B4%D1%8B.">Жазылу</a>
+        <a href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%C2%AB%D0%96%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%8B%D1%82%D1%83%C2%BB%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D1%8B%20%D2%9B%D1%8B%D0%B7%D1%8B%D2%9B%D1%82%D1%8B%D1%80%D0%B0%D0%B4%D1%8B.">Жазылу</a>
       </div>
     </div>
   </div>
@@ -247,7 +281,7 @@
       <div><b>06</b><span>Шексіз кері байланыс</span></div>
     </div>
     <div class="pr"><b>1 000 000 ₸</b><span>барлығы ішінде</span></div>
-    <a class="btn" href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%C2%AB%D0%9F%D1%80%D0%B5%D0%BC%D0%B8%D1%83%D0%BC%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%C2%BB%20%28%D0%B6%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%8B%D1%82%D1%83%20%2B%20%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%29%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><span>Премиум пакетке жазылу</span><i>↗</i></a>
+    <a class="btn" href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%C2%AB%D0%9F%D1%80%D0%B5%D0%BC%D0%B8%D1%83%D0%BC%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%C2%BB%20%28%D0%B6%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%8B%D1%82%D1%83%20%2B%20%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%29%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96."><span>Премиум пакетке жазылу</span><i>↗</i></a>
   </div>
 </section>
 
@@ -292,9 +326,9 @@
   <div class="wrap">
     <h2 class="rv">Байланыс</h2>
     <div class="links">
-      <a class="wa rv" href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 WhatsApp-қа жазу <span>→</span></a>
+      <a class="wa rv" href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 WhatsApp-қа жазу <span>→</span></a>
       <a class="rv" href="https://www.instagram.com/zhanar.imanbaevna">📷 Instagram <span>@zhanar.imanbaevna →</span></a>
-      <a class="rv" href="tel:+77782567344">📞 +7 778 256 73 44 <span>→</span></a>
+      <a class="rv" href="tel:+77751637343">📞 +7 775 163 73 43 <span>→</span></a>
       <a class="rv" href="https://2gis.kz/atyrau/geo/70000001106036986">📍 Атырау қаласы <span>2GIS-те ашу →</span></a>
       <a class="rv" href="#contact">🕘 Күн сайын, демалыссыз <span>09:00 – 21:00</span></a>
     </div>
@@ -302,11 +336,72 @@
 </section>
 
 <footer>© Жанар Иманбаевна · Массаж үйрету, Атырау</footer>
-<div class="bar"><div class="wrap"><a href="https://wa.me/77782567344?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 Курсқа жазылу — WhatsApp</a></div></div>
+<div class="bar"><div class="wrap"><a href="https://wa.me/77751637343?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20%D0%9C%D0%B0%D1%81%D1%81%D0%B0%D0%B6%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96.">💬 Курсқа жазылу</a></div></div>
 
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+
+<button class="cb-fab" id="cbFab" aria-label="Онлайн кеңесші">💬</button>
+<div class="cb-wrap" id="cbWrap"><div class="cb">
+  <div class="cb-h"><img src="hero.webp" alt=""><div><b>Жанар Иманбаевнаның көмекшісі</b><small>● онлайн</small></div><button class="cb-x" id="cbX">✕</button></div>
+  <div class="cb-b" id="cbB"></div>
+  <form class="cb-f" id="cbF"><input id="cbI" placeholder="Жауабыңызды жазыңыз…" autocomplete="off" disabled><button>➤</button></form>
+</div></div>
+<script>
+(function(){
+var WA='77751637343', B=document.getElementById('cbB'), I=document.getElementById('cbI'), W=document.getElementById('cbWrap');
+var st={f:'',name:'',time:'',wait:null,started:false};
+var F={
+ off:{t:'Офлайн топ',p:'300 000 ₸',d:'• 20 түрлі массаж техникасы\n• Топпен офлайн оқу, Атырау қаласы\n• 6 ай кері байланыс\n• Сертификат беріледі'},
+ ind:{t:'Жеке оқыту',p:'500 000 ₸',d:'• 20-дан астам массаж техникасы\n• Индивидуалды, жеке оқу\n• Шексіз кері байланыс\n• Сертификат + 7 түрлі халықаралық сертификат'},
+ pre:{t:'Премиум пакет (жеке оқыту + сопровождение)',p:'1 000 000 ₸',d:'• Жеке оқыту: 20-дан астам техника + сертификат\n• Instagram упаковка\n• Команда жинау\n• Өз орталығыңызды ашу\n• Наставничество — бастан аяғына дейін қасыңызда\n• Шексіз кері байланыс'}};
+function esc(x){return String(x).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+function scroll(){B.scrollTop=B.scrollHeight}
+function clearQ(){[].forEach.call(B.querySelectorAll('.q'),function(q){q.remove()})}
+function me(t){clearQ();var d=document.createElement('div');d.className='m me';d.textContent=t;B.appendChild(d);scroll()}
+function bot(html,btns,after){var t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';B.appendChild(t);scroll();
+ setTimeout(function(){t.remove();var d=document.createElement('div');d.className='m bot';d.innerHTML=html;B.appendChild(d);
+  if(btns&&btns.length){var q=document.createElement('div');q.className='q';btns.forEach(function(b){var e;
+   if(b.href){e=document.createElement('a');e.href=b.href;e.target='_blank';e.rel='noopener'}else{e=document.createElement('button');e.type='button';e.onclick=function(){me(b.l);b.fn()}}
+   if(b.go)e.className='go';e.textContent=b.l;q.appendChild(e)});B.appendChild(q)}
+  scroll();if(after)after()},650)}
+function ask(kind,ph){st.wait=kind;I.disabled=false;I.placeholder=ph;setTimeout(function(){I.focus()},700)}
+function stop(){st.wait=null;I.disabled=true;I.value='';I.placeholder='Батырманы таңдаңыз ☝️'}
+function menu(txt){stop();bot(txt||'Тағы не қызықтырады?',[
+ {l:'Офлайн топ',fn:function(){fmt('off')}},{l:'Жеке оқыту',fn:function(){fmt('ind')}},{l:'★ Премиум пакет',fn:function(){fmt('pre')}},
+ {l:'🎓 Сертификат',fn:cert},{l:'📍 Мекенжай',fn:addr},{l:'🕘 Кесте',fn:sched},{l:'❓ Басқа сұрақ',fn:other}])}
+function fmt(k){st.f=k;var f=F[k];bot('<b>'+f.t+'</b> — <b>'+f.p+'</b>\n\n'+f.d,[{l:'✍️ Жазылу',fn:signup},{l:'Басқа форматтар',fn:function(){menu('Қай формат қызықтырады?')}}])}
+function cert(){bot('🎓 <b>Офлайн топ</b> пен <b>жеке оқытуды</b> бітірген соң сертификат беріледі.\nЖеке оқыту мен премиум пакетте қосымша <b>7 түрлі халықаралық сертификат</b> бар.',[{l:'✍️ Жазылу',fn:signup},{l:'← Мәзір',fn:function(){menu()}}])}
+function addr(){bot('📍 <b>Атырау қаласы</b>\nКартадан көру үшін төмендегі батырманы басыңыз.',[{l:'🗺 2GIS-те ашу',href:'https://2gis.kz/atyrau/geo/70000001106036986'},{l:'← Мәзір',fn:function(){menu()}}])}
+function sched(){bot('🕘 Күн сайын, демалыссыз: <b>09:00 – 21:00</b>\n\nОфлайн топ: жаңа топ жиналғанда хабарлаймыз. Орын қалдыру үшін жазылыңыз.',[{l:'✍️ Жазылу',fn:signup},{l:'← Мәзір',fn:function(){menu()}}])}
+function other(){st.f=st.f||'';bot('Сұрағыңызды жазыңыз — Жанар Иманбаевнаға WhatsApp арқылы жіберемін 🌸',[],function(){ask('q','Сұрағыңыз…')})}
+function signup(){if(!st.f){bot('Қай форматқа жазыласыз?',[{l:'Офлайн топ',fn:function(){st.f='off';signup()}},{l:'Жеке оқыту',fn:function(){st.f='ind';signup()}},{l:'★ Премиум пакет',fn:function(){st.f='pre';signup()}}]);return}
+ bot('Керемет! <b>'+F[st.f].t+'</b> 👍\nАтыңыз кім?',[],function(){ask('name','Атыңыз…')})}
+function askTime(){bot('Рақмет, '+esc(st.name)+'! Сізбен қай уақытта байланысқан ыңғайлы?',[
+ {l:'Таңертең',fn:function(){st.time='таңертең';done()}},{l:'Түсте',fn:function(){st.time='түсте';done()}},{l:'Кешке',fn:function(){st.time='кешке';done()}},{l:'Кез келген уақыт',fn:function(){st.time='кез келген уақыт';done()}}],
+ function(){ask('time','Немесе өзіңіз жазыңыз…')})}
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+function done(){stop();var f=F[st.f];
+ var t='Сәлеметсіз бе! Мен сайттан жазып отырмын 🌸\nАтым: '+st.name+'\nФормат: '+f.t+' ('+f.p+')\nЫңғайлы уақыт: '+st.time;
+ bot('Дайын! ✅\n\n<b>Атыңыз:</b> '+esc(st.name)+'\n<b>Формат:</b> '+f.t+'\n<b>Уақыт:</b> '+esc(st.time)+'\n\nТөмендегі батырманы басыңыз — WhatsApp ашылады, хабарлама дайын тұрады. Тек «Жіберу» басыңыз 👇',
+ [{l:'💬 WhatsApp-қа жіберу',href:wa(t),go:1},{l:'← Мәзір',fn:function(){menu()}}])}
+document.getElementById('cbF').onsubmit=function(e){e.preventDefault();var v=I.value.trim();if(!v||!st.wait)return;var k=st.wait;me(v);stop();
+ if(k==='name'){st.name=v.slice(0,40);askTime()}
+ else if(k==='time'){st.time=v.slice(0,60);done()}
+ else if(k==='q'){bot('Рақмет! Төмендегі батырманы басыңыз — сұрағыңыз WhatsApp-та дайын тұрады 👇',[{l:'💬 WhatsApp-қа жіберу',href:wa('Сәлеметсіз бе! Мен сайттан жазып отырмын 🌸\nСұрағым: '+v),go:1},{l:'← Мәзір',fn:function(){menu()}}])}};
+function open(k){W.classList.add('on');document.body.style.overflow='hidden';
+ if(k&&F[k]&&(!st.started||st.f!==k)){st.started=true;st.f=k;if(!B.children.length)bot('Сәлеметсіз бе! 🌸 Мен Жанар Иманбаевнаның көмекшісімін.');fmt(k);return}
+ if(!st.started){st.started=true;menu('Сәлеметсіз бе! 🌸 Мен Жанар Иманбаевнаның көмекшісімін.\nКурстар, баға, мекенжай туралы бірден жауап беремін. Не қызықтырады?')}}
+function close(){W.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('cbFab').onclick=function(){open()};document.getElementById('cbX').onclick=close;
+W.addEventListener('click',function(e){if(e.target===W)close()});
+[].forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){if(a.closest('.links')||a.closest('#cbWrap'))return;
+ var t=decodeURIComponent((a.getAttribute('href').split('text=')[1]||'')),k=/Премиум/.test(t)?'pre':/Жеке оқыту/.test(t)?'ind':/Офлайн топ/.test(t)?'off':'';
+ a.addEventListener('click',function(e){e.preventDefault();open(k)})});
+window.cbOpen=open;
+})();
 </script>
 </body>
 </html>
