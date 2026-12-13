@@ -61,6 +61,15 @@ h2{font-size:26px;font-weight:800;margin:6px 0 18px}
 .list{display:grid;gap:10px}
 .li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:600}
 .li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pu),var(--or));color:#fff;font-size:15px}
+/* gallery */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>*{flex:none;width:72%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:20px;scroll-snap-align:start;background:#ddd;border:1px solid var(--line)}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.rev{display:grid;gap:12px}
+.rev img,.rev video{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.quote{background:#fff;border:1px solid var(--line);border-left:5px solid var(--or);border-radius:18px;padding:16px;font-weight:600;font-size:15px}
+.quote span{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-weight:500}
 /* price */
 .price{position:relative;overflow:hidden;border-radius:28px;padding:26px 22px;color:#fff;background:linear-gradient(150deg,var(--pu) 0%,#4C1D95 55%,var(--or) 140%)}
 .price .old{font-size:14px;opacity:.8}
@@ -153,6 +162,32 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
     <div class="li"><i>🌐</i>Интернетте тұрған өз сайтыңыз</div>
     <div class="li"><i>💬</i>Заявка мен төлем қабылдайтын бот</div>
     <div class="li"><i>🎓</i>Курсты бітіргені туралы сертификат</div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="kicker">Офлайн сабақтар</div>
+  <h2>Сабақтан <span class="grad">көріністер</span></h2>
+  <div class="strip">
+    <video src="media/sabak1.mp4" poster="media/sabak1.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <img src="media/foto2.jpg" alt="Офлайн сабақ" loading="lazy">
+    <video src="media/sabak2.mp4" poster="media/sabak2.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <img src="media/foto3.jpg" alt="Офлайн сабақ" loading="lazy">
+    <video src="media/sabak3.mp4" poster="media/sabak3.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <img src="media/foto1.jpg" alt="Global кофейнясында" loading="lazy">
+    <video src="media/sabak4.mp4" poster="media/sabak4.jpg" muted loop playsinline autoplay preload="metadata"></video>
+  </div>
+  <div class="hint">← Жылжытып көріңіз →</div>
+</section>
+
+<section class="rv">
+  <div class="kicker">Оқушылар пікірі</div>
+  <h2>Нәтиже — <span class="grad">өз сөздерімен</span></h2>
+  <div class="rev">
+    <div class="quote">«Күнде клиенттер келеді, күніне ең аз дегенде 20–30 мың табамын»<span>— оқушы, таргеттен кейін</span></div>
+    <img src="media/pikir1.jpg" alt="Оқушы пікірі" loading="lazy">
+    <video src="media/pikir3.mp4" poster="media/pikir3.jpg" controls playsinline preload="metadata"></video>
+    <img src="media/pikir2.jpg" alt="Оқушы пікірі" loading="lazy">
   </div>
 </section>
 
