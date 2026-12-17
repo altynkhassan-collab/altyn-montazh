@@ -10,8 +10,8 @@
 <style>
 :root{--y:#FFD60A;--y2:#FFB800;--r:#FF3B3B;--ink:#0B0B0E;--bg:#0B0B0E;--card:#15151B;--line:#26262F;--mut:#A3A3B2;--tx:#F5F5F7}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden;padding-bottom:84px}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;overflow-x:clip;padding-bottom:84px}
 body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:22px 22px;pointer-events:none;z-index:-2}
 h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
@@ -28,7 +28,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:16px 2
 .dot{width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px #FF3B3B33;animation:p 1.2s infinite}
 @keyframes p{50%{box-shadow:0 0 0 9px #FF3B3B00}}
 /* hero */
-.hero{position:relative;padding:10px 0 30px;overflow-x:clip}
+.hero{position:relative;padding:10px 0 30px}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:fl 9s ease-in-out infinite alternate}
 .b1{width:280px;height:280px;background:var(--y);top:-60px;right:-90px}
 .b2{width:240px;height:240px;background:#FF7A00;top:300px;left:-100px;animation-delay:-4s}
@@ -162,7 +162,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
   <p class="lead"><b>Таргетті 0-ден бастап</b> үйренесіз, сосын <b>Claude арқылы таргет жіберу</b>, <b>сайт жасау</b> және <b>бот жасау</b>. Жанымда отырып, өз ноутбугыңызда — 5 күннен кейін жарнамаңыз жүріп тұрады, сайтыңыз бен ботыңыз дайын болады.</p>
   <div class="tags"><span class="tag t1">🎯 Таргет</span><span class="tag t2">🤖 Claude</span><span class="tag t3">🌐 Сайт</span><span class="tag t4">💬 Бот</span></div>
 
-  <div class="photo"><img src="media/foto1.jpg" alt="Алтын Хасан ноутбукпен">
+  <div class="photo"><img src="media/foto4.jpg" alt="Алтын Хасан ноутбукпен" style="object-position:62% 30%">
     <div class="badge"><div><b>Алтын Хасан</b><br><span>Таргетолог · 6+ жыл</span></div><span class="pill" style="border:none;background:#F9731618;color:#C2410C">Сертификат</span></div>
   </div>
 
