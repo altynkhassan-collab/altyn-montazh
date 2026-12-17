@@ -148,6 +148,12 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 .rv .day,.rv .li,.rv details,.rv .strip>*,.rv .rev>*{opacity:0;transform:translateY(24px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
 .rv.in .day,.rv.in .li,.rv.in details,.rv.in .strip>*,.rv.in .rev>*{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.rv *{opacity:1!important;transform:none!important}.sticky{transform:none}}
+.subbox{position:relative;margin:16px 0 4px;padding:16px 16px 16px 70px;border-radius:20px;background:#FF3B3B14;border:2px solid var(--r);animation:sbx 1.8s ease-in-out infinite}
+.subbox .ic{position:absolute;left:14px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:14px;background:var(--r);display:grid;place-items:center;font-size:24px;animation:wig 2.4s infinite}
+.subbox b{display:block;font-family:Unbounded;font-size:18px;line-height:1.25;color:#fff}
+.subbox b em{font-style:normal;color:var(--y)}
+.subbox span{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
+@keyframes sbx{50%{box-shadow:0 0 0 6px #FF3B3B22,0 0 30px #FF3B3B44}}
 </style>
 </head>
 <body>
@@ -175,6 +181,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 
   <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%205%20%D0%BA%D2%AF%D0%BD%D0%B4%D1%96%D0%BA%20%D0%BE%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D0%BA%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%BE%D1%80%D1%8B%D0%BD%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B4%D0%B0%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96" style="animation:pl 2s infinite">Орын брондау · 10 000 ₸ →</a>
   <p class="note">Курс бағасы — <s>150 000 ₸</s> <b>70 000 ₸ · −50%</b> · жеңілдік тек желтоқсанда · Global кофейнясы<br><b class="warn">⚠️ Қаңтардан бастап — 150 000 ₸</b></p>
+  <div class="subbox"><div class="ic">⚠️</div><b>Claude жазылымы — <em style="white-space:nowrap">12 000 ₸/ай</em><br>курс бағасына КІРМЕЙДІ</b><span>Оны өзіңіз төлейсіз. Қалай тіркелуді сабақта бірге көрсетемін.</span></div>
 
   <div class="stats">
     <div class="st"><b><span class="cnt" data-n="6">0</span><em>+</em></b><span>жыл тәжірибе</span></div>
@@ -257,7 +264,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
       <li>Сертификат</li>
     </ul>
     <div class="bron">Орынды брондау — <b>10 000 ₸</b><br>қалған 60 000 ₸ — 1-ші сабаққа келгенде төлейсіз</div>
-    <div style="font-size:14px;opacity:.9;margin:-6px 0 16px">ℹ️ Claude жазылымы (~12 000 ₸/ай) курс бағасына кірмейді</div>
+    <div class="subbox" style="margin:0 0 16px"><div class="ic">⚠️</div><b>Claude жазылымы — <em style="white-space:nowrap">12 000 ₸/ай</em><br>курс бағасына КІРМЕЙДІ</b><span>Оны өзіңіз төлейсіз. Қалай тіркелуді сабақта бірге көрсетемін.</span></div>
     <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%205%20%D0%BA%D2%AF%D0%BD%D0%B4%D1%96%D0%BA%20%D0%BE%D1%84%D0%BB%D0%B0%D0%B9%D0%BD%20%D0%BA%D1%83%D1%80%D1%81%D2%9B%D0%B0%20%D0%BE%D1%80%D1%8B%D0%BD%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B4%D0%B0%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">Орын брондау →</a>
   </div>
 </section>
