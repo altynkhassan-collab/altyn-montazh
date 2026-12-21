@@ -273,7 +273,7 @@ def cover(path):
     import numpy as np
     y = np.linspace(0, 1, H)[:, None]; a = np.clip((.55 - y) / .55, 0, 1) ** 1.2 * 170
     v = np.zeros((H, W, 4), np.uint8); v[..., 3] = np.repeat(a, W, 1).astype(np.uint8); img.alpha_composite(P.Image.fromarray(v))
-    yy = 360; g = P.g
+    yy = int(C.get("y", 360)); g = P.g
     if C.get("tag"):
         im = g.pill(C["tag"], size=44); img.alpha_composite(im, (int(540 - im.width / 2), int(yy - im.height / 2))); yy += 140
     for line in C.get("lines", []):
