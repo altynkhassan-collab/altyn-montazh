@@ -1,7 +1,7 @@
 {
   "name": "hijama",
   "lang": "kk",
-  "voice": {"engine": "piper", "speaker": 3, "speed": 0.97},
+  "voice": {"engine": "piper", "speaker": 3, "speed": 0.92},
   "theme": {"bg1": "#F3E9DC", "bg2": "#E6D5C0", "accent": "#7A4A2E"},
   "scenes": [
     {"kind": "hook", "text": "*Хиджама* — вакуумды банкалармен жасалатын ежелгі ем әдісі."},
