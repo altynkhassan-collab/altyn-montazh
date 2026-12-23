@@ -6,17 +6,29 @@
 //   KASPI_URL  — Kaspi Pay төлем сілтемесі (Kaspi Pay жоқ болса — KASPI_PHONE + KASPI_NAME: нөмірге аударым)
 //   PRICE      — баға мәтіні, мысалы "4 990 ₸"
 
-// Бір курс: аты, сипаттамасы, бағасы, Kaspi сілтемесі, канал — wrangler.toml [vars]-тан
+// Курстар. Бір курс: COURSE_NAME/DESC/PRICE/CHANNEL_ID. Бірнеше курс: COURSES — JSON
+// {"kilt":{"name":"...","desc":"...","price":"30 000 ₸","ch":"-100..."}} — тек каналы бар курстар сатылады.
+// Сайттан тікелей курсқа: https://t.me/<bot>?start=<kilt>
 function courses(env) {
-  if (!(env.KASPI_URL || env.KASPI_PHONE) || !env.CHANNEL_ID) return {};
-  return { main: { name: env.COURSE_NAME || "Курс", desc: env.COURSE_DESC || "", price: env.PRICE || "", kaspi: env.KASPI_URL || "",
-    phone: env.KASPI_PHONE || "", holder: env.KASPI_NAME || "", ch: [env.CHANNEL_ID] } };
+  if (!(env.KASPI_URL || env.KASPI_PHONE)) return {};
+  const pay = { kaspi: env.KASPI_URL || "", phone: env.KASPI_PHONE || "", holder: env.KASPI_NAME || "" };
+  if (env.COURSES) {
+    let all = {}; try { all = JSON.parse(env.COURSES); } catch (e) {}
+    const out = {};
+    for (const [k, c] of Object.entries(all)) {
+      const ch = [].concat(c.ch || []).filter(Boolean);
+      if (ch.length && c.sale !== false) out[k] = { name: c.name || k, desc: c.desc || "", price: c.price || "", ...pay, ch };
+    }
+    return out;
+  }
+  if (!env.CHANNEL_ID) return {};
+  return { main: { name: env.COURSE_NAME || "Курс", desc: env.COURSE_DESC || "", price: env.PRICE || "", ...pay, ch: [env.CHANNEL_ID] } };
 }
 
 const T = {
   start: (c) =>
     `👋 Сәлеметсіз бе!\n\n<b>${c.name}</b>\n${c.desc}\n\n` +
-    `Курс бағасы — <b>${c.price}</b>\n\n` +
+    `Бағасы — <b>${c.price}</b>\n\n` +
     (c.kaspi ? `1️⃣ Төмендегі батырма арқылы Kaspi-де төлеңіз.\n`
       : `1️⃣ Kaspi-ге аударым жасаңыз:\n📱 <code>${c.phone}</code>${c.holder ? ` (${c.holder})` : ""}\nНөмірді басып тұрсаңыз, көшіріледі.\n`) +
     `2️⃣ Төлем чегін (скриншот немесе PDF) осы чатқа жіберіңіз.\n` +
@@ -55,8 +67,13 @@ const esc = (s) => String(s || "").replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">":
 async function onUpdate(env, u) {
   // каналда "/id" жазса — канал ID-ін көрсетеді (баптау үшін)
   if (u.channel_post) {
-    if ((u.channel_post.text || "").trim() === "/id")
-      await send(env, u.channel_post.chat.id, `Канал ID: <code>${u.channel_post.chat.id}</code>`);
+    const cp = u.channel_post;
+    if ((cp.text || "").trim().replace(/@\w+$/, "") === "/id") {
+      const r = await send(env, cp.chat.id, `Канал ID: <code>${cp.chat.id}</code>`);
+      // каналға жаза алмаса да (рұқсат жоқ) — ID иесіне жеке келеді
+      if (env.ADMIN_ID) await send(env, env.ADMIN_ID, `📢 Канал «${esc(cp.chat.title)}»\nID: <code>${cp.chat.id}</code>` +
+        (r.ok ? "" : "\n\n⚠️ Бот каналға жаза алмады — админ рұқсаттарын тексеріңіз."));
+    }
     return;
   }
 
@@ -73,7 +90,8 @@ async function onUpdate(env, u) {
     }
     let note;
     if (act === "ok") {
-      const c = courses(env).main;
+      const C = courses(env), c = C[key0] || C.main || Object.values(C)[0];
+      if (!c) return;
       const links = [];
       for (const ch of c.ch) {
         const inv = await tg(env, "createChatInviteLink", { chat_id: ch, member_limit: 1, name: `user ${uid}` });
@@ -106,8 +124,8 @@ async function onUpdate(env, u) {
 
   if (text.startsWith("/start")) {
     const C = courses(env), arg = text.split(/\s+/)[1] || "";
-    const key = "main";
-    if (C[key]) return showCourse(env, m.chat.id, key);
+    const key = C[arg] ? arg : (C.main ? "main" : "");
+    if (key) return showCourse(env, m.chat.id, key);
     if (!Object.keys(C).length) return send(env, m.chat.id, "Бот бапталып жатыр. Сіздің ID: <code>" + m.chat.id + "</code>");
     const keys = Object.keys(C);
     if (keys.length === 1) return showCourse(env, m.chat.id, keys[0]);
@@ -119,8 +137,10 @@ async function onUpdate(env, u) {
     const who = `${esc(m.from.first_name)} ${esc(m.from.last_name || "")}`.trim() +
       (m.from.username ? ` (@${esc(m.from.username)})` : "") + `\nID: <code>${m.from.id}</code>`;
     const C = courses(env);
-    let key = "main";
+    let key = env.SITE ? await env.SITE.get("_choice_" + m.chat.id) : "";
+    if (!C[key]) key = C.main ? "main" : Object.keys(C)[0];
     const c = C[key];
+    if (!c) return send(env, m.chat.id, "Бот бапталып жатыр, сәл кейінірек жіберіңіз 🙏");
     await send(env, env.ADMIN_ID, `🧾 <b>Жаңа чек</b>\n${who}\n\nКурс: <b>${c.name}</b>\nKaspi-ге <b>${c.price}</b> түскенін тексеріп, батырманы басыңыз:`);
     await tg(env, "copyMessage", {
       chat_id: env.ADMIN_ID, from_chat_id: m.chat.id, message_id: m.message_id,
@@ -146,7 +166,15 @@ export default {
 
     if (url.pathname === "/tg" && req.method === "POST") {
       if (req.headers.get("x-telegram-bot-api-secret-token") !== await secret(env)) return new Response("no", { status: 403 });
-      try { await onUpdate(env, await req.json()); } catch (e) { console.log(e.stack || e); }
+      const u = await req.json();
+      let err = "";
+      try { await onUpdate(env, u); } catch (e) { err = String(e.message || e); console.log(e.stack || e); }
+      try {   // соңғы 10 оқиға — /check үшін (жеке мәтінсіз)
+        const k = Object.keys(u).find((x) => x !== "update_id"), o = u[k] || {}, ch = o.chat || (o.message || {}).chat || {};
+        const log = JSON.parse((await env.SITE.get("_log")) || "[]");
+        log.unshift({ t: new Date().toISOString(), kind: k, chat: ch.type || "", cmd: ((o.text || "").startsWith("/") ? o.text.slice(0, 12) : ""), err });
+        await env.SITE.put("_log", JSON.stringify(log.slice(0, 10)));
+      } catch (e) {}
       return new Response("ok");
     }
 
@@ -154,7 +182,7 @@ export default {
       if (req.method === "POST") {
         if (env.BOT_TOKEN) return html("✅ Токен бұрын қойылған.");
         const f = await req.formData();
-        const tok = String(f.get("token") || "").trim();
+        const raw = String(f.get("token") || ""), m = raw.match(/\d{6,}:[\w-]{30,}/), tok = m ? m[0] : raw.trim();
         const chk = await (await fetch(`https://api.telegram.org/bot${tok}/getMe`)).json().catch(() => ({}));
         if (!/^\d+:[\w-]+$/.test(tok) || !chk.ok) return html("❌ Токен қате. BotFather берген токенді толық көшіріп қойыңыз.<br><br><a href=/setup>Қайта көру</a>");
         await env.SITE.put("_bot_token", tok);
@@ -173,9 +201,24 @@ export default {
       return html(r.ok ? `✅ Бот қосылды: @${me.result?.username}<br><br>Енді Telegram-да ботқа <b>/id</b> деп жазыңыз.` : `❌ Қате: ${esc(r.description)}`);
     }
 
+    if (url.pathname === "/check") {   // диагностика (токенсіз)
+      const w = await tg(env, "getWebhookInfo", {}), r = w.result || {};
+      return Response.json({ ok: w.ok, url_ok: r.url === `${url.origin}/tg`, pending: r.pending_update_count,
+        last_error: r.last_error_message || "", last_error_date: r.last_error_date || 0, allowed: r.allowed_updates || [], log: JSON.parse((await env.SITE.get("_log")) || "[]"), channels: await chans(env) });
+    }
     return html("🤖 Төлем боты жұмыс істеп тұр.");
   },
 };
+
+async function chans(env) {   // бот әр каналда админ бе, сілтеме жасай ала ма
+  const me = (await tg(env, "getMe", {})).result || {}, out = {};
+  let all = {}; try { all = env.COURSES ? JSON.parse(env.COURSES) : { main: { ch: env.CHANNEL_ID } }; } catch (e) {}
+  for (const [k, c] of Object.entries(all)) for (const ch of [].concat(c.ch || []).filter(Boolean)) {
+    const m = await tg(env, "getChatMember", { chat_id: ch, user_id: me.id }), r = m.result || {};
+    out[k] = m.ok ? { status: r.status, invite: !!r.can_invite_users, post: !!r.can_post_messages } : { error: m.description };
+  }
+  return out;
+}
 
 async function secret(env) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kurs:" + env.BOT_TOKEN));

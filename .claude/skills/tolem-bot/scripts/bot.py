@@ -13,6 +13,12 @@ import sait as S   # Cloudflare көмекшілері (account, subdomain, api,
 
 FIELDS = ["COURSE_NAME", "COURSE_DESC", "PRICE", "KASPI_URL", "KASPI_PHONE", "KASPI_NAME", "ADMIN_ID", "CHANNEL_ID"]
 OPTIONAL = {"KASPI_URL", "KASPI_PHONE", "KASPI_NAME"}
+MULTI = {"COURSE_NAME", "COURSE_DESC", "PRICE", "CHANNEL_ID"}   # COURSES (бірнеше курс) болса — керек емес
+
+def missing(c):
+    m = [k for k in FIELDS if not c.get(k) and k not in OPTIONAL and not (c.get("COURSES") and k in MULTI)]
+    if c.get("COURSES"): m += [f"{k} каналы" for k, v in c["COURSES"].items() if not v.get("ch")]
+    return m
 
 def cfg_path(name): return os.path.join("Боттар", name, "config.json")
 
@@ -38,7 +44,8 @@ def publish(name):
             ns = r["result"]["id"]
         m["ns"] = ns; json.dump(m, open(meta, "w"))
     subprocess.run(["cp", os.path.join(HERE, "worker.js"), os.path.join(work, "worker.js")], check=True)
-    vars_ = "".join(f'{k} = {json.dumps(str(c.get(k, "")), ensure_ascii=False)}\n' for k in FIELDS if c.get(k))
+    val = lambda v: v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    vars_ = "".join(f'{k} = {json.dumps(val(c[k]), ensure_ascii=False)}\n' for k in FIELDS + ["COURSES"] if c.get(k))
     open(os.path.join(work, "wrangler.toml"), "w").write(
         f'name = "{wname}"\nmain = "worker.js"\ncompatibility_date = "2025-09-01"\nworkers_dev = true\npreview_urls = false\n\n'
         f'[[kv_namespaces]]\nbinding = "SITE"\nid = "{m["ns"]}"\n\n[vars]\n{vars_}')
@@ -50,7 +57,7 @@ def publish(name):
         if code == "200": break
         time.sleep(10)
     json.dump({**m, "url": url}, open(meta, "w"))
-    miss = [k for k in FIELDS if not c.get(k) and k not in OPTIONAL]
+    miss = missing(c)
     if not (c.get("KASPI_URL") or c.get("KASPI_PHONE")): miss.append("KASPI_URL немесе KASPI_PHONE")
     print("✅ бот жарияланды:", url)
     print("🔑 токен қою беті (бір рет):", url + "/setup")
@@ -64,7 +71,7 @@ def status(name):
     print("сілтеме:", url)
     print("токен:", "✅ қосылған" if "Бот қосылды" in r or "бұрын қойылған" in r else "❌ әлі қойылмаған — " + url + "/setup")
     c = json.load(open(cfg_path(name)))
-    miss = [k for k in FIELDS if not c.get(k) and k not in OPTIONAL]
+    miss = missing(c)
     if not (c.get("KASPI_URL") or c.get("KASPI_PHONE")): miss.append("KASPI_URL немесе KASPI_PHONE")
     print("баптаулар:", "✅ толық" if not miss else "⏳ жоқ: " + ", ".join(miss))
 
