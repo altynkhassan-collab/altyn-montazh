@@ -1,0 +1,25 @@
+{
+ "name": "claude-target-tech",
+ "lang": "kk",
+ "voice": {"engine": "file", "path": "Бастапқы/tiktok/claude-target-dauys.wav"},
+ "theme": {"look": "tech", "bg1": "#07090F", "bg2": "#0D1B3A", "accent": "#F28C28"},
+ "scenes": [
+  {"kind": "hook", "text": "Claude арқылы *таргет* қосуға болатынын естіп жүрген боларсыз.", "term": "> claude --target"},
+  {"kind": "say", "big": "CLAUDE", "text": "Бірақ шынымен, таргетолог Claude-пен нақты не істей алады?", "viz": "laptop", "term": "> claude --help target"},
+  {"kind": "step", "num": 1, "title": "Видео", "text": "Біріншіден, видео. Claude рекламаға арналған видеоны өзі *монтаждайды*.", "viz": "terminal", "term": "> connect skill_01 ... OK",
+   "lines": ["> claude edit ad.mp4", "[ok] cut + montage", "[ok] subtitles", "[ok] cover", "[ok] render 1080x1920"]},
+  {"kind": "say", "big": "СУБТИТР", "text": "Субтитр қояды, жазу, обложка деп, текстін де өзі жазады.", "viz": "list", "term": "> claude write --ad",
+   "items": [["Субтитр", "Субтитр"], ["Жазу", "жазу"], ["Обложка", "обложка"], ["Мәтін", "текстін"]]},
+  {"kind": "step", "num": 2, "title": "Жарнаманы қосу", "text": "Екіншіден, рекламаны қосу. Ноутбук арқылы Ads Manager-ге кіріп, рекламаны жүргізудің керегі жоқ.", "viz": "terminal", "term": "> connect skill_02 ... OK",
+   "lines": ["> open laptop", "> login ads_manager", "[skip] not needed"], "strike": {"word": "НОУТБУК", "at": "Ноутбук"}},
+  {"kind": "say", "big": "ҚОС", "text": "Бар болғаны Claude-қа «осы видеоны таргетке қос» десеңіз, өзі *қосады*. Жай ғана сіздің бұйрығыңыз арқылы.", "viz": "phone", "term": "> claude ads launch ... OK"},
+  {"kind": "step", "num": 3, "title": "Тексеру", "text": "Үшіншіден, тексеру. Claude сіздің жарнамаңызды күн сайын өзі тексеріп, сізге *отчет* беріп отырады. Сіз тек қана тексересіз.", "viz": "terminal", "term": "> connect skill_03 ... OK",
+   "lines": ["> claude ads report --daily", "[ok] reach", "[ok] clicks", "[ok] cost per lead", "[ok] report sent"]},
+  {"kind": "step", "num": 4, "title": "Настройка", "text": "Төртіншіден, настройка. Яғни аудитория, мәтін, бюджет — бәрін өзі Claude жасайды.", "viz": "list", "term": "> connect skill_04 ... OK",
+   "items": [["Аудитория", "аудитория"], ["Мәтін", "мәтін"], ["Бюджет", "бюджет"]]},
+  {"kind": "say", "big": "БҰЙРЫҚ", "text": "Сіз де Claude-тың жасағанын тексересіз. Бар болғаны Claude-қа «қос» деген *бұйрық* бересіз.", "viz": "flash", "num": "1", "unit": "БҰЙРЫҚ", "term": "> approve ... OK"},
+  {"kind": "cta", "button": "Курсқа жазыл", "card": "Claude + Таргет · 9 990 ₸", "text": "Ал осының бәрін телефонмен, қадам-қадаммен менің курсымда үйренесіз. Claude плюс таргет курсы бар болғаны 9 990 теңге. Сілтеме төменде.", "term": "> kurs --info",
+   "icons": ["AD", "CC", "$", "KPI", "AI"]}
+ ],
+ "cover": {"lines": [["ТАРГЕТОЛОГ", false], ["CLAUDE-ПЕН", true], ["НЕ ІСТЕЙ АЛАДЫ?", false]], "sub": "Claude + Таргет · 9 990 ₸", "term": "> claude --target"}
+}

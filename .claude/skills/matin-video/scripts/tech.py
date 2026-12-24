@@ -88,7 +88,7 @@ def render_caption(items, shown, acc, dark=False, px=80):
     ws = [f.getlength(up(it["w"])) for it in items]
     lines, cur, cw = [], [], 0
     for i, w in enumerate(ws):
-        if cur and cw + sp + w > 900:
+        if cur and cw + sp + w > 800:
             lines.append(cur)
             cur, cw = [], 0
         cur.append(i)
@@ -146,7 +146,7 @@ def render_hook(items, shown, acc):
         txt = " ".join(up(items[j]["w"]) for j in r)
         big = items[r[0]]["a"]
         px = 210 if big else 120
-        while font(px).getlength(txt) > 900:
+        while font(px).getlength(txt) > 700:
             px -= 6
         out.append((r, txt, px, big))
     hh = sum(int(p * 1.12) for _, _, p, _ in out) + 40
@@ -226,7 +226,7 @@ def render_line(txt, acc):
     return img
 
 
-def render_strike_word(word, px=230):
+def render_strike_word(word, px=190):
     f = font(px)
     tw = f.getlength(word)
     img = Image.new("RGBA", (int(tw) + 60, int(px * 1.25)), (0, 0, 0, 0))
