@@ -1,7 +1,7 @@
 {
  "name": "claude-target-tech",
  "lang": "kk",
- "voice": {"engine": "file", "path": "Бастапқы/tiktok/claude-target-dauys.wav"},
+ "voice": {"engine": "file", "path": ".matin/src/claude-target-dauys.wav"},
  "theme": {"look": "tech", "bg1": "#07090F", "bg2": "#0D1B3A", "accent": "#F28C28"},
  "scenes": [
   {"kind": "hook", "text": "Claude арқылы *таргет* қосуға болатынын естіп жүрген боларсыз.", "term": "> claude --target"},
