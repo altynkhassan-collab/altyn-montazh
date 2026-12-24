@@ -603,7 +603,7 @@ class Renderer:
         kind = s["kind"]
         if kind == "hook":
             shown = max(1, sum(1 for w in s["items"] if w["s"] <= t + 0.03))
-            im = self.cached(s, ("hook", shown), lambda: text_block(s["items"], shown, 84, 880))
+            im = self.cached(s, ("hook", shown), lambda: text_block(s["items"], shown, sc.get("px", 84), 880))
             self.blend(fr, im, (W - im[1].shape[1]) / 2, 330 + dy, al)
             top = 330 + im[1].shape[0]
             if sc.get("label"):
@@ -654,6 +654,10 @@ class Renderer:
             else:
                 size = 270
                 pos = [(215, 760), (540, 760), (865, 760)]
+            if len(its) == 2:
+                size, pos = 340, [(310, 780), (770, 780)]
+            elif len(its) == 4:
+                size, pos = 210, [(330, 680), (750, 680), (330, 960), (750, 960)]
             for it, (x, y) in zip(its, pos):
                 on = t >= it["_t"] - 0.1
                 y2 = y + dy
