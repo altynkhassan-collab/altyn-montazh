@@ -760,7 +760,7 @@ def cmd_render(a):
     elif plan.get("look") == "altyn" and not plan.get("music"):
         import altyn
         pad = os.path.join(wd, "pad.wav")
-        altyn.make_pad(tl["dur"] + 1, pad)
+        altyn.make_pad(tl["dur"] + 1, pad, plan.get("bells", False))
         plan.setdefault("music_volume", 0.5)
         plan["music"] = pad
     out = M.next_version(name)
@@ -790,7 +790,10 @@ def cmd_render(a):
 
 def cmd_oblozhka(a):
     plan, name, wd, tl = load_all(a.plan)
-    import tech
+    if plan.get("look") == "altyn":
+        import altyn as tech
+    else:
+        import tech
     os.makedirs(M.DIRS["out"] if "out" in M.DIRS else "Дайын", exist_ok=True)
     out = os.path.join("Дайын", name + "_обложка.jpg")
     print("обложка: " + tech.render_cover(plan, tl, out))

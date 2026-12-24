@@ -154,6 +154,45 @@ def icon_strokes(name):
               (_ln((0.13, 0.64), (0.87, 0.64)), g, 0.5), (_ln((0.13, 0.64), (0.42, 0.64)), "w", 0.9), (_arc(0.42, 0.64, 0.02), "w", 0.9),
               (_ln((0.2, 0.95), (0.36, 0.95), (0.36, 0.88), (0.52, 0.88), (0.52, 0.81), (0.68, 0.81), (0.68, 0.76)), g, 0.8)]
         S += [(p, g, 0.8) for p in _arrow(0.72, 0.95, 0.86, 0.79, 0.04)]
+    elif name == "gift":
+        S += [(_rrect(0.16, 0.46, 0.84, 0.92, 0.03), g, 1.0), (_rrect(0.1, 0.32, 0.9, 0.46, 0.02), g, 1.0),
+              (_ln((0.44, 0.32), (0.44, 0.92)), g, 0.7), (_ln((0.56, 0.32), (0.56, 0.92)), g, 0.7),
+              (_closed((0.5, 0.32), (0.36, 0.12), (0.24, 0.16), (0.27, 0.27)), g, 1.0),
+              (_closed((0.5, 0.32), (0.64, 0.12), (0.76, 0.16), (0.73, 0.27)), g, 1.0),
+              (_spark(0.3, 0.68, 0.08), "w", 0.6), (_spark(0.7, 0.72, 0.08), "w", 0.6)]
+    elif name == "site":
+        S += [(_rrect(0.08, 0.16, 0.92, 0.84, 0.05), g, 1.0), (_ln((0.08, 0.32), (0.92, 0.32)), g, 0.8)]
+        S += [(_arc(x, 0.24, 0.022), g, 0.7) for x in (0.17, 0.25, 0.33)]
+        S += [(_rrect(0.17, 0.42, 0.46, 0.74, 0.02), g, 0.7), (_ln((0.56, 0.46), (0.82, 0.46)), g, 0.8),
+              (_ln((0.56, 0.57), (0.76, 0.57)), g, 0.8), (_rrect(0.56, 0.66, 0.78, 0.75, 0.03), "w", 0.7)]
+    elif name == "bot":
+        S += [(_rrect(0.16, 0.3, 0.84, 0.8, 0.1), g, 1.0), (_ln((0.5, 0.3), (0.5, 0.17)), g, 0.8), (_arc(0.5, 0.12, 0.05), g, 0.8),
+              (_arc(0.36, 0.5, 0.055), "w", 0.9), (_arc(0.64, 0.5, 0.055), "w", 0.9), (_arc(0.5, 0.6, 0.13, 0.08, 20, 160), g, 0.9),
+              (_ln((0.16, 0.48), (0.07, 0.48), (0.07, 0.64), (0.16, 0.64)), g, 0.8),
+              (_ln((0.84, 0.48), (0.93, 0.48), (0.93, 0.64), (0.84, 0.64)), g, 0.8)]
+    elif name == "shop":
+        S += [(_closed((0.2, 0.34), (0.8, 0.34), (0.88, 0.92), (0.12, 0.92)), g, 1.0),
+              (_arc(0.5, 0.36, 0.17, 0.24, 180, 360), g, 1.0), (_ln((0.36, 0.62), (0.47, 0.74), (0.66, 0.52)), "w", 1.0)]
+    elif name == "mult":
+        S += [(_arc(0.5, 0.56, 0.33), g, 1.0), (_arc(0.22, 0.24, 0.12, a0=70, a1=370), g, 1.0), (_arc(0.78, 0.24, 0.12, a0=170, a1=470), g, 1.0),
+              (_arc(0.39, 0.5, 0.035), "w", 1.0), (_arc(0.61, 0.5, 0.035), "w", 1.0),
+              (_arc(0.5, 0.66, 0.13, 0.1), g, 0.8), (_arc(0.5, 0.62, 0.035, 0.025), g, 0.9)]
+    elif name == "camera":
+        S += [(_rrect(0.06, 0.28, 0.66, 0.76, 0.06), g, 1.0), (_closed((0.7, 0.46), (0.94, 0.32), (0.94, 0.72), (0.7, 0.58)), g, 1.0),
+              (_closed((0.28, 0.4), (0.28, 0.64), (0.48, 0.52)), "w", 0.9)]
+    elif name == "photo":
+        S += [(_rrect(0.08, 0.16, 0.92, 0.84, 0.05), g, 1.0), (_arc(0.3, 0.36, 0.075), "w", 0.8),
+              (_ln((0.08, 0.74), (0.34, 0.52), (0.5, 0.66), (0.7, 0.42), (0.92, 0.66)), g, 0.9)]
+    elif name == "megafon":
+        S += [(_closed((0.1, 0.4), (0.36, 0.4), (0.72, 0.18), (0.72, 0.78), (0.36, 0.58), (0.1, 0.58)), g, 1.0),
+              (_ln((0.2, 0.58), (0.27, 0.86), (0.39, 0.86), (0.33, 0.58)), g, 0.9), (_ln((0.36, 0.4), (0.36, 0.58)), g, 0.6),
+              (_arc(0.74, 0.48, 0.16, a0=-50, a1=50), "w", 0.8)]
+    elif name == "search":
+        S += [(_arc(0.42, 0.42, 0.3), g, 1.0), (_ln((0.64, 0.64), (0.9, 0.9)), g, 1.4), (_ln((0.29, 0.43), (0.39, 0.53), (0.56, 0.32)), "w", 1.0)]
+    elif name == "report":
+        S += [(_rrect(0.12, 0.1, 0.88, 0.9, 0.05), g, 1.0), (_ln((0.24, 0.77), (0.76, 0.77)), g, 0.7)]
+        S += [(_rrect(x, y, x + 0.12, 0.77, 0.01), g, 0.8) for x, y in ((0.27, 0.6), (0.44, 0.48), (0.61, 0.34))]
+        S += [(_ln((0.26, 0.44), (0.44, 0.3), (0.7, 0.2)), "w", 0.8)]
     return S
 
 
@@ -291,6 +330,20 @@ def button_img(label):
     return img
 
 
+def price_img(text, px, col=(255, 255, 255), strike=0.0, weight=900):
+    """Баға/тақырып жазуы; strike 0..1 — қызыл сызықтың ұзындығы."""
+    f = font(px, weight)
+    tw = f.getlength(text)
+    img = Image.new("RGBA", (int(tw) + 80, int(px * 1.4)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.text((40, 0), text, font=f, fill=tuple(col) + (255,))
+    if strike > 0:
+        b = d.textbbox((40, 0), text, font=f)
+        x0, x1, my = b[0] - 18, b[2] + 18, (b[1] + b[3]) / 2
+        d.line([x0, my + px * 0.12, x0 + (x1 - x0) * strike, my + px * (0.12 - 0.24 * strike)], fill=(240, 80, 80, 255), width=max(6, px // 11))
+    return img
+
+
 # ---------------------------------------------------------------- ою-өрнек рамка
 def ornament_layer():
     lay = np.zeros((H, W, 3), np.uint8)
@@ -420,6 +473,12 @@ class Renderer:
                 b = 0.4 + 0.6 * abs(math.sin(t * 1.3 + ph * 11))
                 c = tuple(int(v * 0.55 * b) for v in GOLD_BGR)
                 cv2.circle(fr, (int(xx * W), int(yy * H)), 2 if sp < 0.7 else 3, c, -1, cv2.LINE_AA)
+        if self.plan.get("snow"):
+            for i, (x, y, sp, ph) in enumerate(self.dust):
+                yy = (y + t * (0.035 + 0.05 * sp)) % 1.0
+                xx = (x + 0.02 * math.sin(t * 0.8 + ph * 9)) % 1.0
+                v = int(90 + 110 * ph)
+                cv2.circle(fr, (int(xx * W), int(yy * H)), 2 + int(sp * 4), (v, v, v), -1, cv2.LINE_AA)
         return cv2.add(fr, self.orn)
 
     # ---- көмекшілер
@@ -540,7 +599,7 @@ class Renderer:
             im = self.cached(s, "chips", lambda: chips_img(self.chips, ci))
             self.blend(fr, im, M.SAFE_L - 4, 236, 1.0)
         if self.wm:
-            self.blend(fr, self.wm, 60, 1530, 1.0)
+            self.blend(fr, self.wm, self.plan.get("watermark_x", 60), self.plan.get("watermark_y", 1530), 1.0)
         kind = s["kind"]
         if kind == "hook":
             shown = max(1, sum(1 for w in s["items"] if w["s"] <= t + 0.03))
@@ -554,8 +613,9 @@ class Renderer:
             pk, since = self.punch(s, t)
             fl = 8 * math.sin(t * 2.2)
             self.add_scaled(fr, lay, W / 2, top + 330 + dy + fl, al, pk)
-            self.ring(fr, W / 2, top + 330, 330, t - s["kw_t"], RED_BGR, 0.8)
-            self.ring(fr, W / 2, top + 330, 260, t - s["kw_t"] - 0.15, RED_BGR, 0.8)
+            rc = RED_BGR if sc["icon"] == "laptop_x" else GOLD_BGR
+            self.ring(fr, W / 2, top + 330, 330, t - s["kw_t"], rc, 0.8)
+            self.ring(fr, W / 2, top + 330, 260, t - s["kw_t"] - 0.15, rc, 0.8)
         elif kind == "say":
             if sc.get("label"):
                 lb = self.cached(s, "label", lambda: mono_label(sc["label"], 30))
@@ -582,6 +642,12 @@ class Renderer:
             self.subtitles(fr, s, t, 1270, al)
         elif kind in ("features", "places"):
             its = sc["items"]
+            if sc.get("label"):
+                lb = self.cached(s, "label", lambda: mono_label(sc["label"], 34))
+                self.blend(fr, lb, (W - lb[1].shape[1]) / 2, 370 + dy, al)
+            if sc.get("title"):
+                tt = self.cached(s, "title", lambda: price_img(sc["title"], sc.get("title_px", 92)))
+                self.blend(fr, tt, (W - tt[1].shape[1]) / 2, 430 + dy, al)
             if kind == "features":
                 size = 220
                 pos = [(230, 620), (540, 620), (850, 620), (385, 930), (695, 930)]
@@ -611,6 +677,23 @@ class Renderer:
                 else:
                     self.blend(fr, lab, x - lw_ / 2, y2 + size / 2 + 8, al)
             self.subtitles(fr, s, t, 1270, al)
+        elif kind == "price":
+            now = next((w["s"] for w in s["items"] if norm(w["w"]) == norm(sc.get("now_word", "қазір"))), s["kw_t"])
+            hd = self.cached(s, "hd", lambda: mono_label(sc.get("label", ""), 34))
+            self.blend(fr, hd, (W - hd[1].shape[1]) / 2, 400 + dy, al)
+            q = round(M.clamp((t - now + 0.1) / 0.35, 0, 1), 1)
+            o = self.cached(s, ("old", q), lambda: price_img(sc["old"], 120, (190, 195, 210), q))
+            self.blend(fr, o, (W - o[1].shape[1]) / 2, 500 + dy, al)
+            if t >= s["kw_t"] - 0.1:
+                d = max(0.0, t - s["kw_t"] + 0.1)
+                big = self.cached(s, "new", lambda: price_img(sc["new"], 200, (242, 183, 58)))
+                z = 1 + 0.35 * math.exp(-d * 9)
+                rgb, a = cv2.resize(big[0], None, fx=z, fy=z), cv2.resize(big[1], None, fx=z, fy=z)[:, :, None]
+                self.blend(fr, (rgb, a), (W - a.shape[1]) / 2, 860 - a.shape[0] / 2 + dy, al * M.ease(d / 0.15))
+                self.ring(fr, W / 2, 850, 420, d)
+                nt = self.cached(s, "note", lambda: price_img(sc.get("note", ""), 56, weight=800))
+                self.blend(fr, nt, (W - nt[1].shape[1]) / 2, 1010 + dy, al * M.ease((d - 0.25) / 0.3))
+            self.subtitles(fr, s, t, 1270, al)
         elif kind == "cta":
             card = sc.get("card") or sc["text"]
             if "card_items" not in s:
@@ -620,10 +703,18 @@ class Renderer:
                         s["card_items"] += [{"w": w, "a": True} for w in m_.group(1).split()]
                     else:
                         s["card_items"].append({"w": m_.group(2), "a": False})
+                for it in s["card_items"]:  # "~" — үзілмейтін бос орын (9~990~₸)
+                    it["w"] = it["w"].replace("~", " ")
             n = len(s["card_items"])
             shown = n if t - st > 0.9 else max(1, int(n * (t - st + 0.1) / 0.9))
             im = self.cached(s, ("card", shown), lambda: text_block(s["card_items"], shown, 86, 860))
             self.blend(fr, im, (W - im[1].shape[1]) / 2, 360 + dy, al)
+            if sc.get("old"):
+                o = self.cached(s, "old", lambda: price_img(sc["old"], 64, (190, 195, 210), 1.0))
+                self.blend(fr, o, (W - o[1].shape[1]) / 2, 360 + im[1].shape[0] + dy, al)
+            if sc.get("note"):
+                nt = self.cached(s, "note", lambda: price_img(sc["note"], 50, weight=800))
+                self.blend(fr, nt, (W - nt[1].shape[1]) / 2, 700 + dy, al)
             bt = self.cached(s, "btn", lambda: button_img(sc.get("button", "Подробнее")))
             pk = M.ease((t - st - 0.8) / 0.35)
             pulse = 1 + 0.04 * math.sin((t - st) * 5.5)
@@ -659,7 +750,7 @@ class Renderer:
 
 
 # ---------------------------------------------------------------- фон музыкасы (жұмсақ pad)
-def make_pad(dur, path):
+def make_pad(dur, path, bells=False):
     sr = 48000
     n = int(dur * sr)
     t = np.arange(n) / sr
@@ -689,6 +780,20 @@ def make_pad(dur, path):
             break
         x = np.arange(L) / sr
         out[i:i + L] += (np.sin(2 * np.pi * (55 + 60 * np.exp(-x * 30)) * x) * np.exp(-x * 14) * 1.2).astype(np.float32)
+    if bells:  # жаңа жылдық қоңырау: аккорд ноталары + сылдырмақ
+        rng = np.random.default_rng(3)
+        for j, b in enumerate(np.arange(0, dur, 0.25)):
+            i = int(b * sr)
+            L = min(int(0.9 * sr), n - i)
+            if L <= 0:
+                break
+            x = np.arange(L) / sr
+            f = chords[int(b / seg) % 4][(0, 2, 1, 2)[j % 4]] * 4
+            if j % 4 != 3:
+                out[i:i + L] += ((np.sin(2 * np.pi * f * x) + 0.4 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 8)) * np.exp(-x * 5) * 0.55).astype(np.float32)
+            L2 = min(int(0.1 * sr), L)
+            nz = np.diff(rng.standard_normal(L2 + 1))
+            out[i:i + L2] += (nz * np.exp(-x[:L2] * 45) * (0.22 if j % 2 == 0 else 0.1)).astype(np.float32)
     fade = np.clip((dur - t) / 2.0, 0, 1) * np.clip(t / 1.0, 0, 1)
     out = out * fade / (np.abs(out).max() + 1e-6) * 0.35
     with wave.open(path, "wb") as w:
@@ -696,3 +801,24 @@ def make_pad(dur, path):
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+
+# ---------------------------------------------------------------- обложка
+def render_cover(plan, tl, out):
+    """plan["cover"]: {"label", "title", "price", "old", "note", "icons": [...]}"""
+    c = plan["cover"]
+    r = Renderer(plan, tl)
+    fr = r.background(0.0)
+
+    def put(im, y):
+        im = to_rgba(im)
+        r.blend(fr, im, (W - im[1].shape[1]) / 2, y)
+    put(mono_label(c.get("label", ""), 40), 430)
+    put(price_img(c["title"], 190), 510)
+    for k, n in enumerate(c.get("icons", [])):
+        r.add(fr, draw_icon(icon_strokes(n), 230, 1.0), W / 2 + (k - (len(c["icons"]) - 1) / 2) * 290, 910)
+    put(price_img(c["old"], 84, (190, 195, 210), 1.0), 1070)
+    put(price_img(c["price"], 190, (242, 183, 58)), 1170)
+    put(price_img(c.get("note", ""), 50, weight=800), 1420)
+    cv2.imwrite(out, fr, [cv2.IMWRITE_JPEG_QUALITY, 93])
+    return out
