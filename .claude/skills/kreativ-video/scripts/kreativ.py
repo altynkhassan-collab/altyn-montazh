@@ -230,7 +230,10 @@ class G:
         pf = F(42, "Black"); pw = pf.getlength(price) + 50 if price else 0
         size = 50
         while F(size, "Black").getlength(text) > w - 100 - pw and size > 28: size -= 2
-        d.text((pad + 44, pad + h / 2), text, font=F(size, "Black"), fill=self.th.white, anchor="lm")
+        if price:
+            d.text((pad + 44, pad + h / 2), text, font=F(size, "Black"), fill=self.th.white, anchor="lm")
+        else:
+            d.text((pad + w / 2, pad + h / 2), text, font=F(size, "Black"), fill=self.th.white, anchor="mm")
         if price:
             d.rounded_rectangle([pad + w - 34 - pw, pad + 34, pad + w - 34, pad + h - 34], 20, fill=self.th.white)
             d.text((pad + w - 34 - pw / 2, pad + h / 2), price, font=pf, fill=self.th.acc, anchor="mm")
@@ -355,7 +358,7 @@ ICONS = ["target", "bulb", "sad", "happy", "phone", "money", "clock"]
 
 def end_card(g, th, bg, E, te):
     """Соңғы экран: тег, тақырып, ескі/жаңа баға, батырма, жебе. E['logo'] — логотип суреті (міндетті емес)"""
-    img = bg.copy(); d = g.Draw.Draw(img); y = 330
+    img = bg.copy(); d = g.Draw.Draw(img); y = 330 if (E.get("price") or E.get("old")) else 560
     if E.get("logo") and os.path.exists(E["logo"]):
         def lg():
             im = g.Image.open(E["logo"]).convert("RGBA"); k = min(560 / im.width, 300 / im.height)
@@ -367,7 +370,7 @@ def end_card(g, th, bg, E, te):
         g.paste(img, g.sprite(("e_t", i, line), lambda: g.big(line, 96, "ink")), 540, y, te, .15 + i * .05, 99); y += 110
     for i, line in enumerate(E.get("lines", [])):
         g.paste(img, g.sprite(("e_l", i, line), lambda: g.big(line, 50, "muted")), 540, y, te, .3 + i * .05, 99); y += 70
-    y += 40
+    y += 40 if (E.get("price") or E.get("old")) else 90
     if E.get("old"):
         g.paste(img, g.sprite("e_old", lambda: g.strike(E["old"])), 540, y, te, .45, 99); y += 160
     if E.get("price"):
