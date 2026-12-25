@@ -161,4 +161,27 @@ def raskadrovka():
         x, y = 20 + (n % 4) * 500, 70 + (n // 4) * 930
         sh.paste(compose(grab(t), t).resize((480, 853), Image.LANCZOS), (x, y)); d.text((x, y - 30), f"{c}  ·  {t:.0f} сек", font=fnt(30, "Bold"), fill=DARK, anchor="lm")
     os.makedirs("Раскадровка", exist_ok=True); sh.save("Раскадровка/sultan-basha_раскадровка.jpg", quality=90)
-if __name__ == "__main__" and sys.argv[1] == "raskadrovka": raskadrovka()
+def render_seg(i):
+    s, o = SEGS[i], f"{WD}/s{i}.mp4"; f0, f1 = round(s[0] * FPS), round(seg_end(i) * FPS); n = f1 - f0
+    D = subprocess.Popen(["ffmpeg", "-v", "error", "-threads", "2", "-ss", str(s[2]), "-i", src(s[1]), "-an", "-vf",
+        f"setpts=(PTS-STARTPTS)/{s[3]},fps={FPS},scale={W}:{H}:flags=lanczos", "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    E = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", o], stdin=subprocess.PIPE)
+    b = None; miss = 0
+    for k in range(n):
+        x = D.stdout.read(W * H * 3)
+        if len(x) == W * H * 3: b = x
+        else: miss += 1
+        E.stdin.write(compose(Image.frombytes("RGB", (W, H), b), (f0 + k) / FPS).tobytes())
+    E.stdin.close(); assert E.wait() == 0; D.wait(); return i, n, miss
+def render():
+    from concurrent.futures import ProcessPoolExecutor
+    os.makedirs(WD, exist_ok=True); os.makedirs("Дайын", exist_ok=True)
+    with ProcessPoolExecutor(4) as ex: print("бөлік, кадр, жетпеген:", list(ex.map(render_seg, range(len(SEGS)))))
+    open(f"{WD}/l.txt", "w").write("".join(f"file 's{i}.mp4'\n" for i in range(len(SEGS))))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", f"{WD}/l.txt", "-ss", str(V0), "-i", src("AUDIO"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-af", f"highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,aresample=48000,apad,atrim=0:{TOTAL}", "-c:a", "aac", "-b:a", "192k", "-t", str(TOTAL), "-movflags", "+faststart", "Дайын/sultan-basha_v1.mp4"], check=True)
+    global CAPS; CAPS = []
+    compose(grab(1.2), 1.2).save("Дайын/sultan-basha_обложка.jpg", quality=94)
+if __name__ == "__main__": {"raskadrovka": raskadrovka, "render": render}[sys.argv[1]]()
