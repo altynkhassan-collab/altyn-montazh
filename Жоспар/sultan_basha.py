@@ -19,7 +19,7 @@ SEGS = [(0.0, "1833", 0.0, 1.0, 1.0, 1.07, .5, .5),
         (11.75, "1844", 0.2, 1.0, 1.45, 1.6, .55, .12),
         (13.7, "1844", 2.6, 0.8, 1.0, 1.08, .5, .5),
         (BODY, "1833", 4.2, 1.0, 1.05, 1.1, .5, .5)]
-CAPS = [(0.1, 2.05, "Қаңтар, ақпан айында"), (2.1, 4.1, "еш жерде болмаған *мега акция*"),
+CAPS = [(0.1, 2.05, "Қаңтар, ақпан айында"), (2.1, 4.1, "еш жерде болмаған *МЕГА АКЦИЯ🔥*"),
         (4.1, 5.45, "*Sultan Basha*-да!"), (5.5, 7.75, "Той, туған күн иелеріне"),
         (7.75, 9.5, "ерекше *шақырту билеттері*,"), (9.6, 11.72, "қазіргі заманауи *лав стори*"),
         (11.8, 13.75, "және арнайы *тортымыз*"), (13.75, 15.8, "сіздерге *сыйлыққа* беріледі!")]
@@ -47,9 +47,13 @@ def icon(kind, s=170):
     if kind == "ticket":
         d.rounded_rectangle(R(8, 22, 92, 80), 6 * u, fill=CREAM); d.polygon(R(8, 26, 92, 26, 50, 58), fill=GOLD)
         d.line(R(8, 26, 50, 58, 92, 26), fill=DARK, width=int(2.5 * u)); d.ellipse(R(42, 49, 58, 65), fill=(190, 40, 50))
-    if kind == "love":
-        p = [(50 + 2.5 * 16 * math.sin(t) ** 3, 47 - 2.5 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in np.linspace(0, 6.283, 120)]
-        d.polygon([(x * u, y * u) for x, y in p], fill=(205, 45, 60)); d.polygon(R(42, 32, 42, 60, 66, 46), fill=WHITE)
+    if kind == "love":  # видеокамера + жүрек
+        d.ellipse(R(12, 10, 40, 38), fill=GOLD); d.ellipse(R(40, 6, 72, 38), fill=GOLD)
+        for cx, cy, r0 in ((26, 24, 5), (56, 22, 6)): d.ellipse(R(cx - r0, cy - r0, cx + r0, cy + r0), fill=DARK)
+        d.polygon(R(70, 54, 95, 40, 95, 84, 70, 70), fill=GOLD)
+        d.rounded_rectangle(R(6, 36, 74, 88), 8 * u, fill=CREAM)
+        p = [(40 + 1.25 * 16 * math.sin(t) ** 3, 61 - 1.25 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in np.linspace(0, 6.283, 120)]
+        d.polygon([(x * u, y * u) for x, y in p], fill=(205, 45, 60))
     if kind == "cake":
         d.rounded_rectangle(R(12, 54, 88, 86), 5 * u, fill=CREAM); d.rounded_rectangle(R(26, 30, 74, 56), 5 * u, fill=CREAM)
         for x in range(12, 88, 13): d.ellipse(R(x, 48, x + 12, 64), fill=GOLD)
@@ -57,11 +61,17 @@ def icon(kind, s=170):
         for x in (38, 50, 62): d.line(R(x, 14, x, 27), fill=(205, 45, 60), width=int(3 * u)); d.ellipse(R(x - 2.5, 6, x + 2.5, 14), fill=(255, 170, 50))
         d.rounded_rectangle(R(5, 86, 95, 92), 3 * u, fill=GOLD)
     return im.resize((s, s), Image.LANCZOS)
+def fire(s):
+    f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0)); ImageDraw.Draw(im).text((80, 80), "🔥", font=f, embedded_color=True, anchor="mm")
+    im = im.crop(im.getbbox()); return im.resize((int(im.width * s / im.height), s), Image.LANCZOS)
 def hook():
     l = layer(); d = ImageDraw.Draw(l)
     ctext(d, 330, "ҚАҢТАР – АҚПАН", fnt(62, "ExtraBold"), WHITE)
-    ctext(d, 455, "МЕГА", fnt(190), GOLD); ctext(d, 620, "АКЦИЯ", fnt(190), GOLD)
-    return shadow(l, 22)
+    ctext(d, 455, "МЕГА", fnt(190), GOLD)
+    f = fnt(178); w = f.getlength("АКЦИЯ"); e = fire(185); x = (W - w - 14 - e.width) / 2
+    d.text((x, 620), "АКЦИЯ", font=f, fill=GOLD, anchor="lm"); l = shadow(l, 22)
+    l.alpha_composite(e, (int(x + w + 14), 515)); return l
 def brand():
     l = layer(); d = ImageDraw.Draw(l)
     ctext(d, 400, "Sultan Basha", serif(150), GOLD); ctext(d, 520, "мейрамханасы", fnt(56, "Bold"), WHITE)
@@ -76,6 +86,7 @@ def gift(kind, title, tag):
     d.text((373, 481), tag, font=fnt(48), fill=DARK, anchor="lm")
     return l
 def caption(t):
+    em = "🔥" in t; t = t.replace("🔥", "")
     f = fnt(58, "ExtraBold"); words = []; on = False
     for w in t.split():
         if w.startswith("*"): on = True
@@ -95,12 +106,15 @@ def caption(t):
     d.rounded_rectangle((W / 2 - mw / 2 - 36, y0 - 52, W / 2 + mw / 2 + 36, 1215 + 52), 28, fill=DARK + (190,))
     for i, L in enumerate(lines):
         x = W / 2 - f.getlength(" ".join(z[0] for z in L)) / 2
+        if em and i == len(lines) - 1: x -= 32
         for w, h in L: d.text((x, y0 + 74 * i), w, font=f, fill=GOLD if h else WHITE, anchor="lm"); x += f.getlength(w + " ")
+        if em and i == len(lines) - 1: l.alpha_composite(fire(62), (int(x - 6), y0 + 74 * i - 34))
     return l
 def end_top():
     l = layer(); d = ImageDraw.Draw(l)
-    ctext(d, 340, "Sultan Basha", serif(140), GOLD); ctext(d, 455, "МЕГА АКЦИЯ • ҚАҢТАР – АҚПАН", fnt(46, "ExtraBold"), WHITE)
-    return l
+    ctext(d, 290, "Sultan Basha", serif(135), GOLD); f = fnt(84); w = f.getlength("МЕГА АКЦИЯ"); e = fire(92); x = (W - w - 12 - e.width) / 2
+    d.text((x, 415), "МЕГА АКЦИЯ", font=f, fill=WHITE, anchor="lm"); l.alpha_composite(e, (int(x + w + 12), 364))
+    ctext(d, 492, "ҚАҢТАР – АҚПАН", fnt(42, "ExtraBold"), GOLD); return l
 def end_row(i):
     k, t = [("cake", "Торт"), ("ticket", "Шақырту билеттері"), ("love", "Лав стори")][i]
     l = layer(); d = ImageDraw.Draw(l); y = 540 + i * 165
@@ -181,7 +195,7 @@ def render():
     with ProcessPoolExecutor(4) as ex: print("бөлік, кадр, жетпеген:", list(ex.map(render_seg, range(len(SEGS)))))
     open(f"{WD}/l.txt", "w").write("".join(f"file 's{i}.mp4'\n" for i in range(len(SEGS))))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", f"{WD}/l.txt", "-ss", str(V0), "-i", src("AUDIO"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-        "-af", f"highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,aresample=48000,apad,atrim=0:{TOTAL}", "-c:a", "aac", "-b:a", "192k", "-t", str(TOTAL), "-movflags", "+faststart", "Дайын/sultan-basha_v1.mp4"], check=True)
+        "-af", f"highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,aresample=48000,apad,atrim=0:{TOTAL}", "-c:a", "aac", "-b:a", "192k", "-t", str(TOTAL), "-movflags", "+faststart", "Дайын/sultan-basha_v2.mp4"], check=True)
     global CAPS; CAPS = []
     compose(grab(1.2), 1.2).save("Дайын/sultan-basha_обложка.jpg", quality=94)
 if __name__ == "__main__": {"raskadrovka": raskadrovka, "render": render}[sys.argv[1]]()
