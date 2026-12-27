@@ -107,21 +107,72 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 .warn li:before{content:"✕ ";color:#D9534F;font-weight:800}
 .warn p{font-size:13px;color:var(--mut);margin-top:8px}
 @keyframes wb{50%{box-shadow:0 0 0 6px #D9534F1f}}
+
+/* cinematic */
+.cine{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#2B241D}
+.cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 14s ease-in-out infinite alternate}
+.cine:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2B241D88 0%,#2B241D00 25%,#2B241D00 40%,#F5EFE6E6 78%,#F5EFE6 96%)}
+.cine .in{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:560px;margin:0 auto;padding:0 20px 26px}
+.cine .top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;color:#fff;max-width:560px;margin:0 auto}
+.cine h1{font-size:44px;line-height:.98;margin:8px 0 12px;animation:up 1s .2s both}
+.cine .kick{animation:up 1s both;display:inline-block;background:#FFFCF7D9;padding:6px 12px;border-radius:999px}
+.cine .lead{animation:up 1s .35s both;margin-bottom:14px}
+.cine .scroll{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);animation:up 1s .5s both}
+.cine .scroll i{width:22px;height:34px;border:2px solid var(--g);border-radius:12px;position:relative}
+.cine .scroll i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--g);animation:dot 1.6s infinite}
+@keyframes dot{to{transform:translateY(12px);opacity:0}}
+.snd{position:fixed;bottom:96px;right:14px;z-index:20;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#FFFCF7E6;backdrop-filter:blur(8px);border:1px solid var(--line);font:800 13px Montserrat,sans-serif;color:var(--tx);box-shadow:0 8px 24px #2B241D22;cursor:pointer}
+.snd.show{display:inline-flex}
+.snd .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.snd .eq b{width:3px;height:4px;background:var(--g);border-radius:2px}
+.snd.on .eq b{animation:eq .9s ease-in-out infinite alternate}
+.snd.on .eq b:nth-child(2){animation-delay:.3s}.snd.on .eq b:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:14px}}
+.story{position:relative;height:420svh}
+.story .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#2B241D}
+.story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1s,transform 6s ease-out}
+.story video.on{opacity:1;transform:scale(1)}
+.story .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2B241D66,#2B241D11 40%,#2B241DDD)}
+.story .cap{position:absolute;left:0;right:0;bottom:16svh;z-index:2;max-width:560px;margin:0 auto;color:#fff;height:1px}
+.story .cap div{position:absolute;left:24px;right:24px;bottom:0;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.story .cap div.on{opacity:1;transform:none}
+.story .cap small{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin-bottom:8px}
+.story .cap b{display:block;font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1;font-weight:700}
+.story .cap span{display:block;font-size:15px;margin-top:10px;color:#F1E3C6}
+.story .bar{position:absolute;top:18px;left:20px;right:20px;z-index:3;display:flex;gap:6px}
+.story .bar i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.story .bar i b{display:block;height:100%;width:0;background:var(--g2)}
+.zoom{position:relative;height:200svh}
+.zoom .z{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.zoom .z img{width:62%;aspect-ratio:3/4;object-fit:cover;border-radius:30px;will-change:transform;box-shadow:0 30px 70px #6b4e2a40}
+.zoom .z .q{position:absolute;left:24px;right:24px;bottom:17svh;text-align:center;font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1.1;font-weight:700;color:#fff;opacity:0;transition:opacity .6s;text-shadow:0 2px 20px #000a}
+.zoom .z .q.on{opacity:1}
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reels video,.reels img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#E9DFD0;display:block}
+.reels .wide{grid-column:span 2;aspect-ratio:3/4}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sticky{transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="logo">ALTYN<b>.</b>AI</div><div class="pill">✦ Жеке оқу</div></nav>
+<button class="snd" id="snd"><span class="eq"><b></b><b></b><b></b></span><span id="sndt">Музыка</span></button>
+<audio id="mus" src="media/music.mp3" loop preload="auto"></audio>
+<section class="cine">
+  <video src="media/k13.mp4" poster="media/k13.jpg" muted loop playsinline autoplay preload="auto"></video>
+  <div class="top"><div class="logo" style="color:#fff">ALTYN<b>.</b>AI</div><div class="pill" style="color:var(--tx)">✦ Жеке оқу</div></div>
+  <div class="in">
+    <div class="kick">Атырау · жеке оқу · 1 : 1</div>
+    <h1>Таргет пен <span style="white-space:nowrap">ИИ-ді</span> <span class="gold">жеке</span> үйреніңіз</h1>
+    <p class="lead">Тек сіз бен мен. <b>Таргет, Claude, сайт және бот</b> — бәрін өз ноутбугыңызда, бірге жасаймыз.</p>
+    <div class="scroll"><i></i>Төмен жылжытыңыз</div>
+  </div>
+</section>
 <div class="wrap">
 <header class="hero">
   <div class="photo"><img src="media/hero.jpg" alt="Алтын Хасан">
     <div class="badge"><div><b>Алтын Хасан</b><br><span>Таргетолог · 6+ жыл</span></div><span class="pill">1 : 1</span></div>
   </div>
-  <div class="kick">Атырау · жеке оқу</div>
-  <h1>Таргет пен ИИ-ді <span class="gold">жеке</span> үйреніңіз</h1>
-  <p class="lead">Тек сіз бен мен. <b>Таргет, Claude, сайт және бот</b> — бәрін өз ноутбугыңызда, өз бизнесіңізге қарай бірге жасаймыз. Курстан кейін де қасыңыздамын.</p>
   <div class="facts">
     <div class="fact"><i>👤</i><b>Жеке</b><span>тек сіз бен мен</span></div>
     <div class="fact"><i>🗓</i><b>Аптасына 4 сабақ</b><span>дүйсенбі – бейсенбі</span></div>
@@ -135,6 +186,26 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
     <div class="st"><b>2000+</b><span>шәкірт</span></div>
   </div>
 </header>
+</div>
+<section class="story" id="story">
+  <div class="stage">
+    <div class="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <video src="media/k8.mp4" poster="media/k8.jpg" muted loop playsinline preload="none"></video>
+    <video src="media/k11.mp4" poster="media/k11.jpg" muted loop playsinline preload="none"></video>
+    <video src="media/k4.mp4" poster="media/k4.jpg" muted loop playsinline preload="none"></video>
+    <video src="media/k7.mp4" poster="media/k7.jpg" muted loop playsinline preload="none"></video>
+    <div class="cap">
+      <div><small>01 · Таргет</small><b>Жарнаманы өзіңіз қосасыз</b><span>0-ден бастап, кабинетті баптаудан жарнама қосуға дейін.</span></div>
+      <div><small>02 · ИИ</small><b>Claude — сіздің көмекшіңіз</b><span>Мәтін, креатив, жарнаманы тексеру — бәрі тезірек.</span></div>
+      <div><small>03 · Сайт пен бот</small><b>Өз сайтыңыз, өз ботыңыз</b><span>Заявка мен төлем қабылдайтын бот жасаймыз.</span></div>
+      <div><small>04 · Қолдау</small><b>Курстан кейін де бірге</b><span>Шексіз қолдау, онлайн сабақтар, сұрақтарға жауап.</span></div>
+    </div>
+  </div>
+</section>
+<section class="zoom" id="zoom">
+  <div class="z"><img src="media/f-red1.jpg" alt="Алтын Хасан"><div class="q">«Түсінбеген жерді қайта-қайта түсіндіремін»</div></div>
+</section>
+<div class="wrap">
 
 <section class="rv" id="plans">
   <div class="kick">Бағдарламалар</div>
@@ -211,15 +282,17 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 <section class="rv">
   <div class="kick">Сабақтан көріністер</div>
   <h2>Біз <span class="gold">осылай</span> оқимыз</h2>
-  <div class="strip">
-    <img src="media/foto5.jpg" alt="Сабақ" loading="lazy">
-    <video src="media/sabak1.mp4" poster="media/sabak1.jpg" muted loop playsinline autoplay preload="metadata"></video>
-    <img src="media/foto2.jpg" alt="Сабақ" loading="lazy">
-    <video src="media/sabak5.mp4" poster="media/sabak5.jpg" muted loop playsinline autoplay preload="none"></video>
-    <video src="media/sabak2.mp4" poster="media/sabak2.jpg" muted loop playsinline autoplay preload="none"></video>
-    <video src="media/sabak7.mp4" poster="media/sabak7.jpg" muted loop playsinline autoplay preload="none"></video>
+  <div class="reels">
+    <video data-src="media/k3.mp4" poster="media/k3.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k5.mp4" poster="media/k5.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k9.mp4" poster="media/k9.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k12.mp4" poster="media/k12.jpg" muted loop playsinline preload="none"></video>
+    <img class="wide" src="media/f-red2.jpg" alt="Алтын Хасан" loading="lazy">
+    <video data-src="media/k6.mp4" poster="media/k6.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k10.mp4" poster="media/k10.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k14.mp4" poster="media/k14.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="media/k1.mp4" poster="media/k1.jpg" muted loop playsinline preload="none"></video>
   </div>
-  <div class="hint">← Жылжытып көріңіз →</div>
 </section>
 
 <section class="rv">
@@ -266,7 +339,29 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const st=document.querySelector('.sticky');addEventListener('scroll',()=>st.classList.toggle('on',scrollY>500),{passive:true});
+const st=document.querySelector('.sticky');
+const vo=new IntersectionObserver(e=>e.forEach(x=>{const v=x.target;if(x.isIntersecting){if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'150px'});
+document.querySelectorAll('.reels video,.cine video').forEach(v=>vo.observe(v));
+const story=document.getElementById('story'),sv=[...story.querySelectorAll('video')],sc=[...story.querySelectorAll('.cap div')],sb=[...story.querySelectorAll('.bar b')];
+const zoom=document.getElementById('zoom'),zi=zoom.querySelector('img'),zq=zoom.querySelector('.q');let cur=-1;
+new IntersectionObserver(e=>{if(e[0].isIntersecting)sv.forEach(v=>v.preload='auto')},{rootMargin:'800px'}).observe(story);
+function tick(){
+  const r=story.getBoundingClientRect(),h=r.height-innerHeight,p=Math.min(Math.max(-r.top/h,0),.9999),n=sv.length,i=Math.floor(p*n);
+  const inS=r.top<innerHeight&&r.bottom>0;
+  if(inS&&i!==cur){cur=i;sv.forEach((v,k)=>{if(k===i){v.classList.add('on');v.play().catch(()=>{})}else{v.classList.remove('on');v.pause()}});sc.forEach((c,k)=>c.classList.toggle('on',k===i))}
+  if(!inS&&cur!==-1){sv.forEach(v=>v.pause());cur=-1}
+  sb.forEach((b,k)=>b.style.width=Math.min(Math.max(p*n-k,0),1)*100+'%');
+  const zr=zoom.getBoundingClientRect(),zp=Math.min(Math.max(-zr.top/(zr.height-innerHeight),0),1);
+  zi.style.transform='scale('+(1+zp*0.75)+')';zi.style.borderRadius=(30-zp*30)+'px';zq.classList.toggle('on',zp>.55);
+  st.classList.toggle('on',scrollY>500);
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+const mus=document.getElementById('mus'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
+mus.addEventListener('canplay',()=>snd.classList.add('show'),{once:true});
+function setM(on){if(on){mus.volume=.5;mus.play().then(()=>{snd.classList.add('on');sndt.textContent='Музыка қосулы'}).catch(()=>{})}else{mus.pause();snd.classList.remove('on');sndt.textContent='Музыка'}}
+snd.addEventListener('click',e=>{e.stopPropagation();setM(mus.paused)});
+let first=true;addEventListener('pointerdown',()=>{if(first&&snd.classList.contains('show')){first=false;setM(true)}},{passive:true});
+
 </script>
 </body>
 </html>
