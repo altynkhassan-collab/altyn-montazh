@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жеке оқу: Таргет + ИИ — Алтын Хасан</title>
+<meta name="description" content="Алтын Хасанмен жеке оқу: таргет, Claude, сайт, бот. 2 апта немесе 1 ай, шексіз қолдау. Атырау.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#B8893B;--g2:#D9B46A;--g3:#F1E3C6;--bg:#F5EFE6;--card:#FFFCF7;--line:#E7DCCB;--tx:#2B241D;--mut:#7A6E60;--dk:#2B241D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.price,.st b,.step:before{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.005em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.gold{color:var(--g);font-style:italic}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:560px;margin:0 auto}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:22px;letter-spacing:.06em}
+.logo b{color:var(--g)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.hero{padding:6px 0 26px}
+.hero>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;margin:4px 0 22px;box-shadow:0 24px 60px #6b4e2a2e}
+.photo img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.06)}}
+.photo .badge{position:absolute;left:14px;right:14px;bottom:14px;background:#FFFCF7EB;backdrop-filter:blur(8px);border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.photo .badge b{font-size:15px}.photo .badge span{font-size:12px;color:var(--mut)}
+.photo .badge .pill{background:var(--g);color:#fff;border:none}
+.kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.hero h1{font-size:46px;margin:10px 0 12px}
+.lead{font-size:16px;color:var(--mut);margin-bottom:20px}.lead b{color:var(--tx)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.fact i{font-style:normal;font-size:20px}.fact b{display:block;font-size:15px;margin-top:4px}.fact span{font-size:12.5px;color:var(--mut)}
+.btn{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:18px;border-radius:999px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#C99A48,#A67A2F);box-shadow:0 12px 30px #A67A2F40;transition:transform .15s}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--dk);box-shadow:0 12px 30px #2B241D33}
+.btn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--line);box-shadow:none}.btn.ghost:after{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 0}
+.st{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 6px}
+.st b{font-family:"Cormorant Garamond",serif;font-size:34px;display:block;color:var(--g);line-height:1}
+.st span{font-size:12px;color:var(--mut)}
+section{padding:30px 0}
+h2{font-size:36px;margin:8px 0 18px}
+/* plans */
+.plans{display:grid;gap:14px}
+.plan{position:relative;border-radius:28px;padding:24px 20px;background:var(--card);border:1px solid var(--line)}
+.plan.top{background:var(--dk);color:#F5EFE6;border:none;box-shadow:0 24px 50px #2B241D40}
+.plan .tag{position:absolute;top:-12px;right:18px;background:var(--g);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:999px}
+.plan h3{font-size:30px}
+.plan .sub{font-size:13px;color:var(--mut);margin:2px 0 12px}.plan.top .sub{color:#CDBFAE}
+.plan .price{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:46px;color:var(--g);line-height:1;margin-bottom:14px}
+.plan.top .price{color:var(--g2)}
+.plan ul{list-style:none;display:grid;gap:8px;margin-bottom:20px}
+.plan li{font-size:14.5px;padding-left:24px;position:relative}
+.plan li:before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--g3);box-shadow:inset 0 0 0 4px var(--g)}
+.plan.top li:before{background:transparent;box-shadow:inset 0 0 0 4px var(--g2)}
+.plan li.plus b{color:var(--g)}.plan.top li.plus b{color:var(--g2)}
+.plan.top .btn{background:linear-gradient(135deg,#E0BE77,#B8893B);color:var(--dk)}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;font-size:14px}
+.cmp th,.cmp td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.cmp th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cmp th:last-child,.cmp td:last-child{background:#F1E3C655}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp tr:last-child td{border-bottom:none;font-weight:800;white-space:nowrap}
+.ok{color:var(--g);font-weight:800}.no{color:#C9BBA8}
+/* list */
+.list{display:grid;gap:10px}
+.li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 16px}
+.li i{font-style:normal;flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--g3);font-size:17px}
+.li b{display:block;font-size:15px}.li span{font-size:13.5px;color:var(--mut)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-weight:600;font-size:14.5px}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:#fff;background:var(--g)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>*{flex:none;width:72%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;scroll-snap-align:start;background:#E9DFD0}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+.rev{display:grid;gap:12px}
+.rev img,.rev video{width:100%;border-radius:22px;border:1px solid var(--line);display:block}
+.author{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+.author img{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--g2)}
+.author b{font-size:17px}.author p{font-size:14px;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+details[open]{border-color:var(--g2)}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--g);font-size:22px;line-height:1;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:8px;color:var(--mut);font-size:14.5px}
+.contacts{display:grid;gap:10px}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#F5EFE6E8;backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:9;transform:translateY(110%);transition:transform .4s}
+.sticky.on{transform:none}.sticky .btn{max-width:520px;margin:0 auto;padding:15px}
+.warn{position:relative;margin:16px 0 0;padding:18px 18px 18px 72px;border-radius:22px;background:#FDF0EE;border:2px solid #D9534F;animation:wb 2s ease-in-out infinite}
+.warn .ic{position:absolute;left:16px;top:18px;width:42px;height:42px;border-radius:14px;background:#D9534F;display:grid;place-items:center;font-size:22px}
+.warn b{display:block;font-size:16px;color:#B3261E;letter-spacing:.02em;margin-bottom:6px}
+.warn ul{list-style:none;display:grid;gap:4px;font-size:14px;font-weight:600}
+.warn li:before{content:"✕ ";color:#D9534F;font-weight:800}
+.warn p{font-size:13px;color:var(--mut);margin-top:8px}
+@keyframes wb{50%{box-shadow:0 0 0 6px #D9534F1f}}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sticky{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="logo">ALTYN<b>.</b>AI</div><div class="pill">✦ Жеке оқу</div></nav>
+<div class="wrap">
+<header class="hero">
+  <div class="photo"><img src="media/hero.jpg" alt="Алтын Хасан">
+    <div class="badge"><div><b>Алтын Хасан</b><br><span>Таргетолог · 6+ жыл</span></div><span class="pill">1 : 1</span></div>
+  </div>
+  <div class="kick">Атырау · жеке оқу</div>
+  <h1>Таргет пен ИИ-ді <span class="gold">жеке</span> үйреніңіз</h1>
+  <p class="lead">Тек сіз бен мен. <b>Таргет, Claude, сайт және бот</b> — бәрін өз ноутбугыңызда, өз бизнесіңізге қарай бірге жасаймыз. Курстан кейін де қасыңыздамын.</p>
+  <div class="facts">
+    <div class="fact"><i>👤</i><b>Жеке</b><span>тек сіз бен мен</span></div>
+    <div class="fact"><i>🗓</i><b>Аптасына 4 сабақ</b><span>дүйсенбі – бейсенбі</span></div>
+    <div class="fact"><i>⏰</i><b>2 сағаттан</b><span>әр сабақ</span></div>
+    <div class="fact"><i>🤝</i><b>Шексіз қолдау</b><span>курстан кейін де</span></div>
+  </div>
+  <a class="btn" href="#plans">Бағдарламаны таңдау ↓</a>
+  <div class="warn"><div class="ic">📌</div><b>НАЗАР АУДАРЫҢЫЗ! Курс бағасына КІРМЕЙДІ:</b><ul><li>Claude жазылымы</li><li>Видео жасайтын ақылы сервистер</li><li>Ақылы сайттар мен қызметтер</li></ul><p>Бұларды өзіңіз төлейсіз. Қалай тіркелуді сабақта бірге көрсетемін.</p></div>
+  <div class="stats">
+    <div class="st"><b>6+</b><span>жыл тәжірибе</span></div>
+    <div class="st"><b>2000+</b><span>шәкірт</span></div>
+  </div>
+</header>
+
+<section class="rv" id="plans">
+  <div class="kick">Бағдарламалар</div>
+  <h2>Өзіңізге <span class="gold">ыңғайлысын</span> таңдаңыз</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>2 апта</h3>
+      <div class="sub">8 сабақ · аптасына 4 рет · 2 сағаттан</div>
+      <div class="price">150 000 ₸</div>
+      <ul>
+        <li>Таргет: 0-ден бастап, кабинетті баптаудан жарнама қосуға дейін</li>
+        <li>ИИ-мен жұмыс: Claude арқылы мәтін, креатив, жарнаманы тексеру</li>
+        <li>Өз сайтыңыз</li>
+        <li>Заявка мен төлем қабылдайтын бот</li>
+        <li>Шексіз қолдау, онлайн сабақтар, сұрақтарға жауап</li>
+      </ul>
+      <a class="btn dark" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%202%20%D0%B0%D0%BF%D1%82%D0%B0%D0%BB%D1%8B%D2%9B%20%D0%B6%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%83%D2%93%D0%B0%20%28150%20000%20%E2%82%B8%29%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 2 аптаға жазылу</a>
+    </div>
+    <div class="plan top">
+      <span class="tag">ТОЛЫҚ ПАКЕТ</span>
+      <h3>1 ай</h3>
+      <div class="sub">16 сабақ · аптасына 4 рет · 2 сағаттан</div>
+      <div class="price">300 000 ₸</div>
+      <ul>
+        <li>Таргет: 0-ден бастап, кабинетті баптаудан жарнама қосуға дейін</li>
+        <li>ИИ-мен жұмыс: Claude арқылы мәтін, креатив, жарнаманы тексеру</li>
+        <li>Өз сайтыңыз</li>
+        <li>Заявка мен төлем қабылдайтын бот</li>
+        <li class="plus"><b>Бизнесіңіз болса:</b> контент жоспар құрамыз</li>
+        <li class="plus"><b>Бизнесіңіз болмаса:</b> алғашқы клиенттеріңізді табуға бірге әрекет етеміз</li>
+        <li>Шексіз қолдау, онлайн сабақтар, сұрақтарға жауап</li>
+      </ul>
+      <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%201%20%D0%B0%D0%B9%D0%BB%D1%8B%D2%9B%20%D0%B6%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%83%D2%93%D0%B0%20%28300%20000%20%E2%82%B8%29%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 1 айға жазылу</a>
+    </div>
+  </div>
+  <div class="warn"><div class="ic">📌</div><b>НАЗАР АУДАРЫҢЫЗ! Курс бағасына КІРМЕЙДІ:</b><ul><li>Claude жазылымы</li><li>Видео жасайтын ақылы сервистер</li><li>Ақылы сайттар мен қызметтер</li></ul><p>Бұларды өзіңіз төлейсіз. Қалай тіркелуді сабақта бірге көрсетемін.</p></div>
+</section>
+
+<section class="rv">
+  <div class="kick">Салыстыру</div>
+  <h2>Айырмашылығы <span class="gold">неде?</span></h2>
+  <table class="cmp">
+    <tr><th></th><th>2 апта</th><th>1 ай</th></tr>
+    <tr><td>Сабақ саны</td><td>8</td><td>16</td></tr>
+    <tr><td>Таргет + Claude</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+    <tr><td>Сайт + бот</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+    <tr><td>Контент жоспар / клиент табу</td><td class="no">—</td><td class="ok">✓</td></tr>
+    <tr><td>Шексіз қолдау</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+    <tr><td>Бағасы</td><td>150 000 ₸</td><td>300 000 ₸</td></tr>
+  </table>
+</section>
+
+<section class="rv">
+  <div class="kick">Неге жеке оқу</div>
+  <h2>Сізге <span class="gold">бейімделген</span> сабақ</h2>
+  <div class="list">
+    <div class="li"><i>🎯</i><div><b>Өз бизнесіңізбен жұмыс</b><span>Мысалдарды емес, өз жарнамаңызды, өз сайтыңызды жасаймыз.</span></div></div>
+    <div class="li"><i>🐢</i><div><b>Өз қарқыныңызбен</b><span>Түсінбеген жерді қайта-қайта түсіндіремін, асықтырмаймын.</span></div></div>
+    <div class="li"><i>🌱</i><div><b>0-ден бастауға болады</b><span>Тәжірибе керек емес, бәрін қадамдап үйретемін.</span></div></div>
+    <div class="li"><i>🤝</i><div><b>Курстан кейін де бірге</b><span>Шексіз қолдау: онлайн сабақтар және сұрақтарыңызға жауап.</span></div></div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="kick">Қалай басталады</div>
+  <h2>3 <span class="gold">қадам</span></h2>
+  <div class="steps">
+    <div class="step">WhatsApp-қа жазасыз, бағдарламаны таңдайсыз</div>
+    <div class="step">Сабақ басталатын күнді бірге келісеміз</div>
+    <div class="step">Ноутбугыңызды алып келесіз — бастаймыз!</div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="kick">Сабақтан көріністер</div>
+  <h2>Біз <span class="gold">осылай</span> оқимыз</h2>
+  <div class="strip">
+    <img src="media/foto5.jpg" alt="Сабақ" loading="lazy">
+    <video src="media/sabak1.mp4" poster="media/sabak1.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <img src="media/foto2.jpg" alt="Сабақ" loading="lazy">
+    <video src="media/sabak5.mp4" poster="media/sabak5.jpg" muted loop playsinline autoplay preload="none"></video>
+    <video src="media/sabak2.mp4" poster="media/sabak2.jpg" muted loop playsinline autoplay preload="none"></video>
+    <video src="media/sabak7.mp4" poster="media/sabak7.jpg" muted loop playsinline autoplay preload="none"></video>
+  </div>
+  <div class="hint">← Жылжытып көріңіз →</div>
+</section>
+
+<section class="rv">
+  <div class="kick">Шәкірттер пікірі</div>
+  <h2>Өз <span class="gold">сөздерімен</span></h2>
+  <div class="rev">
+    <img src="media/pikir5.jpg" alt="Пікір" loading="lazy">
+    <img src="media/pikir7.jpg" alt="Пікір" loading="lazy">
+    <img src="media/pikir6.jpg" alt="Пікір" loading="lazy">
+    <video src="media/pikir4.mp4" poster="media/pikir4.jpg" controls playsinline preload="none"></video>
+    <img src="media/pikir1.jpg" alt="Пікір" loading="lazy">
+    <img src="media/pikir2.jpg" alt="Пікір" loading="lazy">
+  </div>
+</section>
+
+<section class="rv">
+  <div class="kick">Автор</div>
+  <h2>Сабақты <span class="gold">өзім</span> өткіземін</h2>
+  <div class="author"><img src="author.jpg" alt="Алтын Хасан"><div><b>Алтын Хасан</b><p>Таргетолог, 6+ жыл тәжірибе, 2000+ шәкірт. Claude арқылы жарнама, сайт пен төлем ботын жасаймын.</p></div></div>
+</section>
+
+<section class="rv">
+  <div class="kick">Сұрақ-жауап</div>
+  <h2>Жиі <span class="gold">сұрайды</span></h2>
+  <details><summary>Тәжірибе керек пе?</summary><p>Жоқ. Бәрін нөлден, қадамдап, қасыңызда отырып түсіндіремін.</p></details>
+  <details><summary>Ноутбук керек пе?</summary><p>Иә. Жарнама кабинетін, сайт пен ботты ноутбукта бірге жасаймыз.</p></details>
+  <details><summary>Сабақ қай күндері?</summary><p>Аптасына 4 рет, дүйсенбіден бейсенбіге дейін, әр сабақ 2 сағат. Басталатын күнді бірге келісеміз.</p></details>
+  <details><summary>2 апта мен 1 айдың айырмашылығы?</summary><p>1 айда 16 сабақ: бизнесіңіз болса контент жоспар құрамыз, болмаса алғашқы клиенттеріңізді табуға бірге әрекет етеміз. 2 аптада 8 сабақ.</p></details>
+  <details><summary>Курс бағасына не кірмейді?</summary><p>Claude жазылымы, видео жасайтын ақылы сервистер, ақылы сайттар мен қызметтер курс бағасына кірмейді — оларды өзіңіз төлейсіз. Қалай тіркелуді сабақта бірге көрсетемін.</p></details>
+  <details><summary>Курстан кейін көмектесесіз бе?</summary><p>Иә, шексіз қолдау бар: онлайн сабақтар және сұрақтарыңызға жауап беремін.</p></details>
+</section>
+
+<section class="rv">
+  <div class="kick">Байланыс</div>
+  <h2>Сұрағыңыз <span class="gold">бар ма?</span></h2>
+  <div class="contacts">
+    <a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%96%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%83%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 WhatsApp-қа жазу</a>
+    <a class="btn ghost" href="https://instagram.com/altyn_khassan">📸 Instagram · @altyn_khassan</a>
+  </div>
+</section>
+<footer>© Алтын Хасан · Атырау</footer>
+</div>
+<div class="sticky"><a class="btn" href="https://wa.me/77023194143?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20%D0%96%D0%B5%D0%BA%D0%B5%20%D0%BE%D2%9B%D1%83%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96">💬 Жеке оқуға жазылу</a></div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const st=document.querySelector('.sticky');addEventListener('scroll',()=>st.classList.toggle('on',scrollY>500),{passive:true});
+</script>
+</body>
+</html>
