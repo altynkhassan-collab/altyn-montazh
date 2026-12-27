@@ -156,8 +156,8 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:24px 0 10px}
 </style>
 </head>
 <body>
-<button class="snd" id="snd"><span class="eq"><b></b><b></b><b></b></span><span id="sndt">Музыка</span></button>
-<audio id="mus" src="media/music.mp3" loop preload="auto"></audio>
+<button class="snd" id="snd"><span class="eq"><b></b><b></b><b></b></span><span id="sndt">🔊 Музыканы қосу</span></button>
+<audio id="mus" src="media/music.mp3" loop preload="metadata" playsinline></audio>
 <section class="cine">
   <video src="media/k13.mp4" poster="media/k13.jpg" muted loop playsinline autoplay preload="auto"></video>
   <div class="top"><div class="logo" style="color:#fff">ALTYN<b>.</b>AI</div><div class="pill" style="color:var(--tx)">✦ Жеке оқу</div></div>
@@ -357,10 +357,10 @@ function tick(){
 }
 addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
 const mus=document.getElementById('mus'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
-mus.addEventListener('canplay',()=>snd.classList.add('show'),{once:true});
-function setM(on){if(on){mus.volume=.5;mus.play().then(()=>{snd.classList.add('on');sndt.textContent='Музыка қосулы'}).catch(()=>{})}else{mus.pause();snd.classList.remove('on');sndt.textContent='Музыка'}}
-snd.addEventListener('click',e=>{e.stopPropagation();setM(mus.paused)});
-let first=true;addEventListener('pointerdown',()=>{if(first&&snd.classList.contains('show')){first=false;setM(true)}},{passive:true});
+snd.classList.add('show');
+function setM(on){if(on){mus.muted=false;mus.volume=.6;const pr=mus.play();if(pr)pr.then(()=>{snd.classList.add('on');sndt.textContent='Музыка қосулы'}).catch(()=>{first=true})}else{mus.pause();snd.classList.remove('on');sndt.textContent='🔊 Музыканы қосу'}}
+snd.addEventListener('click',e=>{e.stopPropagation();first=false;setM(mus.paused)});
+let first=true;const kick=()=>{if(!first)return;first=false;setM(true);['touchend','click','keydown'].forEach(t=>removeEventListener(t,kick,true))};['touchend','click','keydown'].forEach(t=>addEventListener(t,kick,true));
 
 </script>
 </body>
