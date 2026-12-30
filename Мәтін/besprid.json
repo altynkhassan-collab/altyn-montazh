@@ -1,0 +1,24 @@
+{
+ "name": "besprid",
+ "lang": "ru",
+ "look": "altyn",
+ "voice": {"engine": "file", "file": ".matin/besprid/voice_src.wav"},
+ "theme": {"bg1": "#1A0608", "bg2": "#07020A", "accent": "#F2B73A"},
+ "chips": ["ПЬЕСА", "ТЕМЫ", "СУДЬБА"],
+ "watermark": "",
+ "music": "none",
+ "scenes": [
+  {"kind": "hook", "chip": 0, "icon": "book", "label": "А. Н. ОСТРОВСКИЙ · 1878",
+   "text": "*«Бесприданница»* — пьеса Александра Николаевича *Островского*, написанная в 1878 году."},
+  {"kind": "features", "chip": 1, "bg": "warm",
+   "text": "Это произведение рассказывает о любви, предательстве, богатстве, человеческой жестокости",
+   "items": [
+    {"icon": "heart", "label": "ЛЮБОВЬ", "word": "любви"},
+    {"icon": "heart_broken", "label": "ПРЕДАТЕЛЬСТВО", "word": "предательстве"},
+    {"icon": "coins", "label": "БОГАТСТВО", "word": "богатстве"},
+    {"icon": "dagger", "label": "ЖЕСТОКОСТЬ", "word": "жестокости"}
+   ]},
+  {"kind": "say", "chip": 2, "icon": "mask", "bg": "night", "label": "ЛАРИСА ОГУДАЛОВА",
+   "text": "и *трагической судьбе* молодой девушки *Ларисы Огудаловой.*"}
+ ]
+}
